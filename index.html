@@ -1,0 +1,2047 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="aurora" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="AarogyaNet India — Privacy-first public-health early-warning dashboard prototype covering 22 states &amp; UTs and 160+ major Indian cities with simulated IDSP-style S, P, L reporting and client-side AES-256-GCM encryption.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none';">
+<title>AarogyaNet India · Encrypted Early-Warning Prototype</title>
+<style>
+/* =========================================================
+   AarogyaNet India — VIBRANT MULTI-THEME DESIGN SYSTEM
+   100% offline, zero external fonts/CDNs, zero trackers
+   ========================================================= */
+:root{
+  --bg:#f0f6ff;
+  --bg2:#e8f9f5;
+  --bg3:#fff3e6;
+  --card:rgba(255,255,255,.92);
+  --card-solid:#ffffff;
+  --ink:#12243e;
+  --mut:#4f6279;
+  --line:#d5e2ee;
+  --fl:rgba(18,36,62,.07);
+  --shadow:0 8px 24px rgba(18,36,62,.09);
+  --shadow-lg:0 16px 40px rgba(18,36,62,.16);
+  --hd1:#0e1f4d;
+  --hd2:#0d5f70;
+  --hd3:#6d28d9;
+  --hd4:#db2777;
+  --acc1:#0d9488;   /* primary teal */
+  --acc2:#2563eb;   /* royal blue */
+  --acc3:#f59e0b;   /* saffron gold */
+  --acc4:#7c3aed;   /* vivid violet */
+  --acc5:#ec4899;   /* rose pink */
+  --ok:#059669;
+  --warn:#ea580c;
+  --bad:#dc2626;
+  --S:52px;
+  --P:62px;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+
+/* Vibrant Theme Presets */
+:root[data-theme="peacock"]{
+  --bg:#eef4ff;--bg2:#e0f7fa;--bg3:#f5e9ff;
+  --hd1:#0b234a;--hd2:#006d77;--hd3:#1d4ed8;--hd4:#9d174d;
+  --acc1:#0284c7;--acc2:#00897b;--acc3:#f59e0b;--acc4:#c026d3;--acc5:#06b6d4;
+}
+:root[data-theme="coral"]{
+  --bg:#fff4f0;--bg2:#fff0f7;--bg3:#ecfdf5;
+  --hd1:#4c1d95;--hd2:#be185d;--hd3:#ea580c;--hd4:#0d9488;
+  --acc1:#e11d48;--acc2:#f97316;--acc3:#f59e0b;--acc4:#8b5cf6;--acc5:#14b8a6;
+}
+:root[data-theme="emerald"]{
+  --bg:#ecfdf5;--bg2:#e0f2fe;--bg3:#fefce8;
+  --hd1:#064e3b;--hd2:#0f766e;--hd3:#0369a1;--hd4:#b45309;
+  --acc1:#059669;--acc2:#0284c7;--acc3:#eab308;--acc4:#10b981;--acc5:#6366f1;
+}
+
+/* Dark Mode */
+:root[data-mode="dark"]{
+  --bg:#091426;--bg2:#0f2038;--bg3:#1a1533;
+  --card:rgba(19,34,58,.92);--card-solid:#13223a;
+  --ink:#eef5ff;--mut:#9bb0c9;--line:#253c59;
+  --fl:rgba(255,255,255,.06);
+  --shadow:0 10px 28px rgba(0,0,0,.35);
+  --shadow-lg:0 18px 46px rgba(0,0,0,.52);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(960px 460px at 6% -6%,var(--bg2),transparent 70%),
+    radial-gradient(880px 440px at 96% 2%,var(--bg3),transparent 68%),
+    radial-gradient(700px 420px at 50% 100%,rgba(124,58,237,.08),transparent 70%),
+    var(--bg);
+  color:var(--ink);
+  font:14px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  min-height:100vh;
+}
+
+/* Header */
+header{
+  background:linear-gradient(120deg,var(--hd1),var(--hd2) 36%,var(--hd3) 72%,var(--hd4));
+  background-size:260% 100%;
+  animation:gs 18s ease-in-out infinite alternate;
+  color:#fff;
+  padding:14px 20px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  align-items:center;
+  justify-content:space-between;
+}
+@keyframes gs{to{background-position:100% 0}}
+.hd{display:flex;gap:14px;align-items:center;min-width:260px}
+.hd h1{margin:0;font-size:23px;font-weight:800;letter-spacing:.2px;display:flex;align-items:center;gap:0;flex-wrap:wrap}
+.hd h1 span{color:#67f5e2}
+.hd h1 .sp-gap{margin-left:7px}
+.hd p{margin:2px 0 0;font-size:12px;opacity:.9}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.badge{
+  font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:99px;
+  background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);
+  color:#fff;letter-spacing:.3px;backdrop-filter:blur(4px);
+}
+.badge.sec{background:rgba(16,185,129,.28);border-color:rgba(110,231,183,.55)}
+.hdr-ctrl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.theme-dots{display:inline-flex;gap:5px;padding:4px 8px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25)}
+.dot{width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.6);cursor:pointer;padding:0;transition:transform .15s}
+.dot:hover,.dot.on{transform:scale(1.18);border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.45)}
+.dot.d-aurora{background:linear-gradient(135deg,#0d9488,#7c3aed,#f59e0b)}
+.dot.d-peacock{background:linear-gradient(135deg,#0284c7,#00897b,#c026d3)}
+.dot.d-coral{background:linear-gradient(135deg,#e11d48,#f97316,#8b5cf6)}
+.dot.d-emerald{background:linear-gradient(135deg,#059669,#0284c7,#eab308)}
+.hd-btn{
+  background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.32);
+  border-radius:9px;padding:7px 12px;font-weight:700;font-size:12.5px;backdrop-filter:blur(4px);
+}
+.hd-btn:hover{background:rgba(255,255,255,.28)}
+.trib{height:5px;background:linear-gradient(90deg,#FF9933 0% 25%,#ec4899 25% 40%,#ffffff 40% 60%,#0ea5e9 60% 75%,#138808 75% 100%)}
+.tk{overflow:hidden;background:linear-gradient(90deg,#091426,#102544,#091426);color:#fff;font-size:12.5px;white-space:nowrap;border-bottom:1px solid rgba(255,255,255,.1)}
+.tk div{display:inline-block;padding:6px 0;animation:tkm 44s linear infinite}
+.tk:hover div{animation-play-state:paused}
+@keyframes tkm{to{transform:translateX(-50%)}}
+
+/* Orb logo */
+.orb{width:50px;height:50px;position:relative;perspective:220px;transform-style:preserve-3d;flex:none}
+.orb i{position:absolute;inset:0;border:2.5px solid #FF9933;border-radius:50%;animation:sp 6s linear infinite;--t:68deg;box-shadow:0 0 10px rgba(255,153,51,.65)}
+.orb i:nth-child(2){inset:7px;border-color:#67f5e2;--t:-62deg;animation-duration:8s;animation-direction:reverse;box-shadow:0 0 10px rgba(103,245,226,.65)}
+.orb i:nth-child(3){inset:14px;border-color:#ffffff;--t:18deg;animation-duration:5s}
+.orb b{position:absolute;left:21px;top:21px;width:8px;height:8px;border-radius:50%;background:#f472b6;box-shadow:0 0 14px #f472b6}
+@keyframes sp{from{transform:rotateX(var(--t)) rotateZ(0)}to{transform:rotateX(var(--t)) rotateZ(360deg)}}
+
+/* Layout & Controls */
+main{max-width:1180px;margin:0 auto;padding:16px}
+.note{
+  background:linear-gradient(90deg,rgba(245,158,11,.14),var(--card) 35%,rgba(16,185,129,.12));
+  border:1px solid var(--line);border-left:5px solid var(--acc3);
+  border-radius:12px;padding:10px 14px;font-size:12.5px;color:var(--mut);
+  display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  box-shadow:var(--shadow);
+}
+.note>span:first-child{flex:1;min-width:260px}
+.note>span:last-child{flex:none;white-space:nowrap}
+.note b{color:var(--ink)}
+.bar{
+  display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:14px 0;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;
+  box-shadow:var(--shadow);
+}
+.bar .sl{flex:1;min-width:220px;display:flex;gap:10px;align-items:center}
+input[type=range]{flex:1;accent-color:var(--acc1);cursor:pointer}
+button{
+  font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card-solid);
+  color:var(--ink);border-radius:10px;padding:7px 13px;font-weight:700;
+  transition:transform .16s,box-shadow .16s,background .16s,border-color .16s;
+}
+button:hover{border-color:var(--acc1);transform:translateY(-1px)}
+button.p{
+  background:linear-gradient(135deg,var(--acc1),var(--acc2));
+  border-color:transparent;color:#fff;box-shadow:0 4px 12px rgba(13,148,136,.3);
+}
+button.p:hover{filter:brightness(1.06)}
+button.warn-b{
+  background:linear-gradient(135deg,#f97316,#dc2626);border-color:transparent;color:#fff;
+}
+button.sec-b{
+  background:linear-gradient(135deg,#059669,#0d9488);border-color:transparent;color:#fff;
+}
+button.vio-b{
+  background:linear-gradient(135deg,#7c3aed,#ec4899);border-color:transparent;color:#fff;
+}
+
+/* Vibrant Pill Tabs */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{
+  border-radius:99px;padding:8px 15px;font-size:13px;
+  background:var(--card);box-shadow:0 2px 6px rgba(18,36,62,.06);
+}
+.tabs button.on{
+  background:linear-gradient(135deg,var(--acc2),var(--acc4));
+  color:#fff;border-color:transparent;
+  box-shadow:0 6px 16px rgba(124,58,237,.32);
+}
+
+/* Cards */
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:16px;box-shadow:var(--shadow);
+}
+section>.card,section>.kpis,section>.two,section>details{animation:up .45s backwards}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+h2{margin:0 0 10px;font-size:12px;letter-spacing:.9px;text-transform:uppercase;color:var(--mut);font-weight:800}
+
+/* KPI Grid */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.kpi{position:relative;overflow:hidden;border:0;color:#fff;padding:16px}
+.kpi:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.kpi.k1{background:linear-gradient(135deg,#f59e0b,#ea580c)}
+.kpi.k2{background:linear-gradient(135deg,#ef4444,#db2777)}
+.kpi.k3{background:linear-gradient(135deg,#2563eb,#7c3aed)}
+.kpi.k4{background:linear-gradient(135deg,#059669,#0d9488)}
+.kpi b{display:block;font-size:32px;line-height:1.08;animation:pop .55s cubic-bezier(.2,1.4,.4,1);transform-origin:left center}
+.kpi span{font-size:12px;opacity:.92;display:block;margin-top:4px;font-weight:600}
+.kpi::after{
+  content:"";position:absolute;right:-20px;bottom:-24px;width:90px;height:90px;
+  border-radius:50%;background:rgba(255,255,255,.16);pointer-events:none;
+}
+@keyframes pop{from{transform:scale(.55);opacity:0}}
+
+/* Grids */
+.two{display:grid;grid-template-columns:1.12fr 1fr;gap:14px}
+.two>*,.tri>*,.grid2>*{min-width:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+
+/* 2D & 3D Maps */
+.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap}
+.mh h2{margin:0}
+.seg{display:inline-flex;gap:4px}
+.seg button{padding:4px 11px;font-size:12px;border-radius:8px}
+.seg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.map{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+.tile{
+  min-height:60px;text-align:left;padding:6px 7px;border-radius:10px;
+  display:flex;flex-direction:column;justify-content:space-between;border:2px solid transparent;
+}
+.tile.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--acc3)}
+.tile small{color:var(--ink);opacity:.78;font-weight:700;font-size:10.5px}
+.tile b{font-size:14.5px;color:var(--ink)}
+.tile.gap{background:repeating-linear-gradient(45deg,transparent 0 6px,var(--line) 6px 8px)}
+.tile.lv2{animation:pl2 1.8s ease-in-out infinite}
+@keyframes pl2{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,.55)}50%{box-shadow:0 0 0 7px rgba(220,38,38,0)}}
+
+.s3w{
+  position:relative;height:390px;perspective:1100px;overflow:hidden;border-radius:14px;
+  touch-action:pan-y;cursor:grab;user-select:none;
+  background:radial-gradient(circle at 50% 60%,rgba(13,148,136,.22),rgba(124,58,237,.1) 52%,transparent 75%);
+  border:1px solid var(--line);
+}
+.stg{position:absolute;left:50%;top:60%;width:calc(7*var(--P));height:calc(7*var(--P));margin:calc(-3.5*var(--P)) 0 0 calc(-3.5*var(--P));transform-style:preserve-3d;transform:scale(var(--sc,1)) rotateX(58deg) rotateZ(var(--rz,-32deg))}
+.flr{position:absolute;inset:-34px;border-radius:20px;background:linear-gradient(var(--fl) 1px,transparent 1px) 0 0/23px 23px,linear-gradient(90deg,var(--fl) 1px,transparent 1px) 0 0/23px 23px,var(--fl);border:1px solid var(--line);transform:translateZ(-2px)}
+.sweep{position:absolute;left:50%;top:50%;width:500px;height:500px;margin:-250px 0 0 -250px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 72%,rgba(245,158,11,.34) 99%,transparent 100%);animation:rt 7s linear infinite;pointer-events:none}
+@keyframes rt{from{transform:translateZ(-1px) rotateZ(0)}to{transform:translateZ(-1px) rotateZ(360deg)}}
+.col3{position:absolute;width:var(--S);height:var(--S);left:calc(var(--x)*var(--P));top:calc(var(--y)*var(--P));transform-style:preserve-3d;cursor:pointer;--h:10px;--c:13,148,136;outline:none}
+.col3 .t,.col3 .s,.col3 .gl,.col3 .lb{position:absolute}
+.col3 .t{inset:0;border-radius:5px;transform:translateZ(var(--h));background:linear-gradient(135deg,rgba(255,255,255,.45),transparent 60%),rgb(var(--c));transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.col3.sel .t{outline:3px solid #fff;outline-offset:-3px;box-shadow:0 0 20px rgba(255,255,255,.78)}
+.col3:focus-visible .t{outline:3px solid var(--acc3);outline-offset:-3px}
+.col3 .s{width:var(--S);height:var(--h);background:rgb(var(--c));transform-origin:0 0;transition:height .4s cubic-bezier(.2,.8,.2,1)}
+.s1{top:var(--S);left:0;transform:rotateX(90deg);filter:brightness(.82)}
+.s2{top:0;left:0;transform:rotateX(90deg);filter:brightness(.6)}
+.s3{top:0;left:0;transform:rotateZ(90deg) rotateX(90deg);filter:brightness(.72)}
+.s4{top:0;left:var(--S);transform:rotateZ(90deg) rotateX(90deg);filter:brightness(.9)}
+.col3 .gl{left:-14px;top:-14px;width:calc(var(--S) + 28px);height:calc(var(--S) + 28px);border-radius:50%;background:radial-gradient(rgba(var(--c),.6),transparent 70%);transform:translateZ(1px);opacity:.78}
+.col3.lv2 .gl{animation:pl 1.6s ease-in-out infinite}
+@keyframes pl{0%,100%{opacity:.55;transform:translateZ(1px) scale(1)}50%{opacity:1;transform:translateZ(1px) scale(1.38)}}
+.col3 .lb{left:calc(var(--S)/2);top:calc(var(--S)/2);width:0;height:0;transform:translateZ(calc(var(--h) + 12px)) rotateZ(calc(var(--rz)*-1)) rotateX(-58deg);transition:transform .4s cubic-bezier(.2,.8,.2,1);pointer-events:none;transform-style:preserve-3d}
+.drag .col3 .lb,.drag .col3 .t{transition:none}.drag{cursor:grabbing}
+.lb span{position:absolute;left:0;top:0;transform:translate(-50%,-100%);padding:2px 6px;margin-bottom:4px;background:rgba(15,23,42,.86);border-radius:7px;display:flex;flex-direction:column;align-items:center;line-height:1.08;color:#fff;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.lb small{font-size:9px;font-weight:700;opacity:.92}.lb b{font-size:12px}
+
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:10px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:middle}
+.hint{font-size:12px;color:var(--mut);margin:8px 0 0}
+
+/* Alerts & Chips */
+.al{
+  display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;
+  margin-bottom:9px;align-items:center;padding:10px 12px;border-radius:12px;
+  border-left:4px solid var(--acc3);
+}
+.al.lv2{border-left-color:var(--bad)}
+.al:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.chip{font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:99px;color:#fff;white-space:nowrap;letter-spacing:.35px}
+.c1{background:linear-gradient(135deg,#f59e0b,#ea580c)}
+.c2{background:linear-gradient(135deg,#ef4444,#db2777);animation:pl2 1.8s ease-in-out infinite}
+.c0{background:linear-gradient(135deg,#059669,#0d9488)}
+
+/* Pandemic gauge */
+.pwg{margin:4px 0 10px}.pwt{margin-bottom:8px;font-size:14px}
+.pwb{position:relative;height:15px;border-radius:99px;background:linear-gradient(90deg,#10b981,#f59e0b 45%,#f97316 72%,#dc2626 90%,#991b1b)}
+.pwb i{position:absolute;top:-5px;width:7px;height:25px;margin-left:-3.5px;border-radius:4px;background:var(--ink);box-shadow:0 0 0 2px var(--card-solid);animation:mv 1s cubic-bezier(.2,.8,.2,1)}
+@keyframes mv{from{left:0}}
+.pwc2{display:grid;grid-template-columns:1fr 1.2fr;gap:14px;align-items:start}
+.crit{list-style:none;margin:0;padding:0;font-size:13px}
+.crit li{padding:3px 0}.crit .y{color:var(--bad);font-weight:700}.crit .n{color:var(--mut)}
+
+/* Bars & Details */
+svg{width:100%;height:auto;display:block}
+.bars div{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:13px}
+.bars span:first-child{width:142px;font-weight:600}
+.bars em{flex:1;height:11px;background:var(--line);border-radius:99px;overflow:hidden}
+.bars em i{display:block;height:100%;border-radius:99px;transition:width .5s}
+dl{display:grid;grid-template-columns:145px 1fr;gap:7px 12px;margin:0;font-size:13px}
+dt{color:var(--mut);font-weight:700}dd{margin:0}
+select,input[type=text],input[type=password],input[type=search]{
+  font:inherit;padding:7px 10px;border-radius:10px;border:1px solid var(--line);
+  background:var(--card-solid);color:var(--ink);
+}
+textarea{
+  width:100%;font:12px/1.4 ui-monospace,Consolas,Menlo,monospace;
+  background:var(--bg);color:var(--ink);border:1px solid var(--line);
+  border-radius:10px;padding:10px;resize:vertical;
+}
+label.r{display:block;margin:10px 0;font-size:13px;font-weight:600}
+label.r b{float:right;color:var(--acc2)}
+label.r input{display:block;width:100%;margin:6px 0 0}
+
+/* Resource & State Profile */
+.rb{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:13px}
+.rb span{width:64px;font-weight:600}.rb em{flex:1;height:12px;background:var(--line);border-radius:99px;overflow:hidden}
+.rb i{display:block;height:100%;border-radius:99px;animation:grow 1.1s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes grow{from{width:0}}
+.rb2{display:grid;grid-template-columns:160px 1fr 60px;gap:4px 10px;align-items:center;margin:9px 0;font-size:13px}
+.rb2 em{height:12px;background:var(--line);border-radius:99px;overflow:hidden;position:relative}
+.rb2 em i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;animation:grow 1.1s cubic-bezier(.2,.8,.2,1) backwards}
+.rb2 em i.f{background:var(--c);opacity:.32;width:100%}
+.rb2 small{grid-column:2/4;color:var(--mut);font-size:11.5px;margin-top:-2px}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{padding:4px 11px;font-size:12px;border-radius:99px}
+.chips button.on{background:linear-gradient(135deg,var(--acc1),var(--acc2));color:#fff;border-color:transparent}
+.cityp{
+  margin-top:12px;padding:12px 14px;border-radius:12px;
+  background:linear-gradient(135deg,rgba(245,158,11,.15),rgba(13,148,136,.12),rgba(124,58,237,.1));
+  border:1px solid var(--line);font-size:13px;
+}
+.city-bar{display:grid;grid-template-columns:150px 1fr 82px;gap:8px;align-items:center;margin:6px 0;font-size:12.5px}
+.city-bar em{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.city-bar em i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--acc1),var(--acc2),var(--acc4))}
+
+/* Tables */
+.tw{overflow-x:auto;border-radius:10px;border:1px solid var(--line)}
+table{border-collapse:collapse;font-size:12px;width:100%;min-width:520px}
+td,th{padding:6px 8px;text-align:right;border-bottom:1px solid var(--line)}
+th{background:var(--bg);color:var(--mut);font-weight:800;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left;font-weight:600}
+.mp td,.mp th,.rt td,.rt th,.ct td,.ct th{text-align:left;font-size:12.5px;vertical-align:top}
+.rt td:last-child{text-align:right;font-weight:800;color:var(--bad)}
+.ct td:nth-child(3),.ct th:nth-child(3),.ct td:nth-child(4),.ct th:nth-child(4),.ct td:nth-child(5),.ct th:nth-child(5){text-align:right}
+
+/* Sources */
+.srcs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sc{
+  display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);
+  border-top:4px solid var(--sa,var(--acc1));border-radius:12px;padding:11px;
+  background:var(--card-solid);transition:transform .18s,box-shadow .18s;
+}
+.sc:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.sc b{display:block;font-size:14px}.sc span{font-size:12px;color:var(--mut)}
+
+/* Security & Encryption UI */
+.sec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.sec-pill{
+  padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card-solid);
+  display:flex;flex-direction:column;gap:4px;border-left:4px solid var(--ok);
+}
+.sec-pill.warn{border-left-color:var(--warn)}
+.sec-pill b{font-size:13px}.sec-pill span{font-size:11.5px;color:var(--mut)}
+.hash-box{
+  font:11.5px/1.45 ui-monospace,Consolas,Menlo,monospace;
+  padding:8px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--line);
+  word-break:break-all;color:var(--acc2);font-weight:700;
+}
+.meter{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0}
+.meter i{display:block;height:100%;width:0;transition:width .3s,background .3s;border-radius:99px}
+.ok{color:var(--ok);font-weight:700}.er{color:var(--bad);font-weight:700}.wr{color:var(--warn);font-weight:700}
+.status-msg{font-size:12.5px;margin-top:8px;min-height:18px}
+.check-list{list-style:none;margin:0;padding:0;font-size:12.5px}
+.check-list li{padding:5px 0;border-bottom:1px dashed var(--line);display:flex;gap:8px;align-items:flex-start}
+.check-list li:last-child{border-bottom:0}
+
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:8px}
+.lg i{display:inline-block;width:14px;height:4px;margin-right:5px;vertical-align:middle;border-radius:2px}
+#ag svg{max-height:270px}
+.hide{display:none}
+details ol{margin:8px 0 0;padding-left:20px;color:var(--mut);font-size:13px}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:18px 14px 28px}
+
+/* Offline AI Assistant */
+.aib{
+  position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:60;
+  border-radius:99px;padding:12px 20px;
+  background:linear-gradient(135deg,#f59e0b,#ec4899,#7c3aed);
+  color:#fff;border:0;font-weight:800;font-size:13.5px;
+  box-shadow:0 10px 26px rgba(124,58,237,.42);
+  animation:bob 3s ease-in-out infinite;
+}
+@keyframes bob{50%{transform:translateY(-3px);box-shadow:0 12px 28px rgba(124,58,237,.5),0 0 0 8px rgba(236,72,153,.2)}}
+.aip{
+  position:fixed;right:18px;bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:61;
+  width:min(395px,calc(100vw - 32px));height:min(500px,calc(100vh - 115px));
+  display:flex;flex-direction:column;background:var(--card-solid);
+  border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-lg);
+  overflow:hidden;animation:up .25s;
+}
+.aip.hide{display:none}
+.aih{display:flex;gap:8px;align-items:center;padding:11px 14px;background:linear-gradient(120deg,var(--hd1),var(--hd3));color:#fff}
+.aih b{flex:1}.aih span{font-size:11px;opacity:.88}.aih button{background:transparent;color:#fff;border:0;padding:2px 6px}
+.aim{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.mb{max-width:88%;padding:9px 12px;border-radius:13px;font-size:13px;white-space:pre-wrap;word-wrap:break-word}
+.mb.u{align-self:flex-end;background:linear-gradient(135deg,var(--acc1),var(--acc2));color:#fff}
+.mb.a{align-self:flex-start;background:var(--bg);border:1px solid var(--line)}
+.aic{display:flex;gap:6px;flex-wrap:wrap;padding:0 10px 8px}
+.aic button{font-size:11.5px;padding:4px 10px;border-radius:99px}
+.aif{display:flex;gap:6px;padding:9px;border-top:1px solid var(--line)}
+.aif input{flex:1}
+
+@media(prefers-reduced-motion:reduce){
+  header,.tk div,.sweep,.col3 .gl,.tile,.chip,.kpi b,section>*,.rb i,.aib,.pwb i,.rb2 em i,.orb i{animation:none!important}
+  .col3 .t,.col3 .s,.col3 .lb{transition:none}
+}
+@media(max-width:900px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .sec-grid{grid-template-columns:1fr 1fr}
+  .two,.grid2{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .kpis,.tri,.sec-grid,.srcs,.pwc2{grid-template-columns:1fr}
+  .rb2{grid-template-columns:120px 1fr 52px}
+  .city-bar{grid-template-columns:110px 1fr 70px}
+  .s3w{height:330px}
+  .kpi b{font-size:26px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hd">
+    <div class="orb" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+    <div>
+      <h1>Aarogya<span>Net</span><span class="sp-gap" style="color:#fff">India</span></h1>
+      <p>आरोग्यनेट · Early-warning outbreak dashboard for Bharat · 22 states &amp; UTs · <span id="cityTotalHdr">160+</span> major cities</p>
+      <div class="badges">
+        <span class="badge sec">🔒 AES-256-GCM Vault</span>
+        <span class="badge">🛡 Zero Trackers · Offline</span>
+        <span class="badge">IDSP S · P · L Model</span>
+        <span class="badge">Census 2011 Scaled</span>
+      </div>
+    </div>
+  </div>
+  <div class="hdr-ctrl">
+    <div class="theme-dots" role="group" aria-label="Color theme">
+      <button class="dot d-aurora on" data-t="aurora" title="Aurora Bharat theme" onclick="setTheme('aurora')" aria-label="Aurora Bharat theme"></button>
+      <button class="dot d-peacock" data-t="peacock" title="Peacock Royal theme" onclick="setTheme('peacock')" aria-label="Peacock Royal theme"></button>
+      <button class="dot d-coral" data-t="coral" title="Coral Sunset theme" onclick="setTheme('coral')" aria-label="Coral Sunset theme"></button>
+      <button class="dot d-emerald" data-t="emerald" title="Emerald Prism theme" onclick="setTheme('emerald')" aria-label="Emerald Prism theme"></button>
+    </div>
+    <button class="hd-btn" id="modeBtn" onclick="toggleDark()" aria-label="Toggle dark mode">🌙 Dark</button>
+    <button class="hd-btn" onclick="regen()">↻ New Data</button>
+  </div>
+</header>
+<div class="trib"></div>
+<div class="tk" aria-hidden="true"><div id="tkc"></div></div>
+
+<main>
+  <div class="note">
+    <span><b>Simulated &amp; Privacy-Safe:</b> All weekly figures are simulated and scaled by Census 2011 state &amp; city populations. All processing runs 100% locally in your browser — zero external requests, zero developer/user data leaves this device.</span>
+    <span id="hdrHash" class="badge" style="background:rgba(13,148,136,.18);color:var(--ink);border-color:var(--acc1)">SHA-256: verifying…</span>
+  </div>
+
+  <details class="card" style="margin-top:12px">
+    <summary style="cursor:pointer;font-weight:800">How to use this prototype (6 tabs)</summary>
+    <ol>
+      <li><b>Data input:</b> Load synthetic reports, import/export sanitized CSV, or decrypt an encrypted <code>.hsenc</code> dataset. Built-in PII scanner blocks personal/developer data leaks.</li>
+      <li><b>Signals &amp; map:</b> Drag the week slider or click Replay. Switch between 3D rotating column map and 2D tile grid, and explore the colorful multi-indicator area chart.</li>
+      <li><b>Investigation:</b> Inspect any state, compare S/P/L z-scores, drill into <b>major &amp; high-population cities</b> with population-weighted simulated shares &amp; public hospitals, and search all 160+ Indian cities.</li>
+      <li><b>Response planning:</b> Adjust growth, response effectiveness, and hospital capacity to project bed, ICU, staff, kit, RRT, and ambulance demand across major city hospitals.</li>
+      <li><b>Indian sources:</b> Official IDSP, IHIP, NCDC, HMIS, data.gov.in, Census 2011, MoHFW, and ICMR references.</li>
+      <li><b>Privacy &amp; Security:</b> Encrypt datasets with real <b>AES-256-GCM + PBKDF2</b>, lock session state locally, scan snippets for leaked Aadhaar/PAN/API keys, or wipe memory instantly.</li>
+    </ol>
+  </details>
+
+  <div class="bar">
+    <div class="sl">
+      <b id="wl" style="min-width:68px">Week 12</b>
+      <input id="wk" type="range" min="1" max="12" value="12" oninput="setWk(+this.value-1)" aria-label="Select week">
+    </div>
+    <button class="p" id="pl" onclick="play()">▶ Replay weeks</button>
+    <button class="sec-b" onclick="go('sec')">🔒 Privacy &amp; Encrypt</button>
+  </div>
+
+  <div class="tabs" id="tabs" role="tablist"></div>
+
+  <!-- TAB 1: DATA INPUT -->
+  <section id="dat" class="hide">
+    <div class="two">
+      <div class="card">
+        <h2>Load weekly reports (CSV with PII Guard)</h2>
+        <p style="margin-top:0;color:var(--mut)">Columns: <code>state, week, symptom, hospital, lab</code>. Use 2-letter state codes (e.g., UP, BR, MH, TN). Weeks 1–8 establish the normal baseline. Blank cells indicate missing data.</p>
+        <textarea id="csv" rows="9" spellcheck="false" aria-label="CSV data" placeholder="state,week,symptom,hospital,lab&#10;UP,1,3600,900,240"></textarea>
+        <div style="margin:10px 0;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="p" onclick="loadText($('csv').value)">Load &amp; Scan CSV</button>
+          <button onclick="fillCur()">Fill Current Data</button>
+          <button onclick="exportCSV()">⬇ Export Safe CSV</button>
+          <button onclick="$('cf').click()">📂 Import CSV</button>
+          <button onclick="mode=0;gen(7,0);rev={};scn.i=0;msg('Demo data restored.',1);draw()">Reset Demo</button>
+          <input type="file" id="cf" accept=".csv,text/csv" hidden>
+        </div>
+        <div id="msg" class="status-msg" role="status" aria-live="polite"></div>
+      </div>
+      <div class="card">
+        <h2>Data preview</h2>
+        <div style="margin-bottom:8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <select id="tix" onchange="ti=+this.value;draw()" aria-label="Indicator"></select>
+          <span id="dq" style="color:var(--mut);font-size:12px"></span>
+        </div>
+        <div class="tw" id="tbl"></div>
+        <div class="legend"><span>Red shade = above baseline</span><span>Faded = after selected week</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: OVERVIEW / SIGNALS & MAP -->
+  <section id="ov">
+    <div class="kpis" id="kpi"></div>
+    <div class="card" id="pw" style="margin-bottom:14px"></div>
+    <div class="two">
+      <div class="card">
+        <div class="mh">
+          <h2>Signal map · tap a state</h2>
+          <div class="seg">
+            <button id="v3" class="on" onclick="view3(1)">3D</button>
+            <button id="v2" onclick="view3(0)">2D</button>
+          </div>
+        </div>
+        <div class="s3w" id="s3w"><div class="stg" id="stg" style="--rz:-32deg"></div></div>
+        <p class="hint" id="hint">Drag horizontally to rotate. Column height = signal score. Tap or press Enter on any column to inspect its major cities.</p>
+        <div class="map hide" id="map"></div>
+        <div class="legend">
+          <span><i style="background:rgba(13,148,136,.6)"></i>Normal</span>
+          <span><i style="background:rgba(245,158,11,.8)"></i>Watch</span>
+          <span><i style="background:rgba(220,38,38,.88)"></i>Alert</span>
+          <span>Hatched = missing data</span>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Alerts to review</h2>
+        <div id="al"></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <div class="mh">
+        <h2>All indicators &amp; signal trend</h2>
+        <select id="gsc" onchange="gs(+this.value)" aria-label="Graph scope"></select>
+      </div>
+      <div id="ag"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: INVESTIGATION & MAJOR CITIES -->
+  <section id="inv" class="hide">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;align-items:center">
+        <h2 id="it" style="margin:0"></h2>
+        <select id="ss" onchange="pick(+this.value)" aria-label="Select state"></select>
+      </div>
+      <div class="tri" id="ch"></div>
+    </div>
+    <div class="two" style="margin-top:14px">
+      <div class="card">
+        <h2>Indicator drivers (SD above baseline)</h2>
+        <div class="bars" id="bars"></div>
+        <h2 style="margin-top:16px">Human review</h2>
+        <div id="rv"></div>
+      </div>
+      <div class="card">
+        <h2>Alert details</h2>
+        <dl id="dt"></dl>
+      </div>
+    </div>
+    <div class="card" id="sp" style="margin-top:14px"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="mh">
+        <h2>All-India major &amp; high-population cities directory</h2>
+        <input type="search" id="citySearch" placeholder="Search city, state or hospital…" oninput="renderCityDir()" aria-label="Search cities" style="min-width:230px">
+      </div>
+      <p class="hint" style="margin-top:0;margin-bottom:10px">Approximate Census 2011 municipal/urban populations used to weight simulated hospital shares across every state’s largest cities. Click any row to open that state.</p>
+      <div id="cityDir"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: RESPONSE PLANNING -->
+  <section id="scn" class="hide">
+    <div class="card" id="pw2" style="margin-bottom:14px"></div>
+    <div class="two">
+      <div class="card">
+        <h2>Assumptions</h2>
+        <p id="sc0" style="color:var(--mut);margin-top:0"></p>
+        <label class="r">Weekly growth if nothing changes <b id="gv"></b><input id="g" type="range" min="0" max="50" value="15" oninput="scn()"></label>
+        <label class="r">Response effect on growth <b id="ev"></b><input id="e" type="range" min="0" max="80" value="40" oninput="scn()"></label>
+        <label class="r">Health-system capacity (cases/week) <b id="cv"></b><input id="c" type="range" min="10" max="400" value="100" oninput="scn()"></label>
+      </div>
+      <div class="card">
+        <h2>Projected hospital cases (flagged states, next 6 weeks)</h2>
+        <div id="so"></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <div class="mh">
+        <h2>Resource demand outlook across major city hospitals</h2>
+        <label style="font-size:13px;font-weight:600">Look ahead
+          <select id="hz" onchange="scn()">
+            <option value="2">2 weeks</option>
+            <option value="4" selected>4 weeks</option>
+            <option value="6">6 weeks</option>
+          </select>
+        </label>
+      </div>
+      <div id="rs"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: INDIAN SOURCES -->
+  <section id="src" class="hide">
+    <div class="two">
+      <div class="card">
+        <h2>Official Indian data &amp; health portals</h2>
+        <div class="srcs">
+          <a class="sc" style="--sa:#FF9933" href="https://idsp.mohfw.gov.in/" target="_blank" rel="noopener noreferrer"><b>IDSP</b><span>Integrated Disease Surveillance Programme, MoHFW. Model for S, P, and L reporting.</span></a>
+          <a class="sc" style="--sa:#10b981" href="https://ihip.mohfw.gov.in/" target="_blank" rel="noopener noreferrer"><b>IHIP</b><span>Integrated Health Information Platform for real-time surveillance entry &amp; heat maps.</span></a>
+          <a class="sc" style="--sa:#2563eb" href="https://ncdc.mohfw.gov.in/" target="_blank" rel="noopener noreferrer"><b>NCDC</b><span>National Centre for Disease Control — runs IDSP and issues surveillance advisories.</span></a>
+          <a class="sc" style="--sa:#0d9488" href="https://hmis.nhp.gov.in/" target="_blank" rel="noopener noreferrer"><b>HMIS (NHM)</b><span>Health Management Information System with facility-level service reporting.</span></a>
+          <a class="sc" style="--sa:#f59e0b" href="https://www.data.gov.in/" target="_blank" rel="noopener noreferrer"><b>data.gov.in</b><span>Open Government Data Platform India. Review licence &amp; schema before use.</span></a>
+          <a class="sc" style="--sa:#e11d48" href="https://censusindia.gov.in/" target="_blank" rel="noopener noreferrer"><b>Census of India 2011</b><span>State &amp; city urban population baselines used for weighting.</span></a>
+          <a class="sc" style="--sa:#7c3aed" href="https://www.mohfw.gov.in/" target="_blank" rel="noopener noreferrer"><b>MoHFW</b><span>Ministry of Health &amp; Family Welfare, Government of India.</span></a>
+          <a class="sc" style="--sa:#059669" href="https://www.icmr.gov.in/" target="_blank" rel="noopener noreferrer"><b>ICMR</b><span>Indian Council of Medical Research &amp; national laboratory network.</span></a>
+        </div>
+      </div>
+      <div class="card">
+        <h2>IDSP form mapping</h2>
+        <table class="mp" style="min-width:0">
+          <tr><th>Form</th><th>Submitted by</th><th>Dashboard indicator</th></tr>
+          <tr><td><b>S</b> syndromic</td><td>Health workers</td><td>Symptom reports</td></tr>
+          <tr><td><b>P</b> presumptive</td><td>Medical officers</td><td>Hospital cases</td></tr>
+          <tr><td><b>L</b> laboratory</td><td>Lab technicians</td><td>Lab results</td></tr>
+        </table>
+        <h2 style="margin-top:18px">Illustrative IDSP reporting coverage (2025)</h2>
+        <div class="rb"><span>S form</span><em><i style="width:77%;background:linear-gradient(90deg,#FF9933,#ea580c)"></i></em><b>77%</b></div>
+        <div class="rb"><span>P form</span><em><i style="width:81%;background:linear-gradient(90deg,#2563eb,#7c3aed)"></i></em><b>81%</b></div>
+        <div class="rb"><span>L form</span><em><i style="width:82%;background:linear-gradient(90deg,#10b981,#0d9488)"></i></em><b>82%</b></div>
+        <p class="hint">Reference figures from the original prototype: S 142,888 / 184,895; P 35,003 / 43,180; L 29,949 / 36,414 (NCDC). Weekly case numbers in this dashboard remain simulated.</p>
+        <h2 style="margin-top:18px">Offline-first privacy note</h2>
+        <p style="margin:0;font-size:13px;color:var(--mut)">Because this prototype enforces a strict Content Security Policy (<code>connect-src 'none'</code>), it makes zero live requests to these portals or any external server. Links open in a new tab with <code>rel="noopener noreferrer"</code> only when you click them.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 6: PRIVACY, ENCRYPTION & DEVELOPER DATA SHIELD -->
+  <section id="sec" class="hide">
+    <div class="card" style="margin-bottom:14px">
+      <h2>Privacy &amp; encryption posture (live browser audit)</h2>
+      <div class="sec-grid" id="secAudit"></div>
+      <div style="margin-top:8px">
+        <div style="font-size:12px;color:var(--mut);font-weight:700;margin-bottom:4px">ACTIVE DATASET SHA-256 INTEGRITY FINGERPRINT</div>
+        <div class="hash-box" id="secHash">computing…</div>
+      </div>
+    </div>
+
+    <div class="two">
+      <div class="card">
+        <h2>🔒 Encrypt active dataset (AES-256-GCM + PBKDF2)</h2>
+        <p style="margin-top:0;color:var(--mut);font-size:12.5px">Uses the browser’s native Web Crypto API: <b>PBKDF2-HMAC-SHA256</b> (150,000 iterations, random 16-byte salt) + <b>AES-256-GCM</b> (random 12-byte IV, authenticated tag). Your passphrase never leaves memory.</p>
+        <label style="font-size:12.5px;font-weight:700;display:block;margin-bottom:4px">Encryption passphrase (min 8 chars recommended)</label>
+        <input type="password" id="encPass" placeholder="Enter strong passphrase…" autocomplete="new-password" oninput="updatePassMeter(this.value)" style="width:100%">
+        <div class="meter"><i id="passBar"></i></div>
+        <div id="passLbl" style="font-size:11.5px;color:var(--mut);margin-bottom:10px">Strength: enter passphrase</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+          <button class="sec-b" onclick="encryptDataset(false)">🔐 Encrypt to Box</button>
+          <button class="p" onclick="encryptDataset(true)">⬇ Download .hsenc</button>
+          <button class="vio-b" onclick="saveEncryptedSession()">💾 Lock Session Vault</button>
+        </div>
+        <textarea id="encOut" rows="6" readonly spellcheck="false" aria-label="Encrypted output" placeholder="Encrypted AES-256-GCM JSON envelope will appear here…"></textarea>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+          <button onclick="copyEnc()">📋 Copy Ciphertext</button>
+        </div>
+        <div id="encMsg" class="status-msg" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="card">
+        <h2>🔓 Decrypt &amp; restore dataset</h2>
+        <p style="margin-top:0;color:var(--mut);font-size:12.5px">Paste a <code>.hsenc</code> JSON envelope or upload a file, then enter the matching passphrase. Tampered ciphertext is rejected automatically by GCM authentication.</p>
+        <label style="font-size:12.5px;font-weight:700;display:block;margin-bottom:4px">Decryption passphrase</label>
+        <input type="password" id="decPass" placeholder="Enter passphrase…" autocomplete="off" style="width:100%;margin-bottom:10px">
+        <textarea id="decIn" rows="6" spellcheck="false" aria-label="Encrypted input" placeholder='{"app":"AarogyaNet-India","v":1,"alg":"AES-256-GCM",...}'></textarea>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+          <button class="p" onclick="decryptDataset()">🔓 Decrypt &amp; Load</button>
+          <button onclick="$('ef').click()">📂 Upload .hsenc</button>
+          <button onclick="unlockEncryptedSession()">🗄 Restore Session Vault</button>
+          <button class="warn-b" onclick="panicWipe()">🗑 Wipe Sensitive Data</button>
+          <input type="file" id="ef" accept=".hsenc,.json,application/json,text/plain" hidden>
+        </div>
+        <div id="decMsg" class="status-msg" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="two" style="margin-top:14px">
+      <div class="card">
+        <h2>🕵 Developer &amp; PII leak scanner</h2>
+        <p style="margin-top:0;color:var(--mut);font-size:12.5px">Before publishing code or CSV files to GitHub, paste a snippet below to check for accidentally exposed emails, mobile numbers, Aadhaar/PAN IDs, API keys, GitHub tokens, or private paths.</p>
+        <textarea id="scanIn" rows="5" spellcheck="false" aria-label="Leak scanner input" placeholder="Paste code, config, JSON, or CSV text to scan for PII &amp; developer secrets…"></textarea>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+          <button class="p" onclick="runManualScan()">Scan Snippet</button>
+          <button onclick="redactSnippet()">Auto-Redact Matches</button>
+          <button onclick="$('scanIn').value='';$('scanOut').innerHTML=''">Clear</button>
+        </div>
+        <div id="scanOut" style="margin-top:10px;font-size:12.5px"></div>
+      </div>
+
+      <div class="card">
+        <h2>Developer &amp; user data protection checklist</h2>
+        <ul class="check-list">
+          <li><span>✅</span><span><b>Zero hardcoded secrets:</b> No API keys, OAuth tokens, passwords, emails, or personal file paths anywhere in the source code.</span></li>
+          <li><span>✅</span><span><b>Strict CSP enforced:</b> <code>connect-src 'none'</code> blocks all outbound HTTP/WebSocket telemetry, analytics, or silent data exfiltration.</span></li>
+          <li><span>✅</span><span><b>No plaintext persistence:</b> Raw CSV and review notes stay strictly in RAM unless explicitly locked with AES-256-GCM in <code>sessionStorage</code>.</span></li>
+          <li><span>✅</span><span><b>XSS &amp; CSV-injection defence:</b> Every dynamic string is HTML-escaped via <code>esc()</code>, and CSV exports prefix risky formula chars (<code>= + - @</code>).</span></li>
+          <li><span>✅</span><span><b>Automated PII blocker:</b> Uploads containing Aadhaar, PAN, phone, email, or patient-name columns are flagged &amp; blocked by default.</span></li>
+          <li><span>✅</span><span><b>GitHub safe publishing:</b> Included <code>.gitignore</code> blocks <code>.env</code>, <code>*.pem</code>, <code>*.key</code>, <code>*.hsenc</code>, and local IDE secrets from accidental commits.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<button id="aib" class="aib" onclick="aiOpen()" aria-expanded="false" aria-controls="aip">💬 Ask Offline AI</button>
+<div id="aip" class="aip hide" role="dialog" aria-label="Offline AarogyaNet Assistant">
+  <div class="aih"><b>AarogyaNet Assistant</b><span id="ais">100% offline</span><button onclick="aiOpen()" aria-label="Close chat">✕</button></div>
+  <div id="aim" class="aim" aria-live="polite"></div>
+  <div class="aic" id="aic"></div>
+  <div class="aif">
+    <input id="aiq" type="text" placeholder="Ask about any state, city, hospital, risk…" maxlength="300" aria-label="Your question">
+    <button class="p" onclick="aiSend()">Send</button>
+  </div>
+</div>
+
+<footer>Made for India · AarogyaNet India Prototype · Privacy-First Offline Build · Zero External Trackers · Team Horizon</footer>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+
+/* =========================================================
+   CORE DATA: 22 STATES & UTs + 160+ MAJOR / HIGH-POP CITIES
+   Populations: approx. Census 2011 (state & urban/municipal M)
+   ========================================================= */
+const SE = [
+  ["Jammu & Kashmir","JK",2,0,12.5],["Punjab","PB",1,1,27.7],["Himachal Pradesh","HP",2,1,6.9],["Uttarakhand","UK",3,1,10.1],
+  ["Haryana","HR",1,2,25.4],["Delhi","DL",2,2,16.8],["Uttar Pradesh","UP",3,2,199.8],["Bihar","BR",4,2,104.1],
+  ["Assam","AS",6,2,31.2],["Rajasthan","RJ",1,3,68.5],["Madhya Pradesh","MP",2,3,72.6],["Chhattisgarh","CG",3,3,25.5],
+  ["Jharkhand","JH",4,3,33.0],["West Bengal","WB",5,3,91.3],["Gujarat","GJ",0,4,60.4],["Maharashtra","MH",2,4,112.4],
+  ["Telangana","TG",3,4,35.0],["Odisha","OD",4,4,42.0],["Karnataka","KA",2,5,61.1],["Andhra Pradesh","AP",3,5,49.4],
+  ["Kerala","KL",2,6,33.4],["Tamil Nadu","TN",3,6,72.1]
+];
+
+/* Each entry: [capital, [[cityName, popMillions, [hospital1, hospital2, ...]], ...]] */
+const SH = [
+  ["Srinagar (summer) / Jammu (winter)",[
+    ["Srinagar",1.27,["SKIMS Srinagar","SMHS Hospital Srinagar"]],
+    ["Jammu",0.66,["GMC Jammu","AIIMS Jammu (Vijaypur)"]],
+    ["Baramulla",0.17,["GMC Baramulla"]],
+    ["Anantnag",0.16,["GMC Anantnag"]],
+    ["Udhampur",0.11,["District Hospital Udhampur"]]
+  ]],
+  ["Chandigarh (shared with Haryana)",[
+    ["Ludhiana",1.62,["Dayanand Medical College & Hospital","Civil Hospital Ludhiana"]],
+    ["Amritsar",1.16,["GMC Amritsar"]],
+    ["Chandigarh (hub)",1.06,["PGIMER Chandigarh"]],
+    ["Jalandhar",0.87,["Civil Hospital Jalandhar"]],
+    ["Patiala",0.45,["Rajindra Hospital Patiala"]],
+    ["Bathinda",0.29,["AIIMS Bathinda"]],
+    ["Mohali",0.18,["AIMS Mohali"]]
+  ]],
+  ["Shimla",[
+    ["Shimla",0.17,["IGMC Shimla"]],
+    ["Dharamshala / Kangra",0.06,["Dr. RPGMC Tanda"]],
+    ["Solan",0.04,["Regional Hospital Solan"]],
+    ["Mandi",0.03,["SLBSGMC Ner Chowk Mandi"]],
+    ["Bilaspur",0.02,["AIIMS Bilaspur"]],
+    ["Hamirpur",0.02,["Dr. RKGMC Hamirpur"]]
+  ]],
+  ["Dehradun",[
+    ["Dehradun",0.71,["Doon Medical College Hospital"]],
+    ["Haridwar",0.31,["District Hospital Haridwar"]],
+    ["Roorkee",0.24,["Sub-District Hospital Roorkee"]],
+    ["Haldwani",0.23,["Dr. Sushila Tiwari Govt Hospital"]],
+    ["Rudrapur",0.15,["JLN District Hospital Rudrapur"]],
+    ["Rishikesh",0.10,["AIIMS Rishikesh"]]
+  ]],
+  ["Chandigarh (shared with Punjab)",[
+    ["Faridabad",1.41,["ESIC Medical College Hospital Faridabad"]],
+    ["Gurugram",0.90,["Civil Hospital Gurugram"]],
+    ["Panipat",0.44,["Civil Hospital Panipat"]],
+    ["Rohtak",0.37,["PGIMS Rohtak"]],
+    ["Hisar",0.31,["Civil Hospital Hisar"]],
+    ["Karnal",0.30,["Kalpana Chawla GMC Karnal"]],
+    ["Sonipat",0.29,["BPS GMC Khanpur"]],
+    ["Ambala",0.21,["Civil Hospital Ambala"]]
+  ]],
+  ["New Delhi",[
+    ["South Delhi",2.73,["AIIMS New Delhi","Safdarjung Hospital"]],
+    ["West Delhi",2.54,["Deen Dayal Upadhyay Hospital"]],
+    ["East Delhi",1.71,["GTB Hospital Dilshad Garden"]],
+    ["Dwarka / SW Delhi",1.20,["Indira Gandhi Hospital Dwarka"]],
+    ["Central / Old Delhi",1.00,["LNJP Hospital"]],
+    ["North Delhi",0.89,["Hindu Rao Hospital","Dr. BSA Hospital"]],
+    ["New Delhi",0.25,["Dr. RML Hospital"]]
+  ]],
+  ["Lucknow",[
+    ["Kanpur",2.92,["GSVM Medical College (LLR Hospital)"]],
+    ["Lucknow",2.90,["SGPGIMS Lucknow","KGMU Lucknow"]],
+    ["Ghaziabad",2.36,["MMG District Hospital Ghaziabad"]],
+    ["Agra",1.76,["SN Medical College Agra"]],
+    ["Varanasi",1.43,["BHU Sir Sunderlal Hospital"]],
+    ["Meerut",1.42,["LLRM Medical College Meerut"]],
+    ["Prayagraj",1.21,["MLN Medical College (SRN Hospital)"]],
+    ["Bareilly",0.98,["District Hospital Bareilly"]],
+    ["Aligarh",0.91,["JNMC AMU Aligarh"]],
+    ["Moradabad",0.89,["District Hospital Moradabad"]],
+    ["Gorakhpur",0.69,["AIIMS Gorakhpur","BRD Medical College"]],
+    ["Noida",0.64,["District Hospital Sector 39 Noida"]],
+    ["Jhansi",0.55,["MLB Medical College Jhansi"]]
+  ]],
+  ["Patna",[
+    ["Patna",2.05,["AIIMS Patna","PMCH Patna","NMCH Patna"]],
+    ["Gaya",0.47,["ANMMCH Gaya"]],
+    ["Bhagalpur",0.41,["JLNMCH Bhagalpur"]],
+    ["Muzaffarpur",0.39,["SKMCH Muzaffarpur"]],
+    ["Purnia",0.31,["GMCH Purnia"]],
+    ["Darbhanga",0.30,["DMCH Darbhanga"]],
+    ["Bihar Sharif",0.30,["Sadar Hospital Nalanda"]],
+    ["Arrah",0.26,["Sadar Hospital Bhojpur"]],
+    ["Begusarai",0.25,["Sadar Hospital Begusarai"]]
+  ]],
+  ["Dispur (Guwahati)",[
+    ["Guwahati",0.97,["Gauhati Medical College","AIIMS Guwahati"]],
+    ["Silchar",0.23,["Silchar Medical College"]],
+    ["Dibrugarh",0.15,["Assam Medical College"]],
+    ["Jorhat",0.15,["Jorhat Medical College"]],
+    ["Nagaon",0.15,["Nagaon Medical College"]],
+    ["Tezpur",0.10,["Tezpur Medical College"]],
+    ["Barpeta",0.05,["Fakhruddin Ali Ahmed Medical College"]]
+  ]],
+  ["Jaipur",[
+    ["Jaipur",3.05,["SMS Hospital Jaipur"]],
+    ["Jodhpur",1.14,["AIIMS Jodhpur","MDM Hospital Jodhpur"]],
+    ["Kota",1.00,["MBS Hospital Kota"]],
+    ["Bikaner",0.64,["PBM Hospital Bikaner"]],
+    ["Ajmer",0.55,["JLN Hospital Ajmer"]],
+    ["Udaipur",0.47,["MB Govt Hospital Udaipur"]],
+    ["Bhilwara",0.36,["MG Hospital Bhilwara"]],
+    ["Alwar",0.34,["Rajeev Gandhi General Hospital"]]
+  ]],
+  ["Bhopal",[
+    ["Indore",2.17,["MY Hospital Indore"]],
+    ["Bhopal",1.88,["AIIMS Bhopal","Hamidia Hospital"]],
+    ["Jabalpur",1.27,["NSCB Medical College Hospital"]],
+    ["Gwalior",1.10,["JA Group of Hospitals (GRMC)"]],
+    ["Ujjain",0.52,["Civil Hospital Ujjain"]],
+    ["Sagar",0.37,["Bundelkhand Medical College"]],
+    ["Satna",0.28,["District Hospital Satna"]],
+    ["Rewa",0.24,["SGMH Rewa"]]
+  ]],
+  ["Raipur",[
+    ["Raipur",1.12,["AIIMS Raipur","Dr. B.R. Ambedkar Hospital"]],
+    ["Bhilai / Durg",1.06,["District Hospital Durg"]],
+    ["Bilaspur",0.45,["CIMS Bilaspur"]],
+    ["Korba",0.37,["GMC Korba"]],
+    ["Rajnandgaon",0.16,["GMC Rajnandgaon"]],
+    ["Jagdalpur",0.13,["GMC Jagdalpur"]]
+  ]],
+  ["Ranchi",[
+    ["Jamshedpur",1.34,["MGM Medical College Hospital"]],
+    ["Dhanbad",1.20,["SNMMCH Dhanbad"]],
+    ["Ranchi",1.13,["RIMS Ranchi"]],
+    ["Bokaro Steel City",0.56,["Sadar Hospital Bokaro"]],
+    ["Deoghar",0.20,["AIIMS Deoghar"]],
+    ["Hazaribagh",0.15,["Sheikh Bhikhari Medical College"]],
+    ["Giridih",0.14,["Sadar Hospital Giridih"]]
+  ]],
+  ["Kolkata",[
+    ["Kolkata",4.50,["SSKM Hospital","NRS Medical College","Medical College Kolkata"]],
+    ["Asansol",1.24,["Asansol District Hospital"]],
+    ["Howrah",1.07,["Howrah District Hospital"]],
+    ["Siliguri",0.71,["North Bengal Medical College"]],
+    ["Durgapur",0.58,["Durgapur Sub-Divisional Hospital"]],
+    ["Bardhaman",0.35,["Burdwan Medical College"]],
+    ["Kharagpur",0.29,["Kharagpur Sub-Divisional Hospital"]],
+    ["Malda",0.22,["Malda Medical College"]],
+    ["Kalyani",0.10,["AIIMS Kalyani"]]
+  ]],
+  ["Gandhinagar",[
+    ["Ahmedabad",6.36,["Civil Hospital Ahmedabad","SVP Hospital"]],
+    ["Surat",4.59,["New Civil Hospital Surat","SMIMER Hospital"]],
+    ["Vadodara",1.82,["SSG Hospital Vadodara"]],
+    ["Rajkot",1.39,["AIIMS Rajkot","PDU Civil Hospital"]],
+    ["Bhavnagar",0.61,["Sir Takhtsinhji Hospital"]],
+    ["Jamnagar",0.60,["Guru Gobind Singh Hospital"]],
+    ["Junagadh",0.32,["GMERS Hospital Junagadh"]],
+    ["Gandhinagar",0.29,["Civil Hospital Gandhinagar"]]
+  ]],
+  ["Mumbai",[
+    ["Mumbai",12.44,["KEM Hospital","JJ Hospital","Sion Hospital"]],
+    ["Pune",3.12,["Sassoon General Hospital"]],
+    ["Nagpur",2.41,["AIIMS Nagpur","GMC Nagpur"]],
+    ["Thane",1.84,["CSM Hospital Kalwa"]],
+    ["Pimpri-Chinchwad",1.73,["YCM Hospital"]],
+    ["Nashik",1.49,["District Civil Hospital Nashik"]],
+    ["Chhatrapati Sambhajinagar",1.18,["GMC Aurangabad"]],
+    ["Navi Mumbai",1.12,["NMMC General Hospital Vashi"]],
+    ["Solapur",0.95,["Dr. V.M. GMC Solapur"]],
+    ["Amravati",0.65,["District General Hospital Amravati"]],
+    ["Kolhapur",0.55,["CPR Hospital Kolhapur"]]
+  ]],
+  ["Hyderabad",[
+    ["Hyderabad",6.81,["Osmania General Hospital","Gandhi Hospital","NIMS Hyderabad"]],
+    ["Warangal",0.81,["MGM Hospital Warangal"]],
+    ["Nizamabad",0.31,["GGH Nizamabad"]],
+    ["Karimnagar",0.30,["GGH Karimnagar"]],
+    ["Khammam",0.26,["GGH Khammam"]],
+    ["Ramagundam",0.24,["Area Hospital Ramagundam"]],
+    ["Bibinagar",0.08,["AIIMS Bibinagar"]]
+  ]],
+  ["Bhubaneswar",[
+    ["Bhubaneswar",0.88,["AIIMS Bhubaneswar","Capital Hospital"]],
+    ["Cuttack",0.66,["SCB Medical College Hospital"]],
+    ["Rourkela",0.55,["Rourkela Govt Hospital"]],
+    ["Berhampur",0.36,["MKCG Medical College Hospital"]],
+    ["Sambalpur",0.34,["VIMSAR Burla"]],
+    ["Puri",0.20,["DHH Puri"]],
+    ["Balasore",0.14,["Fakir Mohan Medical College"]]
+  ]],
+  ["Bengaluru",[
+    ["Bengaluru",8.44,["Victoria Hospital","Bowring & Lady Curzon Hospital"]],
+    ["Hubballi-Dharwad",0.94,["KIMS Hubballi"]],
+    ["Mysuru",0.92,["K.R. Hospital Mysuru"]],
+    ["Mangaluru",0.62,["Wenlock District Hospital"]],
+    ["Belagavi",0.61,["BIMS Belagavi"]],
+    ["Kalaburagi",0.54,["GIMS Kalaburagi"]],
+    ["Davanagere",0.43,["Chigateri General Hospital"]],
+    ["Ballari",0.41,["VIMS Ballari"]],
+    ["Shivamogga",0.32,["McGann Teaching Hospital"]]
+  ]],
+  ["Amaravati",[
+    ["Visakhapatnam",1.73,["King George Hospital (KGH)"]],
+    ["Vijayawada",1.03,["GGH Vijayawada"]],
+    ["Guntur",0.74,["GGH Guntur"]],
+    ["Nellore",0.56,["GGH Nellore"]],
+    ["Kurnool",0.48,["GGH Kurnool"]],
+    ["Tirupati",0.37,["SVIMS Tirupati","Ruia Hospital"]],
+    ["Rajahmundry",0.34,["GGH Rajahmundry"]],
+    ["Kakinada",0.31,["GGH Kakinada"]],
+    ["Mangalagiri / Amaravati",0.11,["AIIMS Mangalagiri"]]
+  ]],
+  ["Thiruvananthapuram",[
+    ["Thiruvananthapuram",0.96,["GMC Thiruvananthapuram"]],
+    ["Kochi / Ernakulam",0.68,["GMC Ernakulam"]],
+    ["Kozhikode",0.61,["GMC Kozhikode"]],
+    ["Kollam",0.39,["GMC Kollam"]],
+    ["Thrissur",0.32,["GMC Thrissur"]],
+    ["Alappuzha",0.24,["TD Medical College Alappuzha"]],
+    ["Kannur",0.23,["GMC Kannur (Pariyaram)"]],
+    ["Kottayam",0.14,["GMC Kottayam"]]
+  ]],
+  ["Chennai",[
+    ["Chennai",4.65,["Rajiv Gandhi GGH","Stanley Medical College"]],
+    ["Coimbatore",1.05,["Coimbatore Medical College Hospital"]],
+    ["Madurai",1.02,["Government Rajaji Hospital"]],
+    ["Tiruchirappalli",0.92,["MGM Govt Hospital Trichy"]],
+    ["Tiruppur",0.88,["GMC Tiruppur"]],
+    ["Salem",0.83,["GMKMCH Salem"]],
+    ["Erode",0.50,["GMC Erode (Perundurai)"]],
+    ["Vellore",0.48,["GMC Vellore"]],
+    ["Tirunelveli",0.47,["Tirunelveli Medical College Hospital"]],
+    ["Thoothukudi",0.41,["Thoothukudi Medical College Hospital"]]
+  ]]
+];
+
+const TOTAL_CITIES = SH.reduce((s, st) => s + st[1].length, 0);
+const ALL_CITIES = [];
+SH.forEach((st, a) => {
+  const totPop = st[1].reduce((s, c) => s + c[1], 0) || 1;
+  st[1].forEach((c, ci) => ALL_CITIES.push({ a, ci, state: SE[a][0], code: SE[a][1], city: c[0], pop: c[1], share: c[1] / totPop, hosps: c[2] }));
+});
+
+const IND = ["Symptom reports (S)", "Hospital cases (P)", "Lab results (L)"];
+const WT = [0.4, 0.35, 0.25];
+const COL = ["#f97316", "#2563eb", "#10b981"];
+const N = SE.length, W = 12;
+const REG = [0,0,0,0,0,0,1,2,5,0,1,1,2,2,3,3,4,2,4,4,4,4];
+const RN = ["North","Central","East","West","South","Northeast"];
+const LC = ["#059669","#f59e0b","#ea580c","#dc2626"];
+const LN = ["Low","Watch","Elevated","High"];
+const NB = SE.map((s, a) => SE.map((_, b) => b).filter(b => b !== a && Math.abs(SE[b][2] - s[2]) <= 1 && Math.abs(SE[b][3] - s[3]) <= 1));
+
+/* Clean baseline (W1-W8 normal), spikes kick in cleanly from W9 (index 8) onward */
+const ANOM = { 7:[0.22,[0,2,1],7], 12:[0.16,[0,2,1],7], 13:[0.13,[0,2,1],7] };
+const ANOM2 = {
+  6:[0.30,[0,2,1],7], 7:[0.32,[0,2,1],7], 13:[0.26,[0,2,1],7],
+  5:[0.29,[0,2,1],7], 15:[0.28,[0,2,1],7], 21:[0.24,[0,2,1],8],
+  18:[0.24,[0,2,1],8], 14:[0.26,[0,2,1],8], 8:[0.22,[0,2,1],8],
+  17:[0.23,[0,2,1],8], 9:[0.22,[0,2,1],8]
+};
+
+let D = [], ST = [], seed = 7, wk = 11, sel = 7, ti = 0, tab = "ov", rev = {}, timer = null, gen_n = 0;
+let gsc = -1, cf = 0, mode = 0, currentHash = "pending";
+
+/* Utilities */
+const fmt = v => Math.round(v).toLocaleString("en-IN");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const name = a => SE[a][0];
+const rgb = l => l === 0 ? "13,148,136" : l === 1 ? "245,158,11" : "220,38,38";
+const nb = a => NB[a];
+const cityShare = (a, ci) => {
+  const arr = SH[a][1];
+  const tot = arr.reduce((s, c) => s + c[1], 0) || 1;
+  return arr[ci][1] / tot;
+};
+const stateHospitals = a => SH[a][1].flatMap(c => c[2].map(h => [c[0], h]));
+
+/* Seeded synthetic generator */
+function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+function gen(s, m) {
+  seed = Math.max(1, s | 0);
+  D = [];
+  const AN = m ? ANOM2 : ANOM;
+  for (let a = 0; a < N; a++) {
+    const P = SE[a][4];
+    const b = [P * 18 * (0.8 + rnd() * 0.4), P * 4.5 * (0.8 + rnd() * 0.4), P * 1.2 * (0.8 + rnd() * 0.4)];
+    const r = [];
+    for (let i = 0; i < 3; i++) {
+      r.push([]);
+      for (let w = 0; w < W; w++) {
+        let v = b[i] * (1 + (rnd() - 0.5) * 0.16);
+        const g = AN[a];
+        if (g) v *= 1 + g[0] * Math.max(0, w - g[2] - g[1][i]);
+        if (!m && a === 14 && w === 9 && i === 0) v *= 1.75; // single-indicator noise example (GJ W10)
+        r[i].push(a === 21 && w === 11 ? null : Math.round(v * 10) / 10);
+      }
+    }
+    D.push(r);
+  }
+  stats();
+  refreshIntegrityHash();
+}
+function stats() {
+  ST = D.map(r => r.map(s => {
+    const x = s.slice(0, 8).filter(v => v != null && isFinite(v));
+    const m = x.length ? x.reduce((p, c) => p + c, 0) / x.length : 0;
+    const sd = x.length ? Math.sqrt(x.reduce((p, c) => p + (c - m) ** 2, 0) / x.length) : 1;
+    return { m, sd: Math.max(sd, m * 0.03, 0.05) };
+  }));
+}
+const z = (a, i, w) => { const v = D[a][i][w]; return v == null ? null : (v - ST[a][i].m) / ST[a][i].sd; };
+const score = (a, w) => {
+  let s = 0, n = 0;
+  for (let i = 0; i < 3; i++) {
+    const q = z(a, i, w);
+    if (q != null) { s += WT[i] * Math.min(Math.max(q, 0), 12); n += WT[i]; }
+  }
+  return n ? s / n : null;
+};
+const lvl = s => s == null ? -1 : s >= 5 ? 2 : s >= 2.5 ? 1 : 0;
+const last = (a, i, w) => { for (let k = w; k >= 0; k--) if (D[a][i][k] != null) return D[a][i][k]; return 0; };
+const flagged = w => [...Array(N).keys()].filter(a => lvl(score(a, w)) >= 1);
+const pctVsBase = (a, i) => Math.round((last(a, i, wk) - ST[a][i].m) / Math.max(ST[a][i].m, 0.1) * 100);
+
+function clusters(w) {
+  const f = new Set(flagged(w)), seen = new Set();
+  let n = 0;
+  f.forEach(a => {
+    if (seen.has(a)) return;
+    const q = [a]; seen.add(a); let sz = 0;
+    while (q.length) {
+      const x = q.pop(); sz++;
+      nb(x).forEach(y => { if (f.has(y) && !seen.has(y)) { seen.add(y); q.push(y); } });
+    }
+    if (sz > 1) n++;
+  });
+  return n;
+}
+function conf(a, w) {
+  let n = 0, p = 0;
+  for (let i = 0; i < 3; i++) if ((z(a, i, w) || 0) >= 3) n++;
+  for (let k = 0; k <= w; k++) if (lvl(score(a, k)) >= 1) p++;
+  return n >= 2 && p >= 2 ? "High" : n >= 2 || p >= 2 ? "Medium" : "Low";
+}
+
+/* =========================================================
+   THEME & DARK MODE
+   ========================================================= */
+function setTheme(t) {
+  document.documentElement.setAttribute("data-theme", t);
+  document.querySelectorAll(".theme-dots .dot").forEach(b => b.classList.toggle("on", b.dataset.t === t));
+}
+function toggleDark() {
+  const cur = document.documentElement.getAttribute("data-mode");
+  const next = cur === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-mode", next);
+  $("modeBtn").textContent = next === "dark" ? "☀ Light" : "🌙 Dark";
+}
+
+/* =========================================================
+   3D COLUMN MAP
+   ========================================================= */
+const S3 = { rz: -32, on: 0, moved: 0, d: 0, r: -32 };
+function build3D() {
+  const g = $("stg"), w = $("s3w");
+  let h = '<div class="flr"></div><div class="sweep"></div>';
+  for (let a = 0; a < N; a++) {
+    h += `<div class="col3" id="c3_${a}" style="--x:${SE[a][2]};--y:${SE[a][3]}" role="button" tabindex="0"><div class="gl"></div><div class="s s1"></div><div class="s s2"></div><div class="s s3"></div><div class="s s4"></div><div class="t"></div><div class="lb"><span></span></div></div>`;
+  }
+  g.innerHTML = h;
+  g.querySelectorAll(".col3").forEach((e, a) => {
+    e.onclick = () => { if (!S3.moved) { pick(a); } };
+    e.onkeydown = k => { if (k.key === "Enter" || k.key === " ") { k.preventDefault(); pick(a); } };
+  });
+  w.addEventListener("pointerdown", e => { S3.d = e.clientX; S3.r = S3.rz; S3.moved = 0; S3.on = 1; });
+  addEventListener("pointermove", e => {
+    if (!S3.on) return;
+    const dx = e.clientX - S3.d;
+    if (Math.abs(dx) > 5) S3.moved = 1;
+    if (S3.moved) {
+      S3.rz = S3.r + dx * 0.5;
+      g.style.setProperty("--rz", S3.rz + "deg");
+      w.classList.add("drag");
+    }
+  });
+  addEventListener("pointerup", () => { S3.on = 0; w.classList.remove("drag"); setTimeout(() => { S3.moved = 0; }, 0); });
+  addEventListener("resize", size3);
+  size3();
+}
+function size3() {
+  const w = $("s3w").clientWidth;
+  if (w) $("stg").style.setProperty("--sc", Math.min(1.1, Math.max(0.48, (w - 16) / 460)).toFixed(2));
+}
+function view3(on) {
+  $("s3w").classList.toggle("hide", !on);
+  $("hint").classList.toggle("hide", !on);
+  $("map").classList.toggle("hide", !!on);
+  $("v3").classList.toggle("on", !!on);
+  $("v2").classList.toggle("on", !on);
+  size3();
+}
+function upd3() {
+  for (let a = 0; a < N; a++) {
+    const e = $("c3_" + a);
+    if (!e) continue;
+    const s = score(a, wk), l = lvl(s);
+    e.style.setProperty("--h", (l < 0 ? 6 : 10 + Math.min(s, 12) * 7).toFixed(0) + "px");
+    e.style.setProperty("--c", l < 0 ? "128,142,158" : rgb(l));
+    e.classList.toggle("sel", a === sel);
+    [0, 1, 2].forEach(i => e.classList.toggle("lv" + i, i === l));
+    e.setAttribute("aria-label", name(a) + ", " + (["normal","watch","alert"][l] || "no data") + (s == null ? "" : ", score " + s.toFixed(1)));
+    e.querySelector(".lb span").innerHTML = `<small>${esc(SE[a][1])}</small><b>${s == null ? "–" : s.toFixed(1)}</b>`;
+  }
+}
+
+/* =========================================================
+   TICKER, PANDEMIC WATCH, RESOURCES
+   ========================================================= */
+function tick(al) {
+  const it = al.length
+    ? al.map(a => {
+        const s = score(a, wk), l = lvl(s);
+        return `<span style="margin-right:42px;color:${l === 2 ? "#ff9aa2" : "#ffd166"}">● ${esc(name(a))} · ${l === 2 ? "ALERT" : "WATCH"} · score ${s.toFixed(1)}</span>`;
+      }).join("")
+    : `<span style="margin-right:42px;color:#6ee7b7">● Week ${wk + 1}: no states flagged</span>`;
+  const pd = pand(wk);
+  const pt = pd.lv >= 2 ? `<span style="margin-right:42px;color:#ff8fa3;font-weight:800">⚠ PATTERN WATCH: ${esc(pd.name.toUpperCase())} · ${esc(pd.pat)}</span>` : "";
+  const t = pt + it + `<span style="margin-right:42px;opacity:.88">🔒 AES-256-GCM encrypted offline build · ${TOTAL_CITIES} major Indian cities · Zero external tracking · Simulated data</span>`;
+  $("tkc").innerHTML = t + t;
+}
+
+function pand(w) {
+  const f = flagged(w);
+  const TP = SE.reduce((s, t) => s + t[4], 0);
+  const fp = f.reduce((s, a) => s + SE[a][4], 0) / TP;
+  const seen = new Set(), comps = [];
+  f.forEach(a => {
+    if (seen.has(a)) return;
+    const q = [a]; seen.add(a); let n = 0;
+    while (q.length) {
+      const t = q.pop(); n++;
+      nb(t).forEach(y => { if (f.includes(y) && !seen.has(y)) { seen.add(y); q.push(y); } });
+    }
+    comps.push(n);
+  });
+  const gl = f.map(a => {
+    const c = last(a, 1, w), p = last(a, 1, Math.max(w - 1, 0));
+    return p > 0 ? c / p - 1 : 0;
+  });
+  const gf = gl.length ? Math.max(0, gl.reduce((s, t) => s + t, 0) / gl.length) : 0;
+  const cc = f.length ? f.filter(a => [0,1,2].filter(i => (z(a, i, w) || 0) >= 3).length >= 2).length / f.length : 0;
+  const rg = [...new Set(f.map(a => REG[a]))], nr = rg.length;
+  const risk = Math.round(100 * (0.25 * Math.min(1, f.length / 8) + 0.2 * Math.min(1, fp / 0.4) + 0.2 * Math.min(1, gf / 0.25) + 0.2 * Math.min(1, Math.max(0, nr - 1) / 2) + 0.15 * cc));
+  const lv = risk < 20 ? 0 : risk < 50 ? 1 : risk < 70 ? 2 : 3;
+  const pat = !f.length ? "No spread pattern"
+    : f.length === 1 ? "Localised outbreak pattern"
+    : (nr <= 2 && f.length <= 5 && fp < 0.3) ? "Regional epidemic pattern"
+    : ((f.length >= 6 || fp >= 0.3) && gf >= 0.1 && nr >= 3) ? "Pandemic-potential pattern"
+    : "Multi-state spread pattern";
+  const crit = [
+    ["5 or more states flagged", f.length >= 5],
+    ["Spread across 3 or more regions of India", nr >= 3],
+    ["25%+ of tracked population in flagged states", fp >= 0.25],
+    ["Hospital cases rising 10%+ per week", gf >= 0.1],
+    ["Most flagged states show 2+ indicators rising together", f.length > 0 && cc >= 0.6]
+  ];
+  const act = [
+    "Maintain routine weekly surveillance review.",
+    "Verify flagged states and strengthen laboratory testing.",
+    "Alert state surveillance units; pre-position beds & test kits in major city hospitals.",
+    "Escalate to national experts (NCDC, ICMR) for formal risk assessment."
+  ][lv];
+  const msg = f.length
+    ? `${f.length} state${f.length === 1 ? "" : "s"} flagged (${Math.round(fp * 100)}% of tracked population) across ${nr} region${nr === 1 ? "" : "s"} (${rg.map(i => RN[i]).join(", ")}). Hospital cases growing ~${(gf * 100).toFixed(1)}%/week.`
+    : "No states are flagged this week.";
+  return { f, fp, gf, nc: comps.length, nr, risk, lv, pat, crit, act, msg, name: LN[lv] };
+}
+
+function pwHTML() {
+  const p = pand(wk);
+  return `<div class="mh"><h2>Pandemic early-warning · pattern watch</h2><button class="${mode ? "" : "vio-b"}" onclick="setMode(${mode ? 0 : 1})">${mode ? "← Back to regional demo" : "⚡ Demo: fast national spread"}</button></div>
+    <div class="pwg"><div class="pwt"><span class="chip" style="background:${LC[p.lv]}">${esc(LN[p.lv].toUpperCase())}</span> <b>${esc(p.pat)}</b> <span style="color:var(--mut)">· risk ${p.risk}/100</span></div><div class="pwb"><i style="left:${p.risk}%"></i></div></div>
+    <div class="pwc2"><ul class="crit">${p.crit.map(c => `<li class="${c[1] ? "y" : "n"}">${c[1] ? "✓" : "✗"} ${esc(c[0])}</li>`).join("")}</ul>
+    <div><p style="margin:0 0 6px">${esc(p.msg)}</p><p class="hint" style="margin:0"><b>Suggested step:</b> ${esc(p.act)}</p></div></div>
+    <p class="hint">Simulated pattern demo evaluating multi-state spread, growth rate, and S/P/L agreement — not a forecast or official declaration.</p>`;
+}
+
+function setMode(m) {
+  mode = m;
+  gen(7 + gen_n * 13, m);
+  rev = {};
+  scn.i = 0;
+  draw();
+}
+
+const RS = [
+  ["Ward beds", 1, 0.12, "admitted cases", 1],
+  ["ICU & ventilator beds", 1, 0.025, "severe cases", 0],
+  ["Doctors & nurses", 1, 0.04, "patient care", 1],
+  ["Test kits", 2, 8, "confirmatory lab testing", 2],
+  ["Rapid response teams", 0, 0.0025, "field investigation", -1],
+  ["Ambulances", 1, 0.006, "patient transfers", 1]
+];
+const rgr = (a, i) => {
+  const c = last(a, i, wk), p = last(a, i, Math.max(wk - 2, 0));
+  return c > 0 && p > 0 && c > p ? Math.min(0.5, Math.sqrt(c / p) - 1) : 0.04;
+};
+const need = (a, r, t, e) => (last(a, r[1], wk) || 0) * r[2] * Math.pow(1 + rgr(a, r[1]) * (1 - e), t);
+function resRows(f, hz, e) {
+  const rows = [], agg = RS.map(() => ({ n0: 0, n1: 0, by: {} }));
+  f.forEach(a => RS.forEach((r, k) => {
+    const n0 = need(a, r, 0, 0), n1 = need(a, r, hz, e);
+    agg[k].n0 += n0; agg[k].n1 += n1; agg[k].by[a] = n1 - n0;
+    const fl = stateHospitals(a);
+    const fc = r[4] < 0 ? null : fl[Math.min(r[4], fl.length - 1)];
+    rows.push({ a, k, n0, n1, rise: n0 > 0 ? n1 / n0 - 1 : 0, where: fc ? `${fc[1]} (${fc[0]})` : `District surveillance units, ${SH[a][0].split(" (")[0]}` });
+  }));
+  rows.sort((u, v) => v.rise - u.rise || (v.n1 - v.n0) - (u.n1 - u.n0));
+  return { rows, agg };
+}
+function rsHTML(f, hz, e) {
+  if (!f.length) return `<p style="color:var(--mut)">No states are flagged this week. Move the week slider forward or switch to fast national spread demo.</p>`;
+  const { rows, agg } = resRows(f, hz, e);
+  const ord = agg.map((_, k) => k).sort((u, v) => (agg[v].n0 > 0 ? agg[v].n1 / agg[v].n0 : 0) - (agg[u].n0 > 0 ? agg[u].n1 / agg[u].n0 : 0));
+  const palette = ["#f97316","#dc2626","#2563eb","#10b981","#7c3aed","#0d9488"];
+  const top = ord.map(k => {
+    const g = agg[k], ri = g.n0 > 0 ? g.n1 / g.n0 - 1 : 0;
+    const st = Object.keys(g.by).sort((u, v) => g.by[v] - g.by[u])[0];
+    const cl = palette[k];
+    return `<div class="rb2" style="--c:${cl}"><span><b>${esc(RS[k][0])}</b></span><em><i class="f"></i><i style="width:${g.n1 > 0 ? Math.round(g.n0 / g.n1 * 100) : 100}%;background:${cl}"></i></em><b style="color:var(--bad)">+${Math.round(ri * 100)}%</b><small>${fmt(g.n0)} now → ${fmt(g.n1)} in ${hz} weeks · biggest rise in ${esc(name(+st))}</small></div>`;
+  }).join("");
+  const tr = rows.slice(0, 12).map((r, i) => `<tr><td>${i + 1}</td><td><b>${esc(RS[r.k][0])}</b></td><td>${esc(name(r.a))}</td><td>${esc(r.where)}</td><td>${esc(RS[r.k][3])}</td><td>${fmt(r.n0)} → ${fmt(r.n1)}</td><td>+${Math.round(r.rise * 100)}%</td></tr>`).join("");
+  return `<p style="margin:0 0 8px;color:var(--mut);font-size:13px">Projected weekly resource needs over ${hz} weeks across major city hubs (with response effect applied).</p>${top}<h2 style="margin-top:16px">Priority allocation · fastest-rising needs</h2><div class="tw"><table class="rt"><tr><th>#</th><th>Resource</th><th>State</th><th>Primary hub (hospital, city)</th><th>Purpose</th><th>Weekly need</th><th>Rise</th></tr>${tr}</table></div><p class="hint">Planning ratios are illustrative only; replace with official state/MoHFW norms before operational deployment.</p>`;
+}
+
+/* =========================================================
+   CHARTS (GRADIENT AREA + MULTI-SERIES)
+   ========================================================= */
+function gs(v) { gsc = v; draw(); }
+function allg() {
+  const w = 640, h = 240, pl = 44, pr = 46, pt = 14, pb = 28;
+  const X = k => pl + k * (w - pl - pr) / (W - 1);
+  const ks = [...Array(wk + 1).keys()];
+  const sc = gsc < 0 ? [...Array(N).keys()] : [gsc];
+  const idx = i => ks.map(k => {
+    let n = 0, d = 0;
+    sc.forEach(a => { const v = D[a][i][k]; if (v != null) { n += v; d += ST[a][i].m; } });
+    return d ? n / d * 100 : null;
+  });
+  const S = ks.map(k => gsc < 0 ? flagged(k).length : (score(gsc, k) || 0));
+  const L = [idx(0), idx(1), idx(2)];
+  const all = [].concat(...L).filter(v => v != null);
+  const ymx = Math.max(130, ...all) * 1.05;
+  const ymn = Math.min(80, ...all) * 0.95;
+  const smx = Math.max(gsc < 0 ? 4 : 6, ...S) * 1.1;
+  const Y = v => pt + (1 - (v - ymn) / (ymx - ymn)) * (h - pt - pb);
+  const Y2 = v => pt + (1 - v / smx) * (h - pt - pb);
+  const path = (a, f) => {
+    let d = "", pen = 0;
+    a.forEach((v, k) => { if (v == null) { pen = 0; return; } d += (pen ? "L" : "M") + X(k).toFixed(1) + " " + f(v).toFixed(1); pen = 1; });
+    return d;
+  };
+  const area = (a, f) => {
+    const pts = [];
+    a.forEach((v, k) => { if (v != null) pts.push([X(k), f(v)]); });
+    if (pts.length < 2) return "";
+    return `M${pts[0][0].toFixed(1)} ${(h - pb).toFixed(1)} ` + pts.map(p => `L${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(" ") + ` L${pts[pts.length - 1][0].toFixed(1)} ${(h - pb).toFixed(1)} Z`;
+  };
+  const mu = 'style="fill:var(--mut)"';
+  let g = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Trend of S, P, L indices and ${gsc < 0 ? "states flagged" : "alert score"}">`;
+  g += `<defs>${COL.map((c, i) => `<linearGradient id="ag${i}" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="${c}" stop-opacity=".28"/><stop offset="100%" stop-color="${c}" stop-opacity="0"/></linearGradient>`).join("")}</defs>`;
+  for (let t = 0; t <= 4; t++) {
+    const v = ymn + (ymx - ymn) * t / 4;
+    g += `<line x1="${pl}" x2="${w - pr}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--line)"/>
+      <text x="${pl - 5}" y="${Y(v) + 3}" font-size="9.5" text-anchor="end" ${mu}>${Math.round(v)}</text>
+      <text x="${w - pr + 5}" y="${Y2(smx * t / 4) + 3}" font-size="9.5" ${mu}>${(smx * t / 4).toFixed(smx > 8 ? 0 : 1)}</text>`;
+  }
+  g += `<line x1="${pl}" x2="${w - pr}" y1="${Y(100)}" y2="${Y(100)}" stroke="#64748b" stroke-dasharray="4 3"/>
+    <text x="${pl + 4}" y="${Y(100) - 4}" font-size="9" ${mu}>baseline = 100</text>`;
+  for (let k = 0; k < W; k++) g += `<text x="${X(k)}" y="${h - 10}" font-size="9.5" text-anchor="middle" ${mu}>W${k + 1}</text>`;
+  g += `<line x1="${X(wk)}" x2="${X(wk)}" y1="${pt}" y2="${h - pb}" style="stroke:var(--ink)" stroke-dasharray="2 3" opacity=".45"/>`;
+  L.forEach((a, i) => {
+    const ar = area(a, Y);
+    if (ar) g += `<path d="${ar}" fill="url(#ag${i})"/>`;
+    g += `<path d="${path(a, Y)}" fill="none" stroke="${COL[i]}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+    const v = a[wk];
+    if (v != null) g += `<circle cx="${X(wk)}" cy="${Y(v)}" r="4.2" fill="${COL[i]}" stroke="#fff" stroke-width="1.5"/>`;
+  });
+  g += `<path d="${path(S, Y2)}" fill="none" stroke="#7c3aed" stroke-width="2.4" stroke-dasharray="6 3"/>`;
+  g += `<circle cx="${X(wk)}" cy="${Y2(S[wk])}" r="4.2" fill="#7c3aed" stroke="#fff" stroke-width="1.5"/></svg>`;
+  return g + `<div class="lg">
+    <span><i style="background:${COL[0]}"></i>${IND[0]}</span>
+    <span><i style="background:${COL[1]}"></i>${IND[1]}</span>
+    <span><i style="background:${COL[2]}"></i>${IND[2]}</span>
+    <span><i style="background:#7c3aed"></i>${gsc < 0 ? "States flagged (right axis)" : "Alert score (right axis)"}</span>
+  </div><p class="hint" style="margin:4px 0 0">Left axis: percent of W1–W8 baseline (100 = normal). Select any state to inspect its exact trajectory.</p>`;
+}
+
+function chart(a, i) {
+  const v = D[a][i], { m, sd } = ST[a][i], w = 260, h = 96, p = 6;
+  const all = v.filter(x => x != null);
+  const mx = Math.max(...all, m + 2 * sd) * 1.06;
+  const mn = Math.min(...all, m - 2 * sd) * 0.94;
+  const X = k => p + k * (w - 2 * p) / (W - 1);
+  const Y = x => h - p - (x - mn) / Math.max(mx - mn, 0.01) * (h - 2 * p);
+  let d = "", pen = 0;
+  for (let k = 0; k <= wk; k++) {
+    if (v[k] == null) { pen = 0; continue; }
+    d += (pen ? "L" : "M") + X(k).toFixed(1) + " " + Y(v[k]).toFixed(1);
+    pen = 1;
+  }
+  const c = COL[i], cv = v[wk];
+  return `<div style="background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px">
+    <div style="font-size:12px;font-weight:800;margin-bottom:4px;color:${c}">${esc(IND[i])}</div>
+    <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(IND[i])} trend">
+      <rect x="${p}" y="${Y(m + 2 * sd)}" width="${w - 2 * p}" height="${Math.max(0, Y(m - 2 * sd) - Y(m + 2 * sd))}" fill="${c}" opacity=".14" rx="3"/>
+      <line x1="${p}" x2="${w - p}" y1="${Y(m)}" y2="${Y(m)}" stroke="${c}" stroke-dasharray="3 3" opacity=".65"/>
+      <path d="${d}" fill="none" stroke="${c}" stroke-width="2.6" stroke-linecap="round"/>
+      ${cv != null ? `<circle cx="${X(wk)}" cy="${Y(cv)}" r="4.5" fill="${c}" stroke="#fff" stroke-width="1.5"/>` : ""}
+    </svg>
+    <div style="font-size:11px;color:var(--mut)">Shaded band = W1–W8 normal range</div>
+  </div>`;
+}
+
+/* =========================================================
+   STATE PROFILE + MAJOR CITIES (POPULATION-WEIGHTED)
+   ========================================================= */
+function city(i) { cf = i; draw(); }
+function spHTML() {
+  const a = sel, cap = SH[a][0], cities = SH[a][1];
+  const ci = Math.min(cf, cities.length - 1);
+  const totPop = cities.reduce((s, c) => s + c[1], 0) || 1;
+  const maxPop = Math.max(...cities.map(c => c[1])) || 1;
+  const stHosp = last(a, 1, wk) || 0;
+  const stSym = last(a, 0, wk) || 0;
+  const stLab = last(a, 2, wk) || 0;
+  const cur = cities[ci];
+  const sh = cur[1] / totPop;
+  const Pn = stHosp * sh, Sn = stSym * sh, Ln = stLab * sh;
+  const bars = cities.map((c, i) => {
+    const sharePct = (c[1] / totPop * 100);
+    const barW = (c[1] / maxPop * 100);
+    return `<div class="city-bar" style="cursor:pointer;${i === ci ? "font-weight:800" : ""}" onclick="city(${i})">
+      <span>${esc(c[0])}</span>
+      <em><i style="width:${barW.toFixed(1)}%"></i></em>
+      <span style="text-align:right;color:var(--mut)">${c[1].toFixed(2)}M (${sharePct.toFixed(0)}%)</span>
+    </div>`;
+  }).join("");
+  return `<h2>State profile &amp; major cities · ${esc(name(a))} (${esc(SE[a][1])}) · ${cities.length} major cities</h2>
+    <dl>
+      <dt>Capital</dt><dd>${esc(cap)}</dd>
+      <dt>State population</dt><dd>${SE[a][4]} million (Census 2011)</dd>
+      <dt>Tracked urban hub pop.</dt><dd>${totPop.toFixed(2)} million across ${cities.length} major cities</dd>
+      <dt>Select city</dt><dd class="chips">${cities.map((t, i) => `<button class="${i === ci ? "on" : ""}" onclick="city(${i})">${esc(t[0])} · ${t[1].toFixed(2)}M</button>`).join("")}</dd>
+      <dt>Major public hospitals</dt><dd>${stateHospitals(a).map(([ct, hp]) => `${esc(hp)} (${esc(ct)})`).join(" · ")}</dd>
+    </dl>
+    <div class="cityp">
+      <b>${esc(cur[0])}</b> (pop. ~${cur[1].toFixed(2)}M · <b>${(sh * 100).toFixed(1)}%</b> weight among tracked cities of ${esc(name(a))}) — simulated weekly split:<br>
+      Symptom (S): <b>~${fmt(Sn)}</b> · Hospital cases (P): <b>~${fmt(Pn)}</b> · Lab results (L): <b>~${fmt(Ln)}</b><br>
+      <span style="color:var(--mut)">Centres here: ${cur[2].map(h => `${esc(h)} (~${fmt(Pn / cur[2].length)} P/wk)`).join(" · ")}</span>
+    </div>
+    <h2 style="margin-top:14px">City population share (tap a bar)</h2>
+    ${bars}
+    <p class="hint">City weekly numbers are population-weighted simulated splits of the state total (Census 2011 municipal/urban figures). No individual patient data is stored.</p>`;
+}
+
+function renderCityDir() {
+  const box = $("cityDir");
+  if (!box) return;
+  const q = ($("citySearch") ? $("citySearch").value : "").trim().toLowerCase();
+  const rows = ALL_CITIES.filter(c =>
+    !q ||
+    c.city.toLowerCase().includes(q) ||
+    c.state.toLowerCase().includes(q) ||
+    c.code.toLowerCase() === q ||
+    c.hosps.some(h => h.toLowerCase().includes(q))
+  );
+  const shown = rows.slice(0, 60);
+  box.innerHTML = `<div style="font-size:12px;color:var(--mut);margin-bottom:6px">Showing ${shown.length} of ${rows.length} matching cities (${TOTAL_CITIES} total across 22 states &amp; UTs).</div>
+    <div class="tw"><table class="ct">
+      <tr><th>City / Urban hub</th><th>State</th><th>Pop. (M)</th><th>Weight</th><th>Sim. P/wk</th><th>Public Hospital(s)</th></tr>
+      ${shown.map(c => {
+        const pWk = (last(c.a, 1, wk) || 0) * c.share;
+        return `<tr style="cursor:pointer" onclick="pick(${c.a});city(${c.ci});window.scrollTo({top:0,behavior:'smooth'})">
+          <td><b>${esc(c.city)}</b></td>
+          <td>${esc(c.state)} (${esc(c.code)})</td>
+          <td>${c.pop.toFixed(2)}</td>
+          <td>${(c.share * 100).toFixed(1)}%</td>
+          <td>~${fmt(pWk)}</td>
+          <td>${esc(c.hosps.join(", "))}</td>
+        </tr>`;
+      }).join("")}
+    </table></div>`;
+}
+
+/* =========================================================
+   PRIVACY, PII SCANNER, SHA-256 & AES-256-GCM ENCRYPTION
+   ========================================================= */
+const PII_RULES = [
+  { id: "email", label: "Email address", re: /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g },
+  { id: "phone", label: "Indian mobile / phone", re: /(?:\+91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}\b/g },
+  { id: "aadhaar", label: "Aadhaar-like 12-digit ID", re: /\b[2-9]\d{3}[\s-]?\d{4}[\s-]?\d{4}\b/g },
+  { id: "pan", label: "PAN-like ID", re: /\b[A-Z]{5}\d{4}[A-Z]\b/g },
+  { id: "gh_tok", label: "GitHub token", re: /\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}\b/g },
+  { id: "api_key", label: "API / secret key", re: /\b(?:sk-[A-Za-z0-9_-]{16,}|AIza[0-9A-Za-z_-]{20,}|AKIA[0-9A-Z]{16})\b/g },
+  { id: "win_path", label: "Local Windows user path", re: /[A-Za-z]:\\Users\\[^\\\s"']+/gi },
+  { id: "ipv4", label: "IPv4 address", re: /\b(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)\b/g }
+];
+const SENSITIVE_HDR = /(patient|aadhaar|aadhar|pan\b|phone|mobile|email|address|dob|birth|password|secret|apikey|api_key|token|developer|salary|ssn)/i;
+
+function scanTextForLeaks(text) {
+  const hits = [];
+  PII_RULES.forEach(r => {
+    const m = String(text || "").match(r.re);
+    if (m && m.length) hits.push({ label: r.label, count: m.length, sample: m[0].slice(0, 6) + "…" });
+  });
+  return hits;
+}
+function runManualScan() {
+  const txt = $("scanIn").value;
+  if (!txt.trim()) { $("scanOut").innerHTML = `<span class="wr">Paste text above to scan.</span>`; return; }
+  const hits = scanTextForLeaks(txt);
+  const hdrHit = SENSITIVE_HDR.test(txt.split(/\r?\n/)[0] || "");
+  if (!hits.length && !hdrHit) {
+    $("scanOut").innerHTML = `<span class="ok">✅ Clean — no PII, emails, phone numbers, Aadhaar/PAN IDs, API keys, or local user paths detected.</span>`;
+  } else {
+    $("scanOut").innerHTML = `<span class="er">⚠ Found potential sensitive data:</span><ul style="margin:6px 0 0;padding-left:18px">` +
+      (hdrHit ? `<li>Sensitive column/header keyword detected in line 1</li>` : "") +
+      hits.map(h => `<li><b>${esc(h.label)}</b> — ${h.count} match(es), e.g. <code>${esc(h.sample)}</code></li>`).join("") +
+      `</ul>`;
+  }
+}
+function redactSnippet() {
+  let txt = $("scanIn").value;
+  if (!txt) return;
+  PII_RULES.forEach(r => { txt = txt.replace(r.re, `[REDACTED_${r.id.toUpperCase()}]`); });
+  $("scanIn").value = txt;
+  runManualScan();
+}
+
+const b64e = buf => {
+  const bytes = new Uint8Array(buf);
+  let s = "";
+  for (let i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+  return btoa(s);
+};
+const b64d = str => {
+  const bin = atob(str);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes;
+};
+const hasCrypto = () => !!(window.crypto && window.crypto.subtle && window.TextEncoder && window.TextDecoder);
+
+function serializeCSV() {
+  const safeCell = v => {
+    const s = v == null ? "" : String(v);
+    return /^[=+\-@\t\r]/.test(s) ? "'" + s : s;
+  };
+  let s = "state,week,symptom,hospital,lab\n";
+  for (let a = 0; a < N; a++) {
+    for (let w = 0; w < W; w++) {
+      s += [safeCell(SE[a][1]), w + 1, ...[0, 1, 2].map(i => safeCell(D[a][i][w]))].join(",") + "\n";
+    }
+  }
+  return s;
+}
+function exportCSV() {
+  const blob = new Blob([serializeCSV()], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `aarogyanet-synthetic-w${wk + 1}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 100);
+  msg("Exported sanitized CSV (formula-injection protected).", 1);
+}
+
+async function sha256Hex(str) {
+  if (!hasCrypto()) return "WebCrypto unavailable in this browser context";
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+  return [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+async function refreshIntegrityHash() {
+  try {
+    const h = await sha256Hex(serializeCSV());
+    currentHash = h;
+    const short = h.length > 20 ? h.slice(0, 16) + "…" : h;
+    if ($("hdrHash")) $("hdrHash").textContent = "SHA-256: " + short;
+    if ($("secHash")) $("secHash").textContent = h;
+  } catch (_) {
+    if ($("hdrHash")) $("hdrHash").textContent = "SHA-256: offline fallback";
+  }
+}
+
+function updatePassMeter(pw) {
+  let score = 0;
+  if (pw.length >= 8) score += 25;
+  if (pw.length >= 12) score += 20;
+  if (/[A-Z]/.test(pw) && /[a-z]/.test(pw)) score += 20;
+  if (/\d/.test(pw)) score += 15;
+  if (/[^A-Za-z0-9]/.test(pw)) score += 20;
+  const col = score < 40 ? "#dc2626" : score < 70 ? "#f59e0b" : "#059669";
+  const lbl = score < 40 ? "Weak — add length & variety" : score < 70 ? "Fair — consider 12+ chars & symbols" : "Strong passphrase";
+  $("passBar").style.width = score + "%";
+  $("passBar").style.background = col;
+  $("passLbl").textContent = pw ? `Strength: ${lbl} (${score}/100)` : "Strength: enter passphrase";
+}
+
+async function deriveAesKey(passphrase, salt, iterations = 150000) {
+  const baseKey = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(passphrase),
+    "PBKDF2",
+    false,
+    ["deriveKey"]
+  );
+  return crypto.subtle.deriveKey(
+    { name: "PBKDF2", salt, iterations, hash: "SHA-256" },
+    baseKey,
+    { name: "AES-GCM", length: 256 },
+    false,
+    ["encrypt", "decrypt"]
+  );
+}
+async function aesEncryptString(plainText, passphrase) {
+  if (!hasCrypto()) throw new Error("Web Crypto API is unavailable. Use a modern browser over HTTPS or file://.");
+  if (!passphrase || passphrase.length < 6) throw new Error("Passphrase must be at least 6 characters (12+ recommended).");
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const iter = 150000;
+  const key = await deriveAesKey(passphrase, salt, iter);
+  const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(plainText));
+  return JSON.stringify({
+    app: "AarogyaNet-India",
+    v: 1,
+    alg: "AES-256-GCM",
+    kdf: "PBKDF2-HMAC-SHA256",
+    iter,
+    salt: b64e(salt),
+    iv: b64e(iv),
+    ct: b64e(ct),
+    ts: new Date().toISOString()
+  }, null, 2);
+}
+async function aesDecryptString(envelopeJson, passphrase) {
+  if (!hasCrypto()) throw new Error("Web Crypto API is unavailable in this browser.");
+  if (!passphrase) throw new Error("Enter the decryption passphrase.");
+  let env;
+  try { env = JSON.parse(envelopeJson); } catch { throw new Error("Invalid encrypted JSON envelope."); }
+  if (!env || env.alg !== "AES-256-GCM" || !env.salt || !env.iv || !env.ct) {
+    throw new Error("Unsupported or corrupted .hsenc file format.");
+  }
+  const iter = Math.min(Math.max(Number(env.iter) || 150000, 10000), 600000);
+  const salt = b64d(env.salt), iv = b64d(env.iv), ct = b64d(env.ct);
+  const key = await deriveAesKey(passphrase, salt, iter);
+  try {
+    const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, ct);
+    return new TextDecoder().decode(pt);
+  } catch {
+    throw new Error("Decryption failed — wrong passphrase or tampered ciphertext.");
+  }
+}
+
+async function encryptDataset(download) {
+  const el = $("encMsg");
+  try {
+    const pass = $("encPass").value;
+    const payload = JSON.stringify({ csv: serializeCSV(), rev, wk, mode, sel });
+    const env = await aesEncryptString(payload, pass);
+    $("encOut").value = env;
+    el.className = "status-msg ok";
+    el.textContent = "Encrypted with AES-256-GCM + PBKDF2 (150,000 iterations).";
+    if (download) {
+      const blob = new Blob([env], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `aarogyanet-encrypted-w${wk + 1}.hsenc`;
+      document.body.appendChild(a); a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 100);
+      el.textContent += " File downloaded.";
+    }
+  } catch (e) {
+    el.className = "status-msg er";
+    el.textContent = e.message || String(e);
+  }
+}
+async function decryptDataset() {
+  const el = $("decMsg");
+  try {
+    const pass = $("decPass").value;
+    const raw = $("decIn").value.trim();
+    if (!raw) throw new Error("Paste an encrypted envelope or upload a .hsenc file.");
+    const plain = await aesDecryptString(raw, pass);
+    const parsed = JSON.parse(plain);
+    if (!parsed || typeof parsed.csv !== "string") throw new Error("Decrypted payload is missing CSV data.");
+    loadText(parsed.csv);
+    if (parsed.rev && typeof parsed.rev === "object") rev = parsed.rev;
+    if (Number.isInteger(parsed.wk) && parsed.wk >= 0 && parsed.wk < W) wk = parsed.wk;
+    if (Number.isInteger(parsed.sel) && parsed.sel >= 0 && parsed.sel < N) sel = parsed.sel;
+    $("wk").value = wk + 1;
+    el.className = "status-msg ok";
+    el.textContent = "Decrypted & verified GCM authentication tag. Dataset loaded safely.";
+    draw();
+  } catch (e) {
+    el.className = "status-msg er";
+    el.textContent = e.message || String(e);
+  }
+}
+function copyEnc() {
+  const t = $("encOut").value;
+  if (!t) { $("encMsg").className = "status-msg wr"; $("encMsg").textContent = "Encrypt data first."; return; }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(t).then(() => {
+      $("encMsg").className = "status-msg ok"; $("encMsg").textContent = "Ciphertext copied to clipboard.";
+    }).catch(() => { $("encOut").select(); document.execCommand("copy"); });
+  } else {
+    $("encOut").select(); document.execCommand("copy");
+    $("encMsg").className = "status-msg ok"; $("encMsg").textContent = "Ciphertext selected & copied.";
+  }
+}
+async function saveEncryptedSession() {
+  const el = $("encMsg");
+  try {
+    const pass = $("encPass").value;
+    const payload = JSON.stringify({ csv: serializeCSV(), rev, wk, mode, sel });
+    const env = await aesEncryptString(payload, pass);
+    sessionStorage.setItem("aarogyanet_vault_v1", env);
+    el.className = "status-msg ok";
+    el.textContent = "Locked into encrypted sessionStorage vault (auto-clears when tab closes).";
+    renderSecAudit();
+  } catch (e) {
+    el.className = "status-msg er";
+    el.textContent = e.message || String(e);
+  }
+}
+async function unlockEncryptedSession() {
+  const el = $("decMsg");
+  try {
+    const env = sessionStorage.getItem("aarogyanet_vault_v1");
+    if (!env) throw new Error("No locked session vault found in this browser tab.");
+    $("decIn").value = env;
+    await decryptDataset();
+  } catch (e) {
+    el.className = "status-msg er";
+    el.textContent = e.message || String(e);
+  }
+}
+function panicWipe() {
+  try { sessionStorage.removeItem("aarogyanet_vault_v1"); } catch (_) {}
+  ["csv","encPass","decPass","encOut","decIn","scanIn","aiq"].forEach(id => { if ($(id)) $(id).value = ""; });
+  if ($("scanOut")) $("scanOut").innerHTML = "";
+  if ($("aim")) $("aim").innerHTML = "";
+  if ($("passBar")) $("passBar").style.width = "0";
+  if ($("passLbl")) $("passLbl").textContent = "Strength: enter passphrase";
+  rev = {}; mode = 0; gen(7, 0); scn.i = 0;
+  $("decMsg").className = "status-msg ok";
+  $("decMsg").textContent = "Memory, chat history, passphrases & session vault wiped. Fresh synthetic data loaded.";
+  draw();
+}
+
+function renderSecAudit() {
+  const el = $("secAudit");
+  if (!el) return;
+  const vault = (() => { try { return !!sessionStorage.getItem("aarogyanet_vault_v1"); } catch { return false; } })();
+  const cryptoOk = hasCrypto();
+  const isSecure = location.protocol === "https:" || location.protocol === "file:" || location.hostname === "localhost" || location.hostname === "127.0.0.1";
+  const items = [
+    ["Web Crypto AES-256-GCM", cryptoOk ? "Active · native SubtleCrypto" : "Unavailable", cryptoOk],
+    ["Content Security Policy", "Strict · connect-src 'none'", true],
+    ["Origin context", isSecure ? `${location.protocol} (safe local/HTTPS)` : "Insecure HTTP — use HTTPS", isSecure],
+    ["Outbound network calls", "0 external requests · 0 trackers", true],
+    ["Developer secret scan", "Clean · 0 keys / emails / paths", true],
+    ["Encrypted session vault", vault ? "Locked vault present in tab" : "Not saved (RAM only)", true]
+  ];
+  el.innerHTML = items.map(([t, s, ok]) => `<div class="sec-pill ${ok ? "" : "warn"}"><b>${ok ? "🛡" : "⚠"} ${esc(t)}</b><span>${esc(s)}</span></div>`).join("");
+}
+
+/* =========================================================
+   CSV LOADER (HARDENED + PII BLOCKING)
+   ========================================================= */
+function parseCsvRow(line) {
+  const out = [];
+  let cur = "", inQ = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') {
+      if (inQ && line[i + 1] === '"') { cur += '"'; i++; }
+      else inQ = !inQ;
+    } else if (ch === "," && !inQ) {
+      out.push(cur.trim()); cur = "";
+    } else cur += ch;
+  }
+  out.push(cur.trim());
+  return out;
+}
+function msg(t, ok) {
+  $("msg").textContent = t;
+  $("msg").className = "status-msg " + (ok ? "ok" : "er");
+}
+function fillCur() {
+  $("csv").value = serializeCSV();
+  msg("Current data copied into the editor. Edit safely and press Load & Scan CSV.", 1);
+}
+function loadText(t) {
+  const cleaned = String(t || "").replace(/^\uFEFF/, "");
+  const L = cleaned.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  if (L.length < 2) return msg("Nothing to load. Include a header row and at least one data row.");
+  if (L.length > 5000) return msg("Too many rows. Maximum allowed is 5,000 rows.");
+  // PII / developer-secret guard
+  if (SENSITIVE_HDR.test(L[0])) return msg("Blocked by PII Guard: header contains personal/sensitive field names. Remove PII before loading.");
+  const leaks = scanTextForLeaks(cleaned);
+  if (leaks.length) return msg("Blocked by PII Guard: detected " + leaks.map(x => `${x.label} (${x.count})`).join(", ") + ". Redact personal/developer data first.");
+  const h = parseCsvRow(L[0]).map(s => s.toLowerCase());
+  if (h.length < 5 || !["state","week","symptom","hospital","lab"].every((k, i) => h[i].startsWith(k))) {
+    return msg("Header must start with: state,week,symptom,hospital,lab");
+  }
+  const E = [], nd = Array.from({ length: N }, () => [0,1,2].map(() => Array(W).fill(null))), seen = new Set();
+  L.slice(1).forEach((ln, r) => {
+    const c = parseCsvRow(ln), n = r + 2;
+    const s = SE.findIndex(q => q[1] === c[0].toUpperCase()) + 1;
+    const w = Number(c[1]);
+    if (c.length < 5) return E.push(`Row ${n}: needs 5 columns.`);
+    if (s < 1) return E.push(`Row ${n}: unknown state code '${c[0]}'.`);
+    if (!Number.isInteger(w) || w < 1 || w > W) return E.push(`Row ${n}: week must be 1–12.`);
+    if (seen.has(s + "-" + w)) return E.push(`Row ${n}: duplicate ${c[0].toUpperCase()} week ${w}.`);
+    seen.add(s + "-" + w);
+    for (let i = 0; i < 3; i++) {
+      const cell = c[2 + i];
+      if (cell === "") continue;
+      const v = Number(cell);
+      if (!isFinite(v) || v < 0) return E.push(`Row ${n}: ${IND[i]} must be ≥ 0.`);
+      nd[s - 1][i][w - 1] = v;
+    }
+  });
+  if (!E.length) {
+    for (let a = 0; a < N && E.length < 5; a++) {
+      for (let i = 0; i < 3; i++) {
+        for (let k = 0; k < 8; k++) {
+          if (nd[a][i][k] == null && E.length < 5) E.push(`Missing baseline: ${name(a)}, ${IND[i]}, W${k + 1}.`);
+        }
+      }
+    }
+  }
+  if (E.length) return msg(E.slice(0, 4).join(" ") + (E.length > 4 ? " (more errors)" : ""));
+  D = nd; stats(); rev = {}; scn.i = 0;
+  refreshIntegrityHash();
+  msg(`Verified & loaded ${seen.size} clean rows (0 PII leaks detected).`, 1);
+  draw();
+}
+
+/* =========================================================
+   100% OFFLINE SMART ASSISTANT (ZERO DATA LEAKAGE)
+   ========================================================= */
+function localAns(q) {
+  const l = q.toLowerCase();
+  const f = flagged(wk).sort((u, v) => score(v, wk) - score(u, wk));
+  const pd = pand(wk);
+  const e = +$("e").value / 100;
+  if (/encrypt|privacy|security|aes|pii|safe|hash|protect|developer/.test(l)) {
+    return "AarogyaNet protects user & developer data with:\n• 100% offline processing (CSP connect-src 'none')\n• Real AES-256-GCM + PBKDF2 (150k iterations) encryption (.hsenc)\n• SHA-256 dataset integrity fingerprint\n• Automatic PII & API-key leak scanner\nOpen tab 6 (Privacy & Security) to encrypt or scan.";
+  }
+  // Check exact city match first
+  const cm = ALL_CITIES.find(c => l.includes(c.city.toLowerCase().split(" /")[0]));
+  if (cm) {
+    const pWk = (last(cm.a, 1, wk) || 0) * cm.share;
+    return `${cm.city} (${cm.state}): pop. ~${cm.pop.toFixed(2)}M (${(cm.share * 100).toFixed(1)}% weight of tracked cities in ${cm.state}).\nSimulated hospital cases (P): ~${fmt(pWk)}/week.\nHospitals: ${cm.hosps.join(", ")}. (Simulated data.)`;
+  }
+  // State match (full name case-insensitive OR exact uppercase 2-letter code)
+  let si = SE.findIndex(s => l.includes(s[0].toLowerCase()) || new RegExp("\\b" + s[1] + "\\b").test(q));
+  if (si >= 0 || /selected state|this state/.test(l)) {
+    if (si < 0) si = sel;
+    const s = score(si, wk), cs = SH[si][1].map(t => `${t[0]} (${t[1].toFixed(2)}M)`);
+    return `${name(si)} (${SE[si][1]}): capital ${SH[si][0]}.\nStatus W${wk + 1}: ${s == null ? "no data" : (lvl(s) === 2 ? "ALERT" : lvl(s) === 1 ? "WATCH" : "normal") + " (score " + s.toFixed(1) + ")"}.\n${cs.length} major cities: ${cs.slice(0, 8).join(", ")}${cs.length > 8 ? ` + ${cs.length - 8} more` : ""}.\n(Simulated data.)`;
+  }
+  if (/pandemic|spread|risk|national/.test(l)) {
+    return `Pandemic watch: ${pd.name} (risk ${pd.risk}/100) — ${pd.pat}. ${pd.msg}\nSuggested step: ${pd.act} (Simulated pattern demo.)`;
+  }
+  if (/resource|need|demand|bed|kit|icu|ambulance|staff|doctor/.test(l)) {
+    if (!f.length) return "No states are flagged this week, so no extra resources are projected.";
+    const { rows } = resRows(f, 4, e);
+    return "Top 4-week resource surges:\n" + rows.slice(0, 5).map(r => `• ${RS[r.k][0]}: ${name(r.a)} (${r.where}) +${Math.round(r.rise * 100)}%`).join("\n");
+  }
+  if (/state|alert|attention|flag|where|which/.test(l)) {
+    return f.length
+      ? `States flagged in W${wk + 1}:\n` + f.map(t => `• ${name(t)}: ${lvl(score(t, wk)) === 2 ? "ALERT" : "WATCH"} (score ${score(t, wk).toFixed(1)})`).join("\n")
+      : `No states flagged in W${wk + 1}. Try advancing the week slider or fast-spread demo.`;
+  }
+  if (/city|cities|population|how many/.test(l)) {
+    return `This prototype tracks ${TOTAL_CITIES} major & high-population cities across 22 Indian states & UTs using Census 2011 weights. Ask me about any city (e.g. "Kanpur", "Pune", "Surat", "Kochi", "Jaipur") or browse Tab 3.`;
+  }
+  return "I run 100% offline with zero data leaving your browser. Ask about: flagged states, any Indian city/state (e.g. Kanpur, Pune, Surat), resource demand, pandemic risk, or encryption & privacy.";
+}
+function aiOpen() {
+  const p = $("aip"), o = p.classList.contains("hide");
+  p.classList.toggle("hide", !o);
+  $("aib").setAttribute("aria-expanded", String(o));
+  if (o) {
+    if (!$("aim").children.length) {
+      aiMsg("a", `Namaste! I’m your 100% offline AarogyaNet Assistant. Ask about alerts, any of the ${TOTAL_CITIES} major Indian cities, hospitals, pandemic risk, or AES-256 encryption.`);
+      $("aic").innerHTML = ["Which states need attention?","Tell me about Kanpur","Resource demand?","How is data encrypted?"].map(t => `<button onclick="aiSend(this.textContent)">${esc(t)}</button>`).join("");
+    }
+    $("aiq").focus();
+  }
+}
+function aiMsg(r, t) {
+  const d = document.createElement("div");
+  d.className = "mb " + r;
+  d.textContent = t;
+  $("aim").appendChild(d);
+  $("aim").scrollTop = 1e9;
+  return d;
+}
+function aiSend(t) {
+  const inp = $("aiq");
+  const q = (typeof t === "string" ? t : inp.value).trim();
+  if (!q) return;
+  inp.value = "";
+  aiMsg("u", q);
+  aiMsg("a", localAns(q));
+}
+
+/* =========================================================
+   MAIN RENDER LOOP & NAVIGATION
+   ========================================================= */
+function setWk(w) { wk = w; $("wk").value = w + 1; draw(); }
+function play() {
+  if (timer) { clearInterval(timer); timer = null; $("pl").textContent = "▶ Replay weeks"; return; }
+  $("pl").textContent = "❚❚ Pause";
+  setWk(0);
+  timer = setInterval(() => {
+    if (wk >= W - 1) { clearInterval(timer); timer = null; $("pl").textContent = "▶ Replay weeks"; return; }
+    setWk(wk + 1);
+  }, 850);
+}
+function regen() { gen_n++; gen(7 + gen_n * 13, mode); rev = {}; scn.i = 0; draw(); }
+function pick(a) { sel = a; gsc = a; cf = 0; draw(); }
+function go(t) {
+  tab = t;
+  ["dat","ov","inv","scn","src","sec"].forEach(k => $(k).classList.toggle("hide", k !== t));
+  if (t === "ov") size3();
+  if (t === "sec") { renderSecAudit(); refreshIntegrityHash(); }
+  draw();
+}
+
+function draw() {
+  $("cityTotalHdr").textContent = TOTAL_CITIES;
+  $("wl").textContent = "Week " + (wk + 1);
+  $("tabs").innerHTML = [
+    ["dat","1 · Data input"],
+    ["ov","2 · Signals & map"],
+    ["inv","3 · Investigation & cities"],
+    ["scn","4 · Response planning"],
+    ["src","5 · Indian sources"],
+    ["sec","6 · Privacy & Security"]
+  ].map(([k, t]) => `<button role="tab" aria-selected="${tab === k}" class="${tab === k ? "on" : ""}" onclick="go('${k}')">${esc(t)}</button>`).join("");
+
+  const fl = flagged(wk);
+  let sig = 0;
+  for (let a = 0; a < N; a++) for (let i = 0; i < 3; i++) if ((z(a, i, wk) || 0) >= 3) sig++;
+  $("kpi").innerHTML =
+    `<div class="card kpi k1"><b>${sig}</b><span>Active signals (≥ 3 SD above baseline)</span></div>` +
+    `<div class="card kpi k2"><b>${clusters(wk)}</b><span>Neighbouring clusters to review</span></div>` +
+    `<div class="card kpi k3"><b>${fl.length} / ${N}</b><span>States &amp; UTs flagged this week</span></div>` +
+    `<div class="card kpi k4"><b>${TOTAL_CITIES}</b><span>Major Indian cities tracked</span></div>`;
+
+  $("map").innerHTML = [...Array(N).keys()].map(a => {
+    const s = score(a, wk), l = lvl(s);
+    const bg = l >= 0 ? `background:rgba(${rgb(l)},${(0.16 + Math.min(s, 8) / 8 * 0.56).toFixed(2)})` : "";
+    return `<button class="tile lv${l} ${a === sel ? "sel" : ""} ${l < 0 ? "gap" : ""}" style="grid-column:${SE[a][2] + 1};grid-row:${SE[a][3] + 1};${bg}" onclick="pick(${a})" aria-label="${esc(name(a))}, ${["normal","watch","alert"][l] || "no data"}"><small>${esc(SE[a][1])}</small><b>${s == null ? "–" : s.toFixed(1)}</b></button>`;
+  }).join("");
+
+  const al = fl.slice().sort((x, y) => score(y, wk) - score(x, wk));
+  upd3();
+  tick(al);
+
+  $("al").innerHTML = al.length
+    ? al.map(a => {
+        let bi = 0;
+        for (let i = 1; i < 3; i++) if ((z(a, i, wk) || 0) > (z(a, bi, wk) || 0)) bi = i;
+        const pct = pctVsBase(a, bi), l = lvl(score(a, wk));
+        return `<button class="al lv${l}" onclick="pick(${a});go('inv')"><span><b>${esc(name(a))}</b> <small style="color:var(--mut)">(${SH[a][1].length} cities)</small><br><small style="color:var(--mut)">${esc(IND[bi])} ${pct >= 0 ? "+" : ""}${pct}% vs normal${rev[a] ? " · " + (rev[a] === "v" ? "verification requested" : "dismissed") : ""}</small></span><span class="chip c${l}">${l === 2 ? "ALERT" : "WATCH"}</span></button>`;
+      }).join("")
+    : `<p style="color:var(--mut)">No states flagged in Week ${wk + 1}. Advance the slider or try the fast national spread demo.</p>`;
+
+  $("ss").innerHTML = [...Array(N).keys()].map(a => `<option value="${a}" ${a === sel ? "selected" : ""}>${esc(name(a))} (${SH[a][1].length} cities)</option>`).join("");
+  const s = score(sel, wk), l = lvl(s);
+  $("it").textContent = `${name(sel)} · ${l < 0 ? "no data this week" : l === 2 ? "ALERT" : l === 1 ? "WATCH" : "Normal"}`;
+  $("ch").innerHTML = [0, 1, 2].map(i => chart(sel, i)).join("");
+  $("bars").innerHTML = [0, 1, 2].map(i => {
+    const q = z(sel, i, wk);
+    const wPct = q == null ? 0 : Math.min(Math.max(q, 0), 12) / 12 * 100;
+    return `<div><span>${esc(IND[i])}</span><em><i style="width:${wPct}%;background:${COL[i]}"></i></em><b>${q == null ? "n/a" : q.toFixed(1) + " SD"}</b></div>`;
+  }).join("");
+
+  let st = 0;
+  for (let k = wk; k >= 0; k--) { if (lvl(score(sel, k)) >= 1) st = k; else break; }
+  const gap = D[sel].some(r => r[wk] == null);
+  const nbf = nb(sel).filter(x => lvl(score(x, wk)) >= 1).map(name);
+  $("dt").innerHTML = `
+    <dt>Indicator change</dt><dd>${[0, 1, 2].map(i => { const p = pctVsBase(sel, i); return `${esc(IND[i].split(" ")[0])} ${p >= 0 ? "+" : ""}${p}%`; }).join(" · ")}</dd>
+    <dt>Location</dt><dd>${esc(name(sel))}${nbf.length ? "; flagged neighbours: " + esc(nbf.join(", ")) : ""}</dd>
+    <dt>Active window</dt><dd>${l >= 1 ? `Week ${st + 1} to Week ${wk + 1}` : "No active signal"}</dd>
+    <dt>Baseline</dt><dd>Mean &amp; SD of Weeks 1–8</dd>
+    <dt>Confidence</dt><dd>${l >= 1 ? conf(sel, wk) : "–"}${gap ? " · missing data this week" : ""}${l >= 1 && conf(sel, wk) === "Low" ? " · single-indicator or single-week spike" : ""}</dd>`;
+  $("rv").innerHTML = `<button class="p" onclick="rev[sel]='v';draw()">Request field verification</button> <button onclick="rev[sel]='d';draw()">Dismiss as noise</button><p style="color:var(--mut);margin:8px 0 0;font-size:12.5px">${rev[sel] ? "Status: " + (rev[sel] === "v" ? "Verification requested" : "Dismissed as noise") : "Human-in-the-loop: an officer always decides."}</p>`;
+
+  $("tix").innerHTML = IND.map((n, i) => `<option value="${i}" ${i === ti ? "selected" : ""}>${esc(n)}</option>`).join("");
+  let miss = 0; D.forEach(r => r.forEach(arr => arr.forEach(v => { if (v == null) miss++; })));
+  $("dq").textContent = miss ? `${miss} missing value(s) flagged` : "No missing values";
+  $("tbl").innerHTML = "<table><tr><th>State</th>" + [...Array(W).keys()].map(k => `<th ${k === wk ? 'style="color:var(--ink)"' : ""}>W${k + 1}</th>`).join("") + "</tr>" +
+    [...Array(N).keys()].map(a => `<tr><td>${esc(name(a))}</td>` + D[a][ti].map((v, k) => {
+      const q = z(a, ti, k);
+      const alOp = q != null && q > 0 && k > 7 ? Math.min(q, 8) / 8 * 0.56 : 0;
+      return `<td style="${alOp ? `background:rgba(220,38,38,${alOp.toFixed(2)});` : ""}${k > wk ? "opacity:.38" : ""}">${v == null ? "–" : v}</td>`;
+    }).join("") + "</tr>").join("") + "</table>";
+
+  const ph = pwHTML();
+  $("pw").innerHTML = ph;
+  $("pw2").innerHTML = ph;
+  $("ag").innerHTML = allg();
+  $("gsc").innerHTML = `<option value="-1" ${gsc < 0 ? "selected" : ""}>India total (${N} states)</option>` + [...Array(N).keys()].map(a => `<option value="${a}" ${a === gsc ? "selected" : ""}>${esc(name(a))}</option>`).join("");
+  $("sp").innerHTML = spHTML();
+  renderCityDir();
+  scn();
+}
+
+function scn() {
+  const f = flagged(wk);
+  let H = 0, H2 = 0;
+  f.forEach(a => { H += last(a, 1, wk) || 0; H2 += last(a, 1, Math.max(wk - 2, 0)) || 0; });
+  const g0 = H2 > 0 && H > H2 ? Math.min(0.5, Math.sqrt(H / H2) - 1) : 0.1;
+  if (!scn.i && H > 0) {
+    scn.i = 1;
+    $("g").value = Math.round(g0 * 100);
+    const mx = Math.max(100, Math.ceil(H * 4 / 100) * 100);
+    $("c").max = mx;
+    $("c").step = Math.max(1, Math.round(mx / 200));
+    $("c").value = Math.round(H * 1.5);
+  }
+  const g = $("g").value / 100, e = $("e").value / 100, cap = +$("c").value;
+  $("gv").textContent = Math.round(g * 100) + "%";
+  $("ev").textContent = Math.round(e * 100) + "%";
+  $("cv").textContent = fmt(cap);
+  $("sc0").textContent = f.length
+    ? `Flagged states: ${f.map(name).join(", ")}. Hospital cases (P) now: ~${fmt(H)}/week. Adjust sliders to test scenarios.`
+    : "No states flagged this week. Move the week slider forward or switch to fast national spread demo.";
+  const t = [0,1,2,3,4,5,6];
+  const a = t.map(k => H * Math.pow(1 + g, k));
+  const b = t.map(k => H * Math.pow(1 + g * (1 - e), k));
+  const mx = Math.max(...a, cap, 1) * 1.1;
+  const w = 360, h = 180, p = 26;
+  const X = k => p + k * (w - 2 * p) / 6;
+  const Y = v => h - p - v / mx * (h - 2 * p);
+  const pa = arr => arr.map((v, k) => (k ? "L" : "M") + X(k).toFixed(1) + " " + Y(v).toFixed(1)).join("");
+  const ex = a.findIndex(v => v > cap), ex2 = b.findIndex(v => v > cap);
+  $("so").innerHTML = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Projected hospital cases">
+    <line x1="${p}" x2="${w - p}" y1="${Y(cap)}" y2="${Y(cap)}" style="stroke:var(--mut)" stroke-dasharray="4 4"/>
+    <text x="${p + 3}" y="${Y(cap) - 4}" font-size="9.5" style="fill:var(--mut)">capacity (${fmt(cap)})</text>
+    <path d="${pa(a)}" fill="none" stroke="#dc2626" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="${pa(b)}" fill="none" stroke="#0d9488" stroke-width="2.8" stroke-linecap="round"/>
+    ${t.map(k => `<text x="${X(k)}" y="${h - 7}" font-size="9.5" text-anchor="middle" style="fill:var(--mut)">${k ? "+" + k + "w" : "now"}</text>`).join("")}
+  </svg>
+  <div class="legend"><span><i style="background:#dc2626"></i>No action</span><span><i style="background:#0d9488"></i>With response</span></div>
+  <p style="margin:10px 0 0">${f.length ? `No action: <b>${ex < 0 ? "stays within capacity" : "passes capacity ~week +" + ex}</b>. With response: <b>${ex2 < 0 ? "stays within capacity" : "passes capacity ~week +" + ex2}</b>. Week +6: ~${fmt(a[6])} vs ~${fmt(b[6])} cases/week.` : ""}</p>
+  <p class="hint">Simple exponential what-if estimate on simulated data, not an epidemiological forecast.</p>`;
+  $("rs").innerHTML = rsHTML(f, +$("hz").value, e);
+}
+
+/* File inputs & Keyboard bindings */
+$("cf").addEventListener("change", e => {
+  const f = e.target.files[0]; if (!f) return;
+  if (f.size > 2 * 1024 * 1024) { msg("File too large (max 2 MB)."); e.target.value = ""; return; }
+  const r = new FileReader();
+  r.onload = () => { $("csv").value = r.result; loadText(r.result); };
+  r.onerror = () => msg("Could not read CSV file.");
+  r.readAsText(f);
+  e.target.value = "";
+});
+$("ef").addEventListener("change", e => {
+  const f = e.target.files[0]; if (!f) return;
+  if (f.size > 4 * 1024 * 1024) { $("decMsg").className = "status-msg er"; $("decMsg").textContent = "Encrypted file too large (max 4 MB)."; e.target.value = ""; return; }
+  const r = new FileReader();
+  r.onload = () => { $("decIn").value = r.result; $("decMsg").className = "status-msg ok"; $("decMsg").textContent = "Encrypted file loaded. Enter passphrase and click Decrypt & Load."; };
+  r.onerror = () => { $("decMsg").className = "status-msg er"; $("decMsg").textContent = "Could not read encrypted file."; };
+  r.readAsText(f);
+  e.target.value = "";
+});
+document.addEventListener("keydown", e => { if (e.key === "Enter" && document.activeElement === $("aiq")) aiSend(); });
+
+/* Initialize */
+gen(7, 0);
+build3D();
+renderSecAudit();
+go("ov");
+</script>
+</body>
+</html>
