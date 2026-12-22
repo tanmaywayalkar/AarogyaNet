@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="AarogyaNet India — Privacy-first public-health early-warning dashboard prototype covering 22 states &amp; UTs and 160+ major Indian cities with simulated IDSP-style S, P, L reporting and client-side AES-256-GCM encryption.">
+<meta name="description" content="AarogyaNet India — Privacy-first public-health early-warning dashboard prototype covering all 28 states &amp; 8 UTs (36) and 220+ major Indian cities with simulated IDSP-style S, P, L reporting and client-side AES-256-GCM encryption.">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none';">
 <title>AarogyaNet India · Encrypted Early-Warning Prototype</title>
@@ -36,8 +36,8 @@
   --ok:#059669;
   --warn:#ea580c;
   --bad:#dc2626;
-  --S:52px;
-  --P:62px;
+  --S:44px;
+  --P:52px;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
@@ -225,25 +225,25 @@ h2{margin:0 0 10px;font-size:12px;letter-spacing:.9px;text-transform:uppercase;c
 .seg{display:inline-flex;gap:4px}
 .seg button{padding:4px 11px;font-size:12px;border-radius:8px}
 .seg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.map{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+.map{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
 .tile{
-  min-height:60px;text-align:left;padding:6px 7px;border-radius:10px;
+  min-height:52px;text-align:left;padding:5px 6px;border-radius:9px;
   display:flex;flex-direction:column;justify-content:space-between;border:2px solid transparent;
 }
 .tile.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--acc3)}
-.tile small{color:var(--ink);opacity:.78;font-weight:700;font-size:10.5px}
-.tile b{font-size:14.5px;color:var(--ink)}
+.tile small{color:var(--ink);opacity:.78;font-weight:700;font-size:10px}
+.tile b{font-size:13px;color:var(--ink)}
 .tile.gap{background:repeating-linear-gradient(45deg,transparent 0 6px,var(--line) 6px 8px)}
 .tile.lv2{animation:pl2 1.8s ease-in-out infinite}
 @keyframes pl2{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,.55)}50%{box-shadow:0 0 0 7px rgba(220,38,38,0)}}
 
 .s3w{
-  position:relative;height:390px;perspective:1100px;overflow:hidden;border-radius:14px;
+  position:relative;height:420px;perspective:1150px;overflow:hidden;border-radius:14px;
   touch-action:pan-y;cursor:grab;user-select:none;
   background:radial-gradient(circle at 50% 60%,rgba(13,148,136,.22),rgba(124,58,237,.1) 52%,transparent 75%);
   border:1px solid var(--line);
 }
-.stg{position:absolute;left:50%;top:60%;width:calc(7*var(--P));height:calc(7*var(--P));margin:calc(-3.5*var(--P)) 0 0 calc(-3.5*var(--P));transform-style:preserve-3d;transform:scale(var(--sc,1)) rotateX(58deg) rotateZ(var(--rz,-32deg))}
+.stg{position:absolute;left:50%;top:60%;width:calc(8*var(--P));height:calc(8*var(--P));margin:calc(-4*var(--P)) 0 0 calc(-4*var(--P));transform-style:preserve-3d;transform:scale(var(--sc,1)) rotateX(58deg) rotateZ(var(--rz,-32deg))}
 .flr{position:absolute;inset:-34px;border-radius:20px;background:linear-gradient(var(--fl) 1px,transparent 1px) 0 0/23px 23px,linear-gradient(90deg,var(--fl) 1px,transparent 1px) 0 0/23px 23px,var(--fl);border:1px solid var(--line);transform:translateZ(-2px)}
 .sweep{position:absolute;left:50%;top:50%;width:500px;height:500px;margin:-250px 0 0 -250px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 72%,rgba(245,158,11,.34) 99%,transparent 100%);animation:rt 7s linear infinite;pointer-events:none}
 @keyframes rt{from{transform:translateZ(-1px) rotateZ(0)}to{transform:translateZ(-1px) rotateZ(360deg)}}
@@ -331,7 +331,7 @@ label.r input{display:block;width:100%;margin:6px 0 0}
   background:linear-gradient(135deg,rgba(245,158,11,.15),rgba(13,148,136,.12),rgba(124,58,237,.1));
   border:1px solid var(--line);font-size:13px;
 }
-.city-bar{display:grid;grid-template-columns:150px 1fr 82px;gap:8px;align-items:center;margin:6px 0;font-size:12.5px}
+.city-bar{display:grid;grid-template-columns:150px 1fr 122px;gap:8px;align-items:center;margin:6px 0;font-size:12.5px}
 .city-bar em{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
 .city-bar em i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--acc1),var(--acc2),var(--acc4))}
 
@@ -437,7 +437,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:18px 14px 28px}
     <div class="orb" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
     <div>
       <h1>Aarogya<span>Net</span><span class="sp-gap" style="color:#fff">India</span></h1>
-      <p>आरोग्यनेट · Early-warning outbreak dashboard for Bharat · 22 states &amp; UTs · <span id="cityTotalHdr">160+</span> major cities</p>
+      <p>आरोग्यनेट · Early-warning outbreak dashboard for Bharat · All 28 states &amp; 8 UTs · <span id="cityTotalHdr">190+</span> major cities</p>
       <div class="badges">
         <span class="badge sec">🔒 AES-256-GCM Vault</span>
         <span class="badge">🛡 Zero Trackers · Offline</span>
@@ -471,7 +471,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:18px 14px 28px}
     <ol>
       <li><b>Data input:</b> Load synthetic reports, import/export sanitized CSV, or decrypt an encrypted <code>.hsenc</code> dataset. Built-in PII scanner blocks personal/developer data leaks.</li>
       <li><b>Signals &amp; map:</b> Drag the week slider or click Replay. Switch between 3D rotating column map and 2D tile grid, and explore the colorful multi-indicator area chart.</li>
-      <li><b>Investigation:</b> Inspect any state, compare S/P/L z-scores, drill into <b>major &amp; high-population cities</b> with population-weighted simulated shares &amp; public hospitals, and search all 160+ Indian cities.</li>
+      <li><b>Investigation:</b> Inspect any state or UT, compare S/P/L z-scores, drill into <b>capitals, major cities &amp; public hospitals</b>, and search all tracked Indian cities.</li>
       <li><b>Response planning:</b> Adjust growth, response effectiveness, and hospital capacity to project bed, ICU, staff, kit, RRT, and ambulance demand across major city hospitals.</li>
       <li><b>Indian sources:</b> Official IDSP, IHIP, NCDC, HMIS, data.gov.in, Census 2011, MoHFW, and ICMR references.</li>
       <li><b>Privacy &amp; Security:</b> Encrypt datasets with real <b>AES-256-GCM + PBKDF2</b>, lock session state locally, scan snippets for leaked Aadhaar/PAN/API keys, or wipe memory instantly.</li>
@@ -579,10 +579,10 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:18px 14px 28px}
     <div class="card" id="sp" style="margin-top:14px"></div>
     <div class="card" style="margin-top:14px">
       <div class="mh">
-        <h2>All-India major &amp; high-population cities directory</h2>
+        <h2>All-India major cities &amp; hospitals directory</h2>
         <input type="search" id="citySearch" placeholder="Search city, state or hospital…" oninput="renderCityDir()" aria-label="Search cities" style="min-width:230px">
       </div>
-      <p class="hint" style="margin-top:0;margin-bottom:10px">Approximate Census 2011 municipal/urban populations used to weight simulated hospital shares across every state’s largest cities. Click any row to open that state.</p>
+      <p class="hint" style="margin-top:0;margin-bottom:10px">Major cities and public hospitals across all 28 states &amp; 8 UTs of India. Click any row to open that state/UT.</p>
       <div id="cityDir"></div>
     </div>
   </section>
@@ -747,16 +747,21 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:18px 14px 28px}
 const $ = id => document.getElementById(id);
 
 /* =========================================================
-   CORE DATA: 22 STATES & UTs + 160+ MAJOR / HIGH-POP CITIES
-   Populations: approx. Census 2011 (state & urban/municipal M)
+   CORE DATA: ALL 28 STATES & 8 UTs (36) + MAJOR CITIES
    ========================================================= */
 const SE = [
-  ["Jammu & Kashmir","JK",2,0,12.5],["Punjab","PB",1,1,27.7],["Himachal Pradesh","HP",2,1,6.9],["Uttarakhand","UK",3,1,10.1],
+  ["Jammu & Kashmir","JK",2,0,12.27],["Punjab","PB",1,1,27.7],["Himachal Pradesh","HP",2,1,6.9],["Uttarakhand","UK",3,1,10.1],
   ["Haryana","HR",1,2,25.4],["Delhi","DL",2,2,16.8],["Uttar Pradesh","UP",3,2,199.8],["Bihar","BR",4,2,104.1],
   ["Assam","AS",6,2,31.2],["Rajasthan","RJ",1,3,68.5],["Madhya Pradesh","MP",2,3,72.6],["Chhattisgarh","CG",3,3,25.5],
   ["Jharkhand","JH",4,3,33.0],["West Bengal","WB",5,3,91.3],["Gujarat","GJ",0,4,60.4],["Maharashtra","MH",2,4,112.4],
   ["Telangana","TG",3,4,35.0],["Odisha","OD",4,4,42.0],["Karnataka","KA",2,5,61.1],["Andhra Pradesh","AP",3,5,49.4],
-  ["Kerala","KL",2,6,33.4],["Tamil Nadu","TN",3,6,72.1]
+  ["Kerala","KL",2,6,33.4],["Tamil Nadu","TN",3,6,72.1],
+  /* Remaining 8 Indian States */
+  ["Arunachal Pradesh","AR",7,1,1.38],["Goa","GA",1,5,1.46],["Manipur","MN",7,3,2.86],["Meghalaya","ML",6,3,2.97],
+  ["Mizoram","MZ",7,4,1.10],["Nagaland","NL",7,2,1.98],["Sikkim","SK",5,1,0.61],["Tripura","TR",6,4,3.67],
+  /* Remaining 6 Union Territories */
+  ["Ladakh","LA",3,0,0.27],["Chandigarh","CH",1,0,1.06],["Dadra & Nagar Haveli and Daman & Diu","DN",1,4,0.59],
+  ["Puducherry","PY",4,6,1.25],["Andaman & Nicobar Islands","AN",5,7,0.38],["Lakshadweep","LK",1,7,0.064]
 ];
 
 /* Each entry: [capital, [[cityName, popMillions, [hospital1, hospital2, ...]], ...]] */
@@ -979,6 +984,92 @@ const SH = [
     ["Vellore",0.48,["GMC Vellore"]],
     ["Tirunelveli",0.47,["Tirunelveli Medical College Hospital"]],
     ["Thoothukudi",0.41,["Thoothukudi Medical College Hospital"]]
+  ]],
+  /* 8 Additional States */
+  ["Itanagar",[
+    ["Itanagar / Naharlagun",0.12,["TRIHMS Naharlagun"]],
+    ["Pasighat",0.03,["Bakin Pertin General Hospital"]],
+    ["Tawang",0.015,["Khandro Drowa Sangmo District Hospital"]],
+    ["Ziro",0.014,["Gyati Takka General Hospital"]],
+    ["Tezu",0.018,["Zonal General Hospital Tezu"]]
+  ]],
+  ["Panaji",[
+    ["Panaji",0.11,["Goa Medical College Bambolim"]],
+    ["Margao",0.10,["South Goa District Hospital"]],
+    ["Vasco da Gama",0.10,["Sub-District Hospital Chicalim"]],
+    ["Mapusa",0.05,["North Goa District Hospital"]],
+    ["Ponda",0.03,["Sub-District Hospital Ponda"]]
+  ]],
+  ["Imphal",[
+    ["Imphal",0.42,["RIMS Imphal","JNIMS Imphal"]],
+    ["Churachandpur",0.06,["District Hospital Churachandpur"]],
+    ["Thoubal",0.05,["District Hospital Thoubal"]],
+    ["Bishnupur",0.03,["District Hospital Bishnupur"]],
+    ["Ukhrul",0.025,["District Hospital Ukhrul"]]
+  ]],
+  ["Shillong",[
+    ["Shillong",0.35,["NEIGRIHMS Shillong","Civil Hospital Shillong"]],
+    ["Tura",0.08,["Tura Civil Hospital"]],
+    ["Jowai",0.03,["Jowai Civil Hospital"]],
+    ["Nongstoin",0.02,["Nongstoin Civil Hospital"]],
+    ["Williamnagar",0.02,["Williamnagar Civil Hospital"]]
+  ]],
+  ["Aizawl",[
+    ["Aizawl",0.29,["Civil Hospital Aizawl","Zoram Medical College"]],
+    ["Lunglei",0.06,["Civil Hospital Lunglei"]],
+    ["Champhai",0.035,["District Hospital Champhai"]],
+    ["Saiha",0.025,["District Hospital Saiha"]],
+    ["Kolasib",0.025,["District Hospital Kolasib"]]
+  ]],
+  ["Kohima",[
+    ["Dimapur",0.12,["District Hospital Dimapur"]],
+    ["Kohima",0.10,["Naga Hospital Authority Kohima"]],
+    ["Mokokchung",0.036,["Imkongliba Memorial District Hospital"]],
+    ["Tuensang",0.037,["District Hospital Tuensang"]],
+    ["Wokha",0.035,["Dr. Motsuo Memorial District Hospital"]]
+  ]],
+  ["Gangtok",[
+    ["Gangtok",0.10,["STNM Hospital Gangtok"]],
+    ["Namchi",0.02,["District Hospital Namchi"]],
+    ["Gyalshing",0.01,["District Hospital Gyalshing"]],
+    ["Mangan",0.008,["District Hospital Mangan"]],
+    ["Singtam",0.015,["Singtam District Hospital"]]
+  ]],
+  ["Agartala",[
+    ["Agartala",0.40,["AGMC & GBP Hospital","IGM Hospital Agartala"]],
+    ["Udaipur",0.035,["Gomati District Hospital"]],
+    ["Dharmanagar",0.045,["North Tripura District Hospital"]],
+    ["Kailashahar",0.025,["Unakoti District Hospital"]],
+    ["Ambassa",0.02,["Dhalai District Hospital"]]
+  ]],
+  /* 6 Additional Union Territories */
+  ["Leh",[
+    ["Leh",0.035,["SNM Hospital Leh"]],
+    ["Kargil",0.018,["District Hospital Kargil"]]
+  ]],
+  ["Chandigarh",[
+    ["Chandigarh",1.06,["PGIMER Chandigarh","GMCH Sector 32","GMSH Sector 16"]]
+  ]],
+  ["Daman",[
+    ["Silvassa",0.10,["Shri Vinoba Bhave Civil Hospital"]],
+    ["Daman",0.05,["Government Hospital Marwad"]],
+    ["Diu",0.025,["Government Hospital Diu"]]
+  ]],
+  ["Puducherry",[
+    ["Puducherry",0.65,["JIPMER Puducherry","IGMCRI Puducherry"]],
+    ["Karaikal",0.09,["General Hospital Karaikal"]],
+    ["Yanam",0.05,["General Hospital Yanam"]],
+    ["Mahe",0.04,["General Hospital Mahe"]]
+  ]],
+  ["Sri Vijaya Puram (Port Blair)",[
+    ["Sri Vijaya Puram (Port Blair)",0.11,["GB Pant Hospital"]],
+    ["Diglipur",0.02,["CHC Diglipur"]],
+    ["Car Nicobar",0.01,["BJR Hospital Car Nicobar"]]
+  ]],
+  ["Kavaratti",[
+    ["Kavaratti",0.012,["IG Hospital Kavaratti"]],
+    ["Agatti",0.008,["CHC Agatti"]],
+    ["Minicoy",0.010,["Government Hospital Minicoy"]]
   ]]
 ];
 
@@ -993,8 +1084,8 @@ const IND = ["Symptom reports (S)", "Hospital cases (P)", "Lab results (L)"];
 const WT = [0.4, 0.35, 0.25];
 const COL = ["#f97316", "#2563eb", "#10b981"];
 const N = SE.length, W = 12;
-const REG = [0,0,0,0,0,0,1,2,5,0,1,1,2,2,3,3,4,2,4,4,4,4];
-const RN = ["North","Central","East","West","South","Northeast"];
+const REG = [0,0,0,0,0,0,1,2,5,0,1,1,2,2,3,3,4,2,4,4,4,4, 5,3,5,5,5,5,5,5, 0,0,3,4,6,6];
+const RN = ["North","Central","East","West","South","Northeast","Islands"];
 const LC = ["#059669","#f59e0b","#ea580c","#dc2626"];
 const LN = ["Low","Watch","Elevated","High"];
 const NB = SE.map((s, a) => SE.map((_, b) => b).filter(b => b !== a && Math.abs(SE[b][2] - s[2]) <= 1 && Math.abs(SE[b][3] - s[3]) <= 1));
@@ -1138,7 +1229,7 @@ function build3D() {
 }
 function size3() {
   const w = $("s3w").clientWidth;
-  if (w) $("stg").style.setProperty("--sc", Math.min(1.1, Math.max(0.48, (w - 16) / 460)).toFixed(2));
+  if (w) $("stg").style.setProperty("--sc", Math.min(1.05, Math.max(0.45, (w - 20) / 480)).toFixed(2));
 }
 function view3(on) {
   $("s3w").classList.toggle("hide", !on);
@@ -1174,7 +1265,7 @@ function tick(al) {
     : `<span style="margin-right:42px;color:#6ee7b7">● Week ${wk + 1}: no states flagged</span>`;
   const pd = pand(wk);
   const pt = pd.lv >= 2 ? `<span style="margin-right:42px;color:#ff8fa3;font-weight:800">⚠ PATTERN WATCH: ${esc(pd.name.toUpperCase())} · ${esc(pd.pat)}</span>` : "";
-  const t = pt + it + `<span style="margin-right:42px;opacity:.88">🔒 AES-256-GCM encrypted offline build · ${TOTAL_CITIES} major Indian cities · Zero external tracking · Simulated data</span>`;
+  const t = pt + it + `<span style="margin-right:42px;opacity:.88">🔒 AES-256-GCM encrypted offline build · All 28 states &amp; 8 UTs · ${TOTAL_CITIES} major cities · Simulated data</span>`;
   $("tkc").innerHTML = t + t;
 }
 
@@ -1372,45 +1463,45 @@ function chart(a, i) {
 }
 
 /* =========================================================
-   STATE PROFILE + MAJOR CITIES (POPULATION-WEIGHTED)
+   STATE PROFILE + MAJOR CITIES (PATIENTS & REPORTS VIEW)
    ========================================================= */
 function city(i) { cf = i; draw(); }
 function spHTML() {
   const a = sel, cap = SH[a][0], cities = SH[a][1];
   const ci = Math.min(cf, cities.length - 1);
   const totPop = cities.reduce((s, c) => s + c[1], 0) || 1;
-  const maxPop = Math.max(...cities.map(c => c[1])) || 1;
   const stHosp = last(a, 1, wk) || 0;
   const stSym = last(a, 0, wk) || 0;
   const stLab = last(a, 2, wk) || 0;
   const cur = cities[ci];
   const sh = cur[1] / totPop;
-  const Pn = stHosp * sh, Sn = stSym * sh, Ln = stLab * sh;
+  const Pn = stHosp * sh, Sn = stSym * sh, Ln = stLab * sh, Tot = Sn + Pn + Ln;
+  const maxP = Math.max(...cities.map(c => stHosp * (c[1] / totPop)), 1);
   const bars = cities.map((c, i) => {
-    const sharePct = (c[1] / totPop * 100);
-    const barW = (c[1] / maxPop * 100);
+    const cSh = c[1] / totPop;
+    const cP = stHosp * cSh, cS = stSym * cSh, cL = stLab * cSh;
+    const barW = (cP / maxP * 100);
     return `<div class="city-bar" style="cursor:pointer;${i === ci ? "font-weight:800" : ""}" onclick="city(${i})">
       <span>${esc(c[0])}</span>
       <em><i style="width:${barW.toFixed(1)}%"></i></em>
-      <span style="text-align:right;color:var(--mut)">${c[1].toFixed(2)}M (${sharePct.toFixed(0)}%)</span>
+      <span style="text-align:right;color:var(--mut)">${fmt(cP)} pts · ${fmt(cS + cP + cL)} rpt</span>
     </div>`;
   }).join("");
-  return `<h2>State profile &amp; major cities · ${esc(name(a))} (${esc(SE[a][1])}) · ${cities.length} major cities</h2>
+  return `<h2>State / UT profile &amp; major cities · ${esc(name(a))} (${esc(SE[a][1])}) · ${cities.length} cities</h2>
     <dl>
       <dt>Capital</dt><dd>${esc(cap)}</dd>
-      <dt>State population</dt><dd>${SE[a][4]} million (Census 2011)</dd>
-      <dt>Tracked urban hub pop.</dt><dd>${totPop.toFixed(2)} million across ${cities.length} major cities</dd>
-      <dt>Select city</dt><dd class="chips">${cities.map((t, i) => `<button class="${i === ci ? "on" : ""}" onclick="city(${i})">${esc(t[0])} · ${t[1].toFixed(2)}M</button>`).join("")}</dd>
+      <dt>State weekly total</dt><dd><b>~${fmt(stHosp)} patients (P)</b> · ~${fmt(stSym)} symptom reports (S) · ~${fmt(stLab)} lab reports (L)</dd>
+      <dt>Major cities</dt><dd class="chips">${cities.map((t, i) => { const cP = stHosp * (t[1] / totPop); return `<button class="${i === ci ? "on" : ""}" onclick="city(${i})">${esc(t[0])} · ~${fmt(cP)} pts</button>`; }).join("")}</dd>
       <dt>Major public hospitals</dt><dd>${stateHospitals(a).map(([ct, hp]) => `${esc(hp)} (${esc(ct)})`).join(" · ")}</dd>
     </dl>
     <div class="cityp">
-      <b>${esc(cur[0])}</b> (pop. ~${cur[1].toFixed(2)}M · <b>${(sh * 100).toFixed(1)}%</b> weight among tracked cities of ${esc(name(a))}) — simulated weekly split:<br>
-      Symptom (S): <b>~${fmt(Sn)}</b> · Hospital cases (P): <b>~${fmt(Pn)}</b> · Lab results (L): <b>~${fmt(Ln)}</b><br>
-      <span style="color:var(--mut)">Centres here: ${cur[2].map(h => `${esc(h)} (~${fmt(Pn / cur[2].length)} P/wk)`).join(" · ")}</span>
+      <b>${esc(cur[0])}</b> (${esc(name(a))}) — Week ${wk + 1} simulated patients &amp; reports (<b>~${fmt(Tot)} total reports</b>):<br>
+      Symptom reports (S): <b>~${fmt(Sn)}</b> · Patients / hospital cases (P): <b>~${fmt(Pn)}</b> · Lab reports (L): <b>~${fmt(Ln)}</b><br>
+      <span style="color:var(--mut)">Public centres here: ${cur[2].map(h => `${esc(h)} (~${fmt(Pn / cur[2].length)} patients/wk)`).join(" · ")}</span>
     </div>
-    <h2 style="margin-top:14px">City population share (tap a bar)</h2>
+    <h2 style="margin-top:14px">Simulated patients &amp; total reports by city (tap a bar)</h2>
     ${bars}
-    <p class="hint">City weekly numbers are population-weighted simulated splits of the state total (Census 2011 municipal/urban figures). No individual patient data is stored.</p>`;
+    <p class="hint">All weekly patient and report counts are simulated splits of the state/UT total. No real patient data is stored.</p>`;
 }
 
 function renderCityDir() {
@@ -1424,18 +1515,20 @@ function renderCityDir() {
     c.code.toLowerCase() === q ||
     c.hosps.some(h => h.toLowerCase().includes(q))
   );
-  const shown = rows.slice(0, 60);
-  box.innerHTML = `<div style="font-size:12px;color:var(--mut);margin-bottom:6px">Showing ${shown.length} of ${rows.length} matching cities (${TOTAL_CITIES} total across 22 states &amp; UTs).</div>
+  const shown = rows.slice(0, 80);
+  box.innerHTML = `<div style="font-size:12px;color:var(--mut);margin-bottom:6px">Showing ${shown.length} of ${rows.length} matching cities (${TOTAL_CITIES} total across all 28 states &amp; 8 UTs) — Week ${wk + 1} simulated reports.</div>
     <div class="tw"><table class="ct">
-      <tr><th>City / Urban hub</th><th>State</th><th>Pop. (M)</th><th>Weight</th><th>Sim. P/wk</th><th>Public Hospital(s)</th></tr>
+      <tr><th>City / Urban hub</th><th>State / UT</th><th>Symptom (S)</th><th>Patients (P)</th><th>Lab (L)</th><th>Public Hospital(s)</th></tr>
       ${shown.map(c => {
+        const sWk = (last(c.a, 0, wk) || 0) * c.share;
         const pWk = (last(c.a, 1, wk) || 0) * c.share;
+        const lWk = (last(c.a, 2, wk) || 0) * c.share;
         return `<tr style="cursor:pointer" onclick="pick(${c.a});city(${c.ci});window.scrollTo({top:0,behavior:'smooth'})">
           <td><b>${esc(c.city)}</b></td>
           <td>${esc(c.state)} (${esc(c.code)})</td>
-          <td>${c.pop.toFixed(2)}</td>
-          <td>${(c.share * 100).toFixed(1)}%</td>
-          <td>~${fmt(pWk)}</td>
+          <td>~${fmt(sWk)}</td>
+          <td><b>~${fmt(pWk)}</b></td>
+          <td>~${fmt(lWk)}</td>
           <td>${esc(c.hosps.join(", "))}</td>
         </tr>`;
       }).join("")}
@@ -1812,14 +1905,16 @@ function localAns(q) {
   // Check exact city match first
   const cm = ALL_CITIES.find(c => l.includes(c.city.toLowerCase().split(" /")[0]));
   if (cm) {
+    const sWk = (last(cm.a, 0, wk) || 0) * cm.share;
     const pWk = (last(cm.a, 1, wk) || 0) * cm.share;
-    return `${cm.city} (${cm.state}): pop. ~${cm.pop.toFixed(2)}M (${(cm.share * 100).toFixed(1)}% weight of tracked cities in ${cm.state}).\nSimulated hospital cases (P): ~${fmt(pWk)}/week.\nHospitals: ${cm.hosps.join(", ")}. (Simulated data.)`;
+    const lWk = (last(cm.a, 2, wk) || 0) * cm.share;
+    return `${cm.city} (${cm.state}) — Week ${wk + 1} simulated reports (~${fmt(sWk + pWk + lWk)} total):\n• Symptom reports (S): ~${fmt(sWk)}\n• Patients / hospital cases (P): ~${fmt(pWk)}\n• Lab reports (L): ~${fmt(lWk)}\nHospitals: ${cm.hosps.join(", ")}.`;
   }
   // State match (full name case-insensitive OR exact uppercase 2-letter code)
   let si = SE.findIndex(s => l.includes(s[0].toLowerCase()) || new RegExp("\\b" + s[1] + "\\b").test(q));
   if (si >= 0 || /selected state|this state/.test(l)) {
     if (si < 0) si = sel;
-    const s = score(si, wk), cs = SH[si][1].map(t => `${t[0]} (${t[1].toFixed(2)}M)`);
+    const s = score(si, wk), cs = SH[si][1].map(t => t[0]);
     return `${name(si)} (${SE[si][1]}): capital ${SH[si][0]}.\nStatus W${wk + 1}: ${s == null ? "no data" : (lvl(s) === 2 ? "ALERT" : lvl(s) === 1 ? "WATCH" : "normal") + " (score " + s.toFixed(1) + ")"}.\n${cs.length} major cities: ${cs.slice(0, 8).join(", ")}${cs.length > 8 ? ` + ${cs.length - 8} more` : ""}.\n(Simulated data.)`;
   }
   if (/pandemic|spread|risk|national/.test(l)) {
@@ -1836,7 +1931,7 @@ function localAns(q) {
       : `No states flagged in W${wk + 1}. Try advancing the week slider or fast-spread demo.`;
   }
   if (/city|cities|population|how many/.test(l)) {
-    return `This prototype tracks ${TOTAL_CITIES} major & high-population cities across 22 Indian states & UTs using Census 2011 weights. Ask me about any city (e.g. "Kanpur", "Pune", "Surat", "Kochi", "Jaipur") or browse Tab 3.`;
+    return `This prototype tracks ${TOTAL_CITIES} major cities across all 28 Indian states & 8 UTs (36 total). Ask me about any city (e.g. "Kanpur", "Panaji", "Shillong", "Imphal", "Surat") or browse Tab 3.`;
   }
   return "I run 100% offline with zero data leaving your browser. Ask about: flagged states, any Indian city/state (e.g. Kanpur, Pune, Surat), resource demand, pandemic risk, or encryption & privacy.";
 }
@@ -1968,7 +2063,7 @@ function draw() {
   $("pw").innerHTML = ph;
   $("pw2").innerHTML = ph;
   $("ag").innerHTML = allg();
-  $("gsc").innerHTML = `<option value="-1" ${gsc < 0 ? "selected" : ""}>India total (${N} states)</option>` + [...Array(N).keys()].map(a => `<option value="${a}" ${a === gsc ? "selected" : ""}>${esc(name(a))}</option>`).join("");
+  $("gsc").innerHTML = `<option value="-1" ${gsc < 0 ? "selected" : ""}>India total (${N} states &amp; UTs)</option>` + [...Array(N).keys()].map(a => `<option value="${a}" ${a === gsc ? "selected" : ""}>${esc(name(a))}</option>`).join("");
   $("sp").innerHTML = spHTML();
   renderCityDir();
   scn();
