@@ -1,6 +1,6 @@
 # AarogyaNet India Prototype
 
-An interactive, privacy-first, single-file public-health early-warning dashboard prototype for India covering **22 states & UTs** and **160+ major / high-population cities**, modelled on India's **IDSP S, P, and L** reporting streams and scaled using **Census 2011** populations.
+An interactive, privacy-first, single-file public-health early-warning dashboard prototype for India covering **all 28 states & 8 UTs (36 total)** and **220+ major Indian cities**, modelled on India's **IDSP S, P, and L** reporting streams and scaled using **Census 2011** state baselines.
 
 > **Disclaimer:** All weekly case numbers are simulated. AarogyaNet India is a hackathon concept prototype for exploration and early-warning demonstration — it does not diagnose individuals, declare outbreaks, or replace official NCDC/ICMR/MoHFW assessments.
 
@@ -8,7 +8,8 @@ An interactive, privacy-first, single-file public-health early-warning dashboard
 
 ## ✨ Key Features
 
-- **160+ Major & High-Population Indian Cities** — Real approximate Census 2011 municipal/urban populations weight each state's simulated weekly S, P, and L splits across major public hospitals, GMC campuses, and AIIMS hubs (fixes the original 4-city weight limit).
+- **All 28 States & 8 Union Territories (36 total)** — Complete India coverage on an 8×8 2D tile grid & rotating 3D column map (includes Arunachal Pradesh, Goa, Manipur, Meghalaya, Mizoram, Nagaland, Sikkim, Tripura, Ladakh, Chandigarh, Dadra & Nagar Haveli and Daman & Diu, Puducherry, Andaman & Nicobar Islands, and Lakshadweep).
+- **220+ Major Cities & Public Hospitals** — Clean Investigation & Cities view showing simulated **patients (P), symptom reports (S), lab reports (L), and total reports** per city and hospital (no cluttering city population tables).
 - **Searchable All-India City Directory** — Filter across every tracked city, state code, or hospital on Tab 3 (*Investigation & cities*).
 - **Vibrant Multi-Theme Frontend** — Switch instantly between **Aurora Bharat**, **Peacock Royal**, **Coral Sunset**, and **Emerald Prism**, plus **Light / Dark mode**.
 - **Interactive 3D Column Map & 2D Tile Grid** — Drag to rotate the 3D signal map, inspect weekly replays, and view multi-indicator gradient area charts.
