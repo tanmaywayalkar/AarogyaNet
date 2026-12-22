@@ -1,0 +1,26 @@
+# Secrets & developer environment protection
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.secret
+secrets.json
+
+# Encrypted vault / real data exports — never commit to GitHub
+*.hsenc
+*.enc
+data-real/
+private/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
+*.tmp
+node_modules/
+__pycache__/
