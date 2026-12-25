@@ -1,0 +1,15 @@
+{
+  "name": "aarogyanet-backend",
+  "version": "1.0.0",
+  "description": "Zero-dependency Node.js REST API and secure static server for AarogyaNet India (all 28 states & 8 UTs, 231 major cities).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT",
+  "private": true
+}
