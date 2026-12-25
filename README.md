@@ -8,12 +8,11 @@ An interactive, privacy-first, single-file public-health early-warning dashboard
 
 ## ✨ Key Features
 
-- **All 28 States & 8 Union Territories (36 total)** — Complete India coverage on an 8×8 2D tile grid & rotating 3D column map (includes Arunachal Pradesh, Goa, Manipur, Meghalaya, Mizoram, Nagaland, Sikkim, Tripura, Ladakh, Chandigarh, Dadra & Nagar Haveli and Daman & Diu, Puducherry, Andaman & Nicobar Islands, and Lakshadweep).
-- **220+ Major Cities & Public Hospitals** — Clean Investigation & Cities view showing simulated **patients (P), symptom reports (S), lab reports (L), and total reports** per city and hospital (no cluttering city population tables).
-- **Searchable All-India City Directory** — Filter across every tracked city, state code, or hospital on Tab 3 (*Investigation & cities*).
-- **Vibrant Multi-Theme Frontend** — Switch instantly between **Aurora Bharat**, **Peacock Royal**, **Coral Sunset**, and **Emerald Prism**, plus **Light / Dark mode**.
-- **Interactive 3D Column Map & 2D Tile Grid** — Drag to rotate the 3D signal map, inspect weekly replays, and view multi-indicator gradient area charts.
-- **Pandemic Pattern Watch & Response Planning** — Simulate regional clusters or rapid multi-state spread and project ward beds, ICU beds, staff, test kits, RRTs, and ambulances.
+- **Clean Authority-First Interface (Matched to Team Horizon VYOM PPT)** — Navy (`#0E2A47`) & Teal (`#0E7C86`) clinical palette with a 6-module left sidebar (`Data Ingestion`, `Signal Monitoring`, `Cluster & Risk`, `Investigation`, `Response Planning`, `References`), authorized-role demo gate, and a discreet top-right corner `🔒` Security & Privacy Vault drawer.
+- **All 28 States & 8 Union Territories (36 total)** — Complete India coverage on an 8×8 2D tile grid & optional rotating 3D column map.
+- **231 Major Cities & Public Hospitals** — Clean Investigation view showing simulated **patients (P), symptom reports (S), lab reports (L), and total reports** per city and hospital.
+- **18 Infectious Diseases & Weighted Symptom Checker** — Hallmark symptoms carry 2× weight; includes anonymized case log (`SYN-*`), red flags, confirming IDSP L-form lab tests, and PII-guarded case entry.
+- **Hospital Data Hub (Live Ingestion Simulator)** — Shows how every hospital/PHC/lab sends de-identified aggregate data (ABDM/FHIR R4, IDSP-IHIP, HMIS/DHIS2, CSV, SMS fallback) through Schema Check → PII Guard → SHA-256 → ephemeral AES-256-GCM → live dashboard sync.
 - **Client-Side AES-256-GCM Encryption & Privacy Shield (Tab 6)**
   - Real Web Crypto API **PBKDF2-HMAC-SHA256 (150,000 iterations)** + **AES-256-GCM** encryption/decryption (`.hsenc` envelope).
   - Live **SHA-256 dataset integrity fingerprint**.
@@ -33,6 +32,7 @@ AarogyaNet/
 │   ├── index.html                    # Clean HTML shell linking CSS & JS modules
 │   ├── styles.css                    # Vibrant multi-theme design system (Light / Dark)
 │   ├── data.js                       # All 28 states & 8 UTs (36) + 231 major cities & hospitals
+│   ├── diseases.js                   # 18 viral/bacterial/parasitic diseases & symptom catalog
 │   ├── crypto.js                     # AES-256-GCM encryption, SHA-256 hash & PII/secret scanner
 │   └── app.js                        # 3D/2D maps, SVG charts, alerts, planner & offline AI
 ├── backend/                          # Zero-dependency Node.js REST API & secure server
@@ -81,7 +81,8 @@ Available REST endpoints:
 - `GET /api/hospital-feed` — Recent hospital ingestion receipts (with SHA-256 hashes)
 - `POST /api/hospital-submit` — Submit de-identified hospital batch (schema check, PII guard, SHA-256 receipt, live dashboard sync)
 - `POST /api/scan-pii` — Body: `{ "text": "..." }` → PII & secret scan report
-- `POST /api/review` — Body: `{ "state": "BR", "status": "v" }` → Record human review decision
+- `POST /api/review` — Body: `{ "state": "BR", "status": "v" }` → Record human review decision (optional `X-Facility-Key` auth)
+- `GET /api/audit-log` — Timestamped audit trail of hospital feeds & reviews (protected by `X-Facility-Key` when set)
 
 ---
 
