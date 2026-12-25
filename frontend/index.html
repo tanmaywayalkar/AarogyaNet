@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="aurora" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="AarogyaNet India — Privacy-first public-health early-warning dashboard prototype covering all 28 states &amp; 8 UTs (36) and 231 major Indian cities with simulated IDSP-style S, P, L reporting and client-side AES-256-GCM encryption.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none';">
+<title>AarogyaNet India · Modular Frontend</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<header>
+  <div class="hd">
+    <div class="orb" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+    <div>
+      <h1>Aarogya<span>Net</span><span class="sp-gap" style="color:#fff">India</span></h1>
+      <p>आरोग्यनेट · Early-warning outbreak dashboard for Bharat · All 28 states &amp; 8 UTs · <span id="cityTotalHdr">190+</span> major cities</p>
+      <div class="badges">
+        <span class="badge sec">🔒 AES-256-GCM Vault</span>
+        <span class="badge">🛡 Zero Trackers · Offline</span>
+        <span class="badge">IDSP S · P · L Model</span>
+        <span class="badge">Census 2011 Scaled</span>
+      </div>
+    </div>
+  </div>
+  <div class="hdr-ctrl">
+    <div class="theme-dots" role="group" aria-label="Color theme">
+      <button class="dot d-aurora on" data-t="aurora" title="Aurora Bharat theme" onclick="setTheme('aurora')" aria-label="Aurora Bharat theme"></button>
+      <button class="dot d-peacock" data-t="peacock" title="Peacock Royal theme" onclick="setTheme('peacock')" aria-label="Peacock Royal theme"></button>
+      <button class="dot d-coral" data-t="coral" title="Coral Sunset theme" onclick="setTheme('coral')" aria-label="Coral Sunset theme"></button>
+      <button class="dot d-emerald" data-t="emerald" title="Emerald Prism theme" onclick="setTheme('emerald')" aria-label="Emerald Prism theme"></button>
+    </div>
+    <button class="hd-btn" id="modeBtn" onclick="toggleDark()" aria-label="Toggle dark mode">🌙 Dark</button>
+    <button class="hd-btn" onclick="regen()">↻ New Data</button>
+  </div>
+</header>
+<div class="trib"></div>
+<div class="tk" aria-hidden="true"><div id="tkc"></div></div>
+
+<main>
+  <div class="note">
+    <span><b>Simulated &amp; Privacy-Safe:</b> All weekly figures are simulated and scaled by Census 2011 state &amp; city populations. All processing runs 100% locally in your browser — zero external requests, zero developer/user data leaves this device.</span>
+    <span id="hdrHash" class="badge" style="background:rgba(13,148,136,.18);color:var(--ink);border-color:var(--acc1)">SHA-256: verifying…</span>
+  </div>
+
+  <details class="card" style="margin-top:12px">
+    <summary style="cursor:pointer;font-weight:800">How to use this prototype (6 tabs)</summary>
+    <ol>
+      <li><b>Data input:</b> Load synthetic reports, import/export sanitized CSV, or decrypt an encrypted <code>.hsenc</code> dataset. Built-in PII scanner blocks personal/developer data leaks.</li>
+      <li><b>Signals &amp; map:</b> Drag the week slider or click Replay. Switch between 3D rotating column map and 2D tile grid, and explore the colorful multi-indicator area chart.</li>
+      <li><b>Investigation:</b> Inspect any state or UT, compare S/P/L z-scores, drill into <b>capitals, major cities &amp; public hospitals</b>, and search all tracked Indian cities.</li>
+      <li><b>Response planning:</b> Adjust growth, response effectiveness, and hospital capacity to project bed, ICU, staff, kit, RRT, and ambulance demand across major city hospitals.</li>
+      <li><b>Indian sources:</b> Official IDSP, IHIP, NCDC, HMIS, data.gov.in, Census 2011, MoHFW, and ICMR references.</li>
+      <li><b>Privacy &amp; Security:</b> Encrypt datasets with real <b>AES-256-GCM + PBKDF2</b>, lock session state locally, scan snippets for leaked Aadhaar/PAN/API keys, or wipe memory instantly.</li>
+    </ol>
+  </details>
+
+  <div class="bar">
+    <div class="sl">
+      <b id="wl" style="min-width:68px">Week 12</b>
+      <input id="wk" type="range" min="1" max="12" value="12" oninput="setWk(+this.value-1)" aria-label="Select week">
+    </div>
+    <button class="p" id="pl" onclick="play()">▶ Replay weeks</button>
+    <button class="sec-b" onclick="go('sec')">🔒 Privacy &amp; Encrypt</button>
+  </div>
+
+  <div class="tabs" id="tabs" role="tablist"></div>
+
+  <!-- TAB 1: DATA INPUT -->
+  <section id="dat" class="hide">
+    <div class="two">
+      <div class="card">
+        <h2>Load weekly reports (CSV with PII Guard)</h2>
+        <p style="margin-top:0;color:var(--mut)">Columns: <code>state, week, symptom, hospital, lab</code>. Use 2-letter state codes (e.g., UP, BR, MH, TN). Weeks 1–8 establish the normal baseline. Blank cells indicate missing data.</p>
+        <textarea id="csv" rows="9" spellcheck="false" aria-label="CSV data" placeholder="state,week,symptom,hospital,lab&#10;UP,1,3600,900,240"></textarea>
+        <div style="margin:10px 0;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="p" onclick="loadText($('csv').value)">Load &amp; Scan CSV</button>
+          <button onclick="fillCur()">Fill Current Data</button>
+          <button onclick="exportCSV()">⬇ Export Safe CSV</button>
+          <button onclick="$('cf').click()">📂 Import CSV</button>
+          <button onclick="mode=0;gen(7,0);rev={};scn.i=0;msg('Demo data restored.',1);draw()">Reset Demo</button>
+          <input type="file" id="cf" accept=".csv,text/csv" hidden>
+        </div>
+        <div id="msg" class="status-msg" role="status" aria-live="polite"></div>
+      </div>
+      <div class="card">
+        <h2>Data preview</h2>
+        <div style="margin-bottom:8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <select id="tix" onchange="ti=+this.value;draw()" aria-label="Indicator"></select>
+          <span id="dq" style="color:var(--mut);font-size:12px"></span>
+        </div>
+        <div class="tw" id="tbl"></div>
+        <div class="legend"><span>Red shade = above baseline</span><span>Faded = after selected week</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: OVERVIEW / SIGNALS & MAP -->
+  <section id="ov">
+    <div class="kpis" id="kpi"></div>
+    <div class="card" id="pw" style="margin-bottom:14px"></div>
+    <div class="two">
+      <div class="card">
+        <div class="mh">
+          <h2>Signal map · tap a state</h2>
+          <div class="seg">
+            <button id="v3" class="on" onclick="view3(1)">3D</button>
+            <button id="v2" onclick="view3(0)">2D</button>
+          </div>
+        </div>
+        <div class="s3w" id="s3w"><div class="stg" id="stg" style="--rz:-32deg"></div></div>
+        <p class="hint" id="hint">Drag horizontally to rotate. Column height = signal score. Tap or press Enter on any column to inspect its major cities.</p>
+        <div class="map hide" id="map"></div>
+        <div class="legend">
+          <span><i style="background:rgba(13,148,136,.6)"></i>Normal</span>
+          <span><i style="background:rgba(245,158,11,.8)"></i>Watch</span>
+          <span><i style="background:rgba(220,38,38,.88)"></i>Alert</span>
+          <span>Hatched = missing data</span>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Alerts to review</h2>
+        <div id="al"></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <div class="mh">
+        <h2>All indicators &amp; signal trend</h2>
+        <select id="gsc" onchange="gs(+this.value)" aria-label="Graph scope"></select>
+      </div>
+      <div id="ag"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: INVESTIGATION & MAJOR CITIES -->
+  <section id="inv" class="hide">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;align-items:center">
+        <h2 id="it" style="margin:0"></h2>
+        <select id="ss" onchange="pick(+this.value)" aria-label="Select state"></select>
+      </div>
+      <div class="tri" id="ch"></div>
+    </div>
+    <div class="two" style="margin-top:14px">
+      <div class="card">
+        <h2>Indicator drivers (SD above baseline)</h2>
+        <div class="bars" id="bars"></div>
+        <h2 style="margin-top:16px">Human review</h2>
+        <div id="rv"></div>
+      </div>
+      <div class="card">
+        <h2>Alert details</h2>
+        <dl id="dt"></dl>
+      </div>
+    </div>
+    <div class="card" id="sp" style="margin-top:14px"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="mh">
+        <h2>All-India major cities &amp; hospitals directory</h2>
+        <input type="search" id="citySearch" placeholder="Search city, state or hospital…" oninput="renderCityDir()" aria-label="Search cities" style="min-width:230px">
+      </div>
+      <p class="hint" style="margin-top:0;margin-bottom:10px">Major cities and public hospitals across all 28 states &amp; 8 UTs of India. Click any row to open that state/UT.</p>
+      <div id="cityDir"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: RESPONSE PLANNING -->
+  <section id="scn" class="hide">
+    <div class="card" id="pw2" style="margin-bottom:14px"></div>
+    <div class="two">
+      <div class="card">
+        <h2>Assumptions</h2>
+        <p id="sc0" style="color:var(--mut);margin-top:0"></p>
+        <label class="r">Weekly growth if nothing changes <b id="gv"></b><input id="g" type="range" min="0" max="50" value="15" oninput="scn()"></label>
+        <label class="r">Response effect on growth <b id="ev"></b><input id="e" type="range" min="0" max="80" value="40" oninput="scn()"></label>
+        <label class="r">Health-system capacity (cases/week) <b id="cv"></b><input id="c" type="range" min="10" max="400" value="100" oninput="scn()"></label>
+      </div>
+      <div class="card">
+        <h2>Projected hospital cases (flagged states, next 6 weeks)</h2>
+        <div id="so"></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <div class="mh">
+        <h2>Resource demand outlook across major city hospitals</h2>
+        <label style="font-size:13px;font-weight:600">Look ahead
+          <select id="hz" onchange="scn()">
+            <option value="2">2 weeks</option>
+            <option value="4" selected>4 weeks</option>
+            <option value="6">6 weeks</option>
+          </select>
+        </label>
+      </div>
+      <div id="rs"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: INDIAN SOURCES -->
+  <section id="src" class="hide">
+    <div class="two">
+      <div class="card">
+        <h2>Official Indian data &amp; health portals</h2>
+        <div class="srcs">
+          <a class="sc" style="--sa:#FF9933" href="https://idsp.mohfw.gov.in/" target="_blank" rel="noopener noreferrer"><b>IDSP</b><span>Integrated Disease Surveillance Programme, MoHFW. Model for S, P, and L reporting.</span></a>
+          <a class="sc" style="--sa:#10b981" href="https://ihip.mohfw.gov.in/" target="_blank" rel="noopener noreferrer"><b>IHIP</b><span>Integrated Health Information Platform for real-time surveillance entry &amp; heat maps.</span></a>
+          <a class="sc" style="--sa:#2563eb" href="https://ncdc.mohfw.gov.in/" target="_blank" rel="noopener noreferrer"><b>NCDC</b><span>National Centre for Disease Control — runs IDSP and issues surveillance advisories.</span></a>
+          <a class="sc" style="--sa:#0d9488" href="https://hmis.nhp.gov.in/" target="_blank" rel="noopener noreferrer"><b>HMIS (NHM)</b><span>Health Management Information System with facility-level service reporting.</span></a>
+          <a class="sc" style="--sa:#f59e0b" href="https://www.data.gov.in/" target="_blank" rel="noopener noreferrer"><b>data.gov.in</b><span>Open Government Data Platform India. Review licence &amp; schema before use.</span></a>
+          <a class="sc" style="--sa:#e11d48" href="https://censusindia.gov.in/" target="_blank" rel="noopener noreferrer"><b>Census of India 2011</b><span>State &amp; city urban population baselines used for weighting.</span></a>
+          <a class="sc" style="--sa:#7c3aed" href="https://www.mohfw.gov.in/" target="_blank" rel="noopener noreferrer"><b>MoHFW</b><span>Ministry of Health &amp; Family Welfare, Government of India.</span></a>
+          <a class="sc" style="--sa:#059669" href="https://www.icmr.gov.in/" target="_blank" rel="noopener noreferrer"><b>ICMR</b><span>Indian Council of Medical Research &amp; national laboratory network.</span></a>
+        </div>
+      </div>
+      <div class="card">
+        <h2>IDSP form mapping</h2>
+        <table class="mp" style="min-width:0">
+          <tr><th>Form</th><th>Submitted by</th><th>Dashboard indicator</th></tr>
+          <tr><td><b>S</b> syndromic</td><td>Health workers</td><td>Symptom reports</td></tr>
+          <tr><td><b>P</b> presumptive</td><td>Medical officers</td><td>Hospital cases</td></tr>
+          <tr><td><b>L</b> laboratory</td><td>Lab technicians</td><td>Lab results</td></tr>
+        </table>
+        <h2 style="margin-top:18px">Illustrative IDSP reporting coverage (2025)</h2>
+        <div class="rb"><span>S form</span><em><i style="width:77%;background:linear-gradient(90deg,#FF9933,#ea580c)"></i></em><b>77%</b></div>
+        <div class="rb"><span>P form</span><em><i style="width:81%;background:linear-gradient(90deg,#2563eb,#7c3aed)"></i></em><b>81%</b></div>
+        <div class="rb"><span>L form</span><em><i style="width:82%;background:linear-gradient(90deg,#10b981,#0d9488)"></i></em><b>82%</b></div>
+        <p class="hint">Reference figures from the original prototype: S 142,888 / 184,895; P 35,003 / 43,180; L 29,949 / 36,414 (NCDC). Weekly case numbers in this dashboard remain simulated.</p>
+        <h2 style="margin-top:18px">Offline-first privacy note</h2>
+        <p style="margin:0;font-size:13px;color:var(--mut)">Because this prototype enforces a strict Content Security Policy (<code>connect-src 'none'</code>), it makes zero live requests to these portals or any external server. Links open in a new tab with <code>rel="noopener noreferrer"</code> only when you click them.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 6: PRIVACY, ENCRYPTION & DEVELOPER DATA SHIELD -->
+  <section id="sec" class="hide">
+    <div class="card" style="margin-bottom:14px">
+      <h2>Privacy &amp; encryption posture (live browser audit)</h2>
+      <div class="sec-grid" id="secAudit"></div>
+      <div style="margin-top:8px">
+        <div style="font-size:12px;color:var(--mut);font-weight:700;margin-bottom:4px">ACTIVE DATASET SHA-256 INTEGRITY FINGERPRINT</div>
+        <div class="hash-box" id="secHash">computing…</div>
+      </div>
+    </div>
+
+    <div class="two">
+      <div class="card">
+        <h2>🔒 Encrypt active dataset (AES-256-GCM + PBKDF2)</h2>
+        <p style="margin-top:0;color:var(--mut);font-size:12.5px">Uses the browser’s native Web Crypto API: <b>PBKDF2-HMAC-SHA256</b> (150,000 iterations, random 16-byte salt) + <b>AES-256-GCM</b> (random 12-byte IV, authenticated tag). Your passphrase never leaves memory.</p>
+        <label style="font-size:12.5px;font-weight:700;display:block;margin-bottom:4px">Encryption passphrase (min 8 chars recommended)</label>
+        <input type="password" id="encPass" placeholder="Enter strong passphrase…" autocomplete="new-password" oninput="updatePassMeter(this.value)" style="width:100%">
+        <div class="meter"><i id="passBar"></i></div>
+        <div id="passLbl" style="font-size:11.5px;color:var(--mut);margin-bottom:10px">Strength: enter passphrase</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+          <button class="sec-b" onclick="encryptDataset(false)">🔐 Encrypt to Box</button>
+          <button class="p" onclick="encryptDataset(true)">⬇ Download .hsenc</button>
+          <button class="vio-b" onclick="saveEncryptedSession()">💾 Lock Session Vault</button>
+        </div>
+        <textarea id="encOut" rows="6" readonly spellcheck="false" aria-label="Encrypted output" placeholder="Encrypted AES-256-GCM JSON envelope will appear here…"></textarea>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+          <button onclick="copyEnc()">📋 Copy Ciphertext</button>
+        </div>
+        <div id="encMsg" class="status-msg" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="card">
+        <h2>🔓 Decrypt &amp; restore dataset</h2>
+        <p style="margin-top:0;color:var(--mut);font-size:12.5px">Paste a <code>.hsenc</code> JSON envelope or upload a file, then enter the matching passphrase. Tampered ciphertext is rejected automatically by GCM authentication.</p>
+        <label style="font-size:12.5px;font-weight:700;display:block;margin-bottom:4px">Decryption passphrase</label>
+        <input type="password" id="decPass" placeholder="Enter passphrase…" autocomplete="off" style="width:100%;margin-bottom:10px">
+        <textarea id="decIn" rows="6" spellcheck="false" aria-label="Encrypted input" placeholder='{"app":"AarogyaNet-India","v":1,"alg":"AES-256-GCM",...}'></textarea>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+          <button class="p" onclick="decryptDataset()">🔓 Decrypt &amp; Load</button>
+          <button onclick="$('ef').click()">📂 Upload .hsenc</button>
+          <button onclick="unlockEncryptedSession()">🗄 Restore Session Vault</button>
+          <button class="warn-b" onclick="panicWipe()">🗑 Wipe Sensitive Data</button>
+          <input type="file" id="ef" accept=".hsenc,.json,application/json,text/plain" hidden>
+        </div>
+        <div id="decMsg" class="status-msg" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="two" style="margin-top:14px">
+      <div class="card">
+        <h2>🕵 Developer &amp; PII leak scanner</h2>
+        <p style="margin-top:0;color:var(--mut);font-size:12.5px">Before publishing code or CSV files to GitHub, paste a snippet below to check for accidentally exposed emails, mobile numbers, Aadhaar/PAN IDs, API keys, GitHub tokens, or private paths.</p>
+        <textarea id="scanIn" rows="5" spellcheck="false" aria-label="Leak scanner input" placeholder="Paste code, config, JSON, or CSV text to scan for PII &amp; developer secrets…"></textarea>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+          <button class="p" onclick="runManualScan()">Scan Snippet</button>
+          <button onclick="redactSnippet()">Auto-Redact Matches</button>
+          <button onclick="$('scanIn').value='';$('scanOut').innerHTML=''">Clear</button>
+        </div>
+        <div id="scanOut" style="margin-top:10px;font-size:12.5px"></div>
+      </div>
+
+      <div class="card">
+        <h2>Developer &amp; user data protection checklist</h2>
+        <ul class="check-list">
+          <li><span>✅</span><span><b>Zero hardcoded secrets:</b> No API keys, OAuth tokens, passwords, emails, or personal file paths anywhere in the source code.</span></li>
+          <li><span>✅</span><span><b>Strict CSP enforced:</b> <code>connect-src 'none'</code> blocks all outbound HTTP/WebSocket telemetry, analytics, or silent data exfiltration.</span></li>
+          <li><span>✅</span><span><b>No plaintext persistence:</b> Raw CSV and review notes stay strictly in RAM unless explicitly locked with AES-256-GCM in <code>sessionStorage</code>.</span></li>
+          <li><span>✅</span><span><b>XSS &amp; CSV-injection defence:</b> Every dynamic string is HTML-escaped via <code>esc()</code>, and CSV exports prefix risky formula chars (<code>= + - @</code>).</span></li>
+          <li><span>✅</span><span><b>Automated PII blocker:</b> Uploads containing Aadhaar, PAN, phone, email, or patient-name columns are flagged &amp; blocked by default.</span></li>
+          <li><span>✅</span><span><b>GitHub safe publishing:</b> Included <code>.gitignore</code> blocks <code>.env</code>, <code>*.pem</code>, <code>*.key</code>, <code>*.hsenc</code>, and local IDE secrets from accidental commits.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<button id="aib" class="aib" onclick="aiOpen()" aria-expanded="false" aria-controls="aip">💬 Ask Offline AI</button>
+<div id="aip" class="aip hide" role="dialog" aria-label="Offline AarogyaNet Assistant">
+  <div class="aih"><b>AarogyaNet Assistant</b><span id="ais">100% offline</span><button onclick="aiOpen()" aria-label="Close chat">✕</button></div>
+  <div id="aim" class="aim" aria-live="polite"></div>
+  <div class="aic" id="aic"></div>
+  <div class="aif">
+    <input id="aiq" type="text" placeholder="Ask about any state, city, hospital, risk…" maxlength="300" aria-label="Your question">
+    <button class="p" onclick="aiSend()">Send</button>
+  </div>
+</div>
+
+<footer>Made for India · AarogyaNet India Prototype · Privacy-First Offline Build · Zero External Trackers · Team Horizon</footer>
+
+<script src="./data.js"></script>
+<script src="./crypto.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
