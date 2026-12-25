@@ -110,7 +110,8 @@ aside.nav{
 .nav-btn[data-n="3"] .num{background:var(--amber)}
 .nav-btn[data-n="4"] .num{background:var(--green)}
 .nav-btn[data-n="5"] .num{background:#234B72}
-.nav-btn[data-n="6"] .num{background:#47607A}
+.nav-btn[data-n="6"] .num{background:#0B656D}
+.nav-btn[data-n="7"] .num{background:#47607A}
 .nav-btn.on .num{background:rgba(255,255,255,.22)}
 .nav-btn span.lbl{display:block;line-height:1.2}
 .nav-btn span.sub{display:block;font-size:10px;font-weight:400;opacity:.75}
@@ -530,9 +531,10 @@ footer{
       <button class="nav-btn" data-n="1" data-tab="dat" onclick="go('dat')"><span class="num">1</span><span class="lbl">Data Ingestion<span class="sub">Hospitals &amp; CSV input</span></span></button>
       <button class="nav-btn on" data-n="2" data-tab="ov" onclick="go('ov')"><span class="num">2</span><span class="lbl">Signal Monitoring<span class="sub">28 states, 8 UTs &amp; maps</span></span></button>
       <button class="nav-btn" data-n="3" data-tab="cl" onclick="go('cl')"><span class="num">3</span><span class="lbl">Cluster &amp; Risk<span class="sub">Relative risk &amp; quality</span></span></button>
-      <button class="nav-btn" data-n="4" data-tab="inv" onclick="go('inv')"><span class="num">4</span><span class="lbl">Investigation<span class="sub">Cities, diseases &amp; cases</span></span></button>
-      <button class="nav-btn" data-n="5" data-tab="scn" onclick="go('scn')"><span class="num">5</span><span class="lbl">Response Planning<span class="sub">Scenarios &amp; resources</span></span></button>
-      <button class="nav-btn" data-n="6" data-tab="src" onclick="go('src')"><span class="num">6</span><span class="lbl">References<span class="sub">IDSP, WHO, CDC, OGD</span></span></button>
+      <button class="nav-btn" data-n="4" data-tab="inv" onclick="go('inv')"><span class="num">4</span><span class="lbl">Investigation<span class="sub">Evidence &amp; major cities</span></span></button>
+      <button class="nav-btn" data-n="5" data-tab="dis" onclick="go('dis')"><span class="num">5</span><span class="lbl">Diseases &amp; Symptoms<span class="sub">18 diseases &amp; case log</span></span></button>
+      <button class="nav-btn" data-n="6" data-tab="scn" onclick="go('scn')"><span class="num">6</span><span class="lbl">Response Planning<span class="sub">Scenarios &amp; resources</span></span></button>
+      <button class="nav-btn" data-n="7" data-tab="src" onclick="go('src')"><span class="num">7</span><span class="lbl">References<span class="sub">IDSP, WHO, CDC, OGD</span></span></button>
     </nav>
 
     <div class="nav-foot">
@@ -769,13 +771,8 @@ footer{
         </div>
       </section>
 
-      <!-- MODULE 4: INVESTIGATION WORKSPACE (Evidence + Cities + Diseases & Symptoms) -->
+      <!-- MODULE 4: INVESTIGATION WORKSPACE (Evidence & Major Cities) -->
       <section id="inv" class="hide">
-        <div class="subtabs">
-          <button class="on" id="isub-ev" onclick="setInvSub('ev')">Evidence &amp; Major Cities</button>
-          <button id="isub-dis" onclick="setInvSub('dis')">Diseases, Symptoms &amp; Case Log (18)</button>
-        </div>
-
         <div id="inv-ev">
           <div class="card">
             <div class="mh">
@@ -805,8 +802,10 @@ footer{
             <div id="cityDir"></div>
           </div>
         </div>
+      </section>
 
-        <div id="inv-dis" class="hide">
+      <!-- MODULE 5: DISEASES, SYMPTOMS & ANONYMIZED CASE LOG (18) -->
+      <section id="dis" class="hide">
           <div class="two">
             <div class="card">
               <div class="mh">
@@ -868,10 +867,9 @@ footer{
             </div>
             <div class="dis-grid" id="disLib"></div>
           </div>
-        </div>
       </section>
 
-      <!-- MODULE 5: RESPONSE PLANNING -->
+      <!-- MODULE 6: RESPONSE PLANNING -->
       <section id="scn" class="hide">
         <div class="card" id="pw2" style="margin-bottom:14px"></div>
         <div class="two">
@@ -898,7 +896,7 @@ footer{
         </div>
       </section>
 
-      <!-- MODULE 6: RESEARCH, DATA & REFERENCES (PPT Slide 7) -->
+      <!-- MODULE 7: RESEARCH, DATA & REFERENCES (PPT Slide 7) -->
       <section id="src" class="hide">
         <div class="two">
           <div class="card">
@@ -1749,7 +1747,7 @@ const $ = id => document.getElementById(id);
    ========================================================= */
 let D = [], ST = [], seed = 7, wk = 11, sel = 7, ti = 0, tab = "ov", rev = {}, timer = null, gen_n = 0;
 let gsc = -1, cf = 0, mode = 0, currentHash = "pending";
-let datSub = "hosp", invSub = "ev", activeRole = "Authority Demo", activeOfficer = "NCDC-DEMO-01";
+let datSub = "hosp", activeRole = "Authority Demo", activeOfficer = "NCDC-DEMO-01";
 const auditLog = [];
 
 const fmt = v => Math.round(v).toLocaleString("en-IN");
@@ -2386,12 +2384,12 @@ const PAGE_META = {
   dat: ["Data Ingestion", "Hospital Data Feed (ABDM/IHIP/CSV/SMS) & anonymized file validation"],
   ov:  ["Signal Monitoring", "Spotting unusual health trends early, so teams can act sooner"],
   cl:  ["Cluster & Risk Analysis", "Spatial clustering, relative risk score, data coverage & safeguards"],
-  inv: ["Investigation Workspace", "Evidence, timelines, cities, weighted symptom checker & 18-disease library"],
+  inv: ["Investigation Workspace", "Explainable evidence, timelines & major cities across India"],
+  dis: ["Diseases, Symptoms & Case Log (18)", "Weighted symptom checker, anonymized case log & disease library"],
   scn: ["Response Planning", "What-if assumptions, capacity curves & estimated resource needs"],
   src: ["Research, Data & References", "Proposed public-health sources & IDSP reporting form mapping"]
 };
 function setDatSub(s) { datSub = s; $("dat-hosp").classList.toggle("hide", s !== "hosp"); $("dat-csv").classList.toggle("hide", s !== "csv"); $("dsub-hosp").classList.toggle("on", s === "hosp"); $("dsub-csv").classList.toggle("on", s === "csv"); if (s === "hosp") renderHospitalHub(); }
-function setInvSub(s) { invSub = s; $("inv-ev").classList.toggle("hide", s !== "ev"); $("inv-dis").classList.toggle("hide", s !== "dis"); $("isub-ev").classList.toggle("on", s === "ev"); $("isub-dis").classList.toggle("on", s === "dis"); if (s === "dis") renderDiseasesTab(); }
 function setWk(w) { wk = w; $("wk").value = w + 1; draw(); }
 function play() {
   if (timer) { clearInterval(timer); timer = null; $("pl").textContent = "▶ Replay"; return; }
@@ -2402,7 +2400,7 @@ function regen() { gen_n++; gen(7 + gen_n * 13, mode); rev = {}; scn.i = 0; logA
 function pick(a) { sel = a; gsc = a; cf = 0; draw(); }
 function go(t) {
   tab = t;
-  ["dat","ov","cl","inv","scn","src"].forEach(k => $(k).classList.toggle("hide", k !== t));
+  ["dat","ov","cl","inv","dis","scn","src"].forEach(k => $(k).classList.toggle("hide", k !== t));
   document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
   const m = PAGE_META[t] || PAGE_META.ov;
   $("pageTitle").textContent = m[0];
@@ -2410,7 +2408,7 @@ function go(t) {
   if (t === "ov") size3();
   if (t === "dat" && datSub === "hosp") renderHospitalHub();
   if (t === "cl") renderClusterPanel();
-  if (t === "inv" && invSub === "dis") renderDiseasesTab();
+  if (t === "dis") renderDiseasesTab();
   draw();
 }
 
@@ -2462,7 +2460,7 @@ function draw() {
   $("sp").innerHTML = spHTML();
   renderCityDir();
   if (tab === "cl") renderClusterPanel();
-  if (tab === "inv" && invSub === "dis") renderDiseasesTab();
+  if (tab === "dis") renderDiseasesTab();
   if (tab === "dat" && datSub === "hosp") renderHospitalHub();
   scn();
 }
