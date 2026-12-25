@@ -27,8 +27,19 @@ An interactive, privacy-first, single-file public-health early-warning dashboard
 ## 📁 Repository Structure
 
 ```text
-AarogyaNet-India/
-├── index.html                        # Complete self-contained single-file prototype
+AarogyaNet/
+├── index.html                        # Complete single-file prototype (live on GitHub Pages)
+├── frontend/                         # Separate modular frontend files (for teams & sharing)
+│   ├── index.html                    # Clean HTML shell linking CSS & JS modules
+│   ├── styles.css                    # Vibrant multi-theme design system (Light / Dark)
+│   ├── data.js                       # All 28 states & 8 UTs (36) + 231 major cities & hospitals
+│   ├── crypto.js                     # AES-256-GCM encryption, SHA-256 hash & PII/secret scanner
+│   └── app.js                        # 3D/2D maps, SVG charts, alerts, planner & offline AI
+├── backend/                          # Zero-dependency Node.js REST API & secure server
+│   ├── server.js                     # HTTP server + security headers + rate limit + REST routes
+│   ├── data-store.js                 # Surveillance store, alerts, city API & PII scanner
+│   ├── package.json                  # Package manifest (zero npm dependencies)
+│   └── .env.example                  # Safe sample environment config (no real secrets)
 ├── README.md                         # Project overview & GitHub publishing guide
 ├── SECURITY.md                       # Encryption spec, threat model & developer protection
 ├── CONTRIBUTING.md                   # Team collaboration & PR guidelines
@@ -38,44 +49,63 @@ AarogyaNet-India/
 │   └── workflows/
 │       └── pages.yml                 # Automated validation & GitHub Pages deployment
 └── sample-data/
-    └── synthetic-india-12w.csv       # Clean synthetic sample CSV for testing
+    └── synthetic-india-12w.csv       # Clean synthetic sample CSV (36 states/UTs, 432 rows)
 ```
 
 ---
 
-## 🚀 How to Run Locally (No Build Step Required)
+## 🌐 Live Links
+- **Live Prototype (GitHub Pages):** https://tanmaywayalkar.github.io/AarogyaNet/
+- **GitHub Repository:** https://github.com/tanmaywayalkar/AarogyaNet
 
-1. Download or clone this repository.
-2. Double-click **`index.html`** in Chrome, Edge, Firefox, or Safari.
-3. Everything runs offline immediately — no `npm install`, no server, no API keys needed.
+---
+
+## 🚀 How to Run Locally
+
+### Option 1: Instant Offline (No Install Needed)
+Double-click **`index.html`** (single-file) or **`frontend/index.html`** (modular) in Chrome, Edge, Firefox, or Safari.
+
+### Option 2: Run Full Frontend + Backend Server (Node.js ≥ 18)
+```bash
+cd backend
+npm start
+```
+Then open **`http://127.0.0.1:3000`** in your browser.
+Available REST endpoints:
+- `GET /api/health` — Server status & state/city counts
+- `GET /api/states?week=12&mode=0` — All 36 states & UTs with scores & S/P/L counts
+- `GET /api/cities?q=Kanpur&state=UP&week=12` — Filter 231 cities with patients & reports
+- `GET /api/alerts?week=12&mode=0` — Active watch/alert states sorted by score
+- `POST /api/scan-pii` — Body: `{ "text": "..." }` → PII & secret scan report
+- `POST /api/review` — Body: `{ "state": "BR", "status": "v" }` → Record human review decision
 
 ---
 
 ## 🌐 How to Publish on GitHub (for Team Members)
 
 ### Option A: Browser Upload (Fastest — No Git CLI Needed)
-1. Go to [github.com/new](https://github.com/new) and create a repository named `AarogyaNet-India` (Public or Private).
+1. Go to [github.com/new](https://github.com/new) and create a repository named `AarogyaNet` (Public or Private).
 2. Click **Add file → Upload files**.
-3. Drag and drop **all files & folders** inside `AarogyaNet-India/` (make sure `.github` and `.gitignore` are included).
+3. Drag and drop **all files & folders** inside `AarogyaNet/` (including `frontend/`, `backend/`, `.github/`, and `.gitignore`).
 4. Click **Commit changes**.
 5. Open **Settings → Pages**:
    - Under **Build and deployment → Source**, select **GitHub Actions** (or **Deploy from a branch → `main` / `/ (root)`**).
 6. Within ~30 seconds, your team gets a live HTTPS link:
-   `https://<your-username>.github.io/AarogyaNet-India/`
+   `https://<your-username>.github.io/AarogyaNet/`
 
 ### Option B: Git CLI
 ```bash
-cd AarogyaNet-India
+cd AarogyaNet
 git init
 git add .
-git commit -m "Initial release: AarogyaNet India encrypted prototype"
+git commit -m "Add modular frontend, zero-dependency backend & 36-state prototype"
 git branch -M main
-git remote add origin https://github.com/<your-username>/AarogyaNet-India.git
+git remote add origin https://github.com/<your-username>/AarogyaNet.git
 git push -u origin main
 ```
 
 ### Option C: VS Code / GitHub Desktop
-- Open the `AarogyaNet-India` folder in VS Code → click the **Source Control** icon → **Publish to GitHub** → choose Public or Private.
+- Open the `AarogyaNet` folder in VS Code → click the **Source Control** icon → **Publish to GitHub** → choose Public or Private.
 
 ---
 
