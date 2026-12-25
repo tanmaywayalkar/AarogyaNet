@@ -254,12 +254,12 @@ async function unlockEncryptedSession() {
 }
 function panicWipe() {
   try { sessionStorage.removeItem("aarogyanet_vault_v1"); } catch (_) {}
-  ["csv","encPass","decPass","encOut","decIn","scanIn","aiq"].forEach(id => { if ($(id)) $(id).value = ""; });
+  ["csv","encPass","decPass","encOut","decIn","scanIn","aiq","ncSym","hdSym"].forEach(id => { if ($(id)) $(id).value = ""; });
   if ($("scanOut")) $("scanOut").innerHTML = "";
   if ($("aim")) $("aim").innerHTML = "";
   if ($("passBar")) $("passBar").style.width = "0";
   if ($("passLbl")) $("passLbl").textContent = "Strength: enter passphrase";
-  rev = {}; mode = 0; gen(7, 0); scn.i = 0;
+  rev = {}; mode = 0; gen(7, 0); scn.i = 0; initAnonCases(); initHospitalFeed();
   $("decMsg").className = "status-msg ok";
   $("decMsg").textContent = "Memory, chat history, passphrases & session vault wiped. Fresh synthetic data loaded.";
   draw();
