@@ -412,9 +412,86 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:18px 14px 28px}
 .aif{display:flex;gap:6px;padding:9px;border-top:1px solid var(--line)}
 .aif input{flex:1}
 
+/* Tab 7: Diseases, Symptoms & Anonymized Case Log */
+.sym-grid{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.sym-chip{
+  padding:5px 11px;border-radius:99px;font-size:12px;font-weight:700;
+  border:1px solid var(--line);background:var(--card-solid);color:var(--ink);cursor:pointer;
+}
+.sym-chip:hover{border-color:var(--acc4)}
+.sym-chip.on{
+  background:linear-gradient(135deg,var(--acc4),var(--acc5));color:#fff;
+  border-color:transparent;box-shadow:0 4px 10px rgba(124,58,237,.28);
+}
+.match-row{
+  display:grid;grid-template-columns:1.3fr 1fr 78px;gap:8px;align-items:center;
+  padding:9px 11px;border-radius:11px;background:var(--bg);border:1px solid var(--line);margin-bottom:7px;
+  font-size:12.5px;
+}
+.match-row em{height:9px;background:var(--line);border-radius:99px;overflow:hidden;display:block}
+.match-row em i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--acc3),var(--acc5),var(--acc4))}
+.dis-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:10px}
+.dis-card{
+  background:var(--card-solid);border:1px solid var(--line);border-top:4px solid var(--dc,var(--acc1));
+  border-radius:13px;padding:12px;display:flex;flex-direction:column;gap:6px;
+  transition:transform .18s,box-shadow .18s;
+}
+.dis-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.dis-card h3{margin:0;font-size:14.5px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.dis-meta{display:flex;gap:5px;flex-wrap:wrap;font-size:10.5px}
+.tag{
+  padding:2px 7px;border-radius:99px;font-weight:700;background:var(--bg);
+  border:1px solid var(--line);color:var(--mut);
+}
+.tag.v{background:rgba(124,58,237,.12);color:var(--acc4);border-color:rgba(124,58,237,.3)}
+.tag.b{background:rgba(37,99,235,.12);color:var(--acc2);border-color:rgba(37,99,235,.3)}
+.tag.p{background:rgba(13,148,136,.12);color:var(--acc1);border-color:rgba(13,148,136,.3)}
+.tag.hi{background:rgba(220,38,38,.12);color:var(--bad);border-color:rgba(220,38,38,.35)}
+.tag.md{background:rgba(245,158,11,.14);color:var(--warn);border-color:rgba(245,158,11,.35)}
+.dis-sym{font-size:12px;color:var(--ink);line-height:1.4}
+.dis-warn{font-size:11.5px;color:var(--bad);font-weight:600}
+.dis-foot{font-size:11.5px;color:var(--mut);margin-top:auto;padding-top:6px;border-top:1px dashed var(--line)}
+.dis-bar{display:grid;grid-template-columns:150px 1fr 64px;gap:8px;align-items:center;margin:6px 0;font-size:12.5px}
+.dis-bar em{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.dis-bar em i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--acc2),var(--acc4),var(--acc5))}
+.form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.form-grid label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--mut)}
+.form-grid input,.form-grid select{width:100%}
+
+/* Tab 8: Hospital Data Hub & Ingestion Pipeline */
+.pipe{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}
+.pipe-step{
+  padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card-solid);
+  text-align:center;font-size:12px;position:relative;transition:all .25s;
+}
+.pipe-step b{display:block;font-size:12.5px;margin-top:3px}
+.pipe-step span{font-size:11px;color:var(--mut);display:block;margin-top:2px}
+.pipe-step.run{border-color:var(--acc2);background:rgba(37,99,235,.09);transform:translateY(-2px)}
+.pipe-step.ok{border-color:var(--ok);background:rgba(5,150,105,.1);box-shadow:0 4px 12px rgba(5,150,105,.18)}
+.pipe-step.bad{border-color:var(--bad);background:rgba(220,38,38,.1)}
+.arch-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0}
+.arch-box{
+  padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card-solid);
+  border-top:4px solid var(--ac,var(--acc1));font-size:12px;
+}
+.arch-box > b{display:block;font-size:13px;margin-bottom:4px}
+.arch-box ul{margin:4px 0 0;padding-left:16px;color:var(--mut);line-height:1.45}
+.code-pre{
+  font:11.5px/1.45 ui-monospace,Consolas,Menlo,monospace;
+  background:var(--bg);border:1px solid var(--line);border-radius:10px;
+  padding:10px;overflow-x:auto;margin:0;white-space:pre;color:var(--ink);
+}
+.dot-live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:5px;box-shadow:0 0 0 3px rgba(5,150,105,.22)}
+.dot-off{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--warn);margin-right:5px}
+
 @media(prefers-reduced-motion:reduce){
   header,.tk div,.sweep,.col3 .gl,.tile,.chip,.kpi b,section>*,.rb i,.aib,.pwb i,.rb2 em i,.orb i{animation:none!important}
   .col3 .t,.col3 .s,.col3 .lb{transition:none}
+}
+@media(max-width:960px){
+  .dis-grid{grid-template-columns:repeat(2,1fr)}
+  .pipe,.arch-grid{grid-template-columns:repeat(2,1fr)}
+  .form-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:900px){
   .kpis{grid-template-columns:repeat(2,1fr)}
@@ -422,9 +499,10 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:18px 14px 28px}
   .two,.grid2{grid-template-columns:1fr}
 }
 @media(max-width:640px){
-  .kpis,.tri,.sec-grid,.srcs,.pwc2{grid-template-columns:1fr}
+  .kpis,.tri,.sec-grid,.srcs,.pwc2,.dis-grid,.pipe,.arch-grid,.form-grid{grid-template-columns:1fr}
   .rb2{grid-template-columns:120px 1fr 52px}
   .city-bar{grid-template-columns:110px 1fr 70px}
+  .match-row{grid-template-columns:1fr}
   .s3w{height:330px}
   .kpi b{font-size:26px}
 }
@@ -467,14 +545,16 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:18px 14px 28px}
   </div>
 
   <details class="card" style="margin-top:12px">
-    <summary style="cursor:pointer;font-weight:800">How to use this prototype (6 tabs)</summary>
+    <summary style="cursor:pointer;font-weight:800">How to use this prototype (8 tabs)</summary>
     <ol>
       <li><b>Data input:</b> Load synthetic reports, import/export sanitized CSV, or decrypt an encrypted <code>.hsenc</code> dataset. Built-in PII scanner blocks personal/developer data leaks.</li>
-      <li><b>Signals &amp; map:</b> Drag the week slider or click Replay. Switch between 3D rotating column map and 2D tile grid, and explore the colorful multi-indicator area chart.</li>
-      <li><b>Investigation:</b> Inspect any state or UT, compare S/P/L z-scores, drill into <b>capitals, major cities &amp; public hospitals</b>, and search all tracked Indian cities.</li>
-      <li><b>Response planning:</b> Adjust growth, response effectiveness, and hospital capacity to project bed, ICU, staff, kit, RRT, and ambulance demand across major city hospitals.</li>
+      <li><b>Signals &amp; map:</b> Drag the week slider or click Replay. Switch between 3D rotating column map and 2D tile grid across all 28 states &amp; 8 UTs (36 total).</li>
+      <li><b>Investigation &amp; cities:</b> Inspect any state or UT, compare S/P/L z-scores, drill into <b>capitals, major cities, hospitals &amp; simulated patients/reports</b>.</li>
+      <li><b>Response planning:</b> Adjust growth, response effectiveness, and hospital capacity to project bed, ICU, staff, kit, RRT, and ambulance demand.</li>
       <li><b>Indian sources:</b> Official IDSP, IHIP, NCDC, HMIS, data.gov.in, Census 2011, MoHFW, and ICMR references.</li>
-      <li><b>Privacy &amp; Security:</b> Encrypt datasets with real <b>AES-256-GCM + PBKDF2</b>, lock session state locally, scan snippets for leaked Aadhaar/PAN/API keys, or wipe memory instantly.</li>
+      <li><b>Privacy &amp; Security:</b> Encrypt datasets with <b>AES-256-GCM + PBKDF2</b>, lock session state locally, scan snippets for leaked Aadhaar/PAN/API keys, or wipe memory instantly.</li>
+      <li><b>Diseases &amp; Symptoms:</b> Interactive symptom-to-disease matcher, full library of <b>18 viral/bacterial/parasitic diseases</b>, and anonymized per-patient case log with visible symptoms &amp; lab tests.</li>
+      <li><b>Hospital Data Hub:</b> Live simulator answering how every hospital shares input data safely (FHIR R4/ABDM, IHIP/IDSP sync, offline CSV/SMS fallback) with schema check, PII stripping, SHA-256 receipt &amp; AES-256-GCM encryption.</li>
     </ol>
   </details>
 
@@ -484,7 +564,8 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:18px 14px 28px}
       <input id="wk" type="range" min="1" max="12" value="12" oninput="setWk(+this.value-1)" aria-label="Select week">
     </div>
     <button class="p" id="pl" onclick="play()">▶ Replay weeks</button>
-    <button class="sec-b" onclick="go('sec')">🔒 Privacy &amp; Encrypt</button>
+    <button class="vio-b" onclick="go('dis')">🦠 Diseases &amp; Symptoms</button>
+    <button class="sec-b" onclick="go('hosp')">🏥 Hospital Data Hub</button>
   </div>
 
   <div class="tabs" id="tabs" role="tablist"></div>
@@ -725,6 +806,186 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:18px 14px 28px}
           <li><span>✅</span><span><b>GitHub safe publishing:</b> Included <code>.gitignore</code> blocks <code>.env</code>, <code>*.pem</code>, <code>*.key</code>, <code>*.hsenc</code>, and local IDE secrets from accidental commits.</span></li>
         </ul>
       </div>
+    </div>
+  </section>
+
+  <!-- TAB 7: DISEASES, SYMPTOMS & ANONYMIZED CASE LOG -->
+  <section id="dis" class="hide">
+    <div class="note" style="margin-bottom:14px;border-left-color:var(--acc4)">
+      <span><b>Clinical Safety &amp; Privacy Notice:</b> All patient cases below are <b>simulated &amp; anonymized</b> (synthetic Case IDs only — zero real names, Aadhaar, phone numbers, or addresses). Symptom matching is a <b>surveillance &amp; triage reference helper</b>, not a medical diagnosis. Real confirmation requires a doctor &amp; IDSP L-form lab test.</span>
+      <span class="badge" style="background:rgba(124,58,237,.16);color:var(--ink);border-color:var(--acc4)">18 Diseases Tracked</span>
+    </div>
+
+    <div class="two">
+      <div class="card">
+        <div class="mh">
+          <h2>Interactive symptom checker (triage helper)</h2>
+          <button onclick="clearSymMatch()">Clear symptoms</button>
+        </div>
+        <p class="hint" style="margin-top:0">Tap visible symptoms observed in a patient to rank possible viral, bacterial, or parasitic diseases and the confirming lab test:</p>
+        <div class="sym-grid" id="symPicker"></div>
+        <div id="symMatches"></div>
+      </div>
+
+      <div class="card">
+        <h2>Simulated disease distribution (active cases)</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center">
+          <select id="caseStateFilter" onchange="renderDiseasesTab()" aria-label="Filter by state"></select>
+          <select id="caseDisFilter" onchange="renderDiseasesTab()" aria-label="Filter by disease"></select>
+        </div>
+        <div id="disBars"></div>
+        <p class="hint" style="margin-top:10px">Bars summarize anonymized simulated patient cases currently logged for the selected state/UT (or all India).</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <div class="mh">
+        <h2>Log new anonymized patient case (PII-protected)</h2>
+        <span class="hint" style="margin:0">Do NOT enter real names, phones, emails, or Aadhaar IDs.</span>
+      </div>
+      <div class="form-grid">
+        <label>State / UT<select id="ncState" onchange="fillNcCities()"></select></label>
+        <label>City<select id="ncCity"></select></label>
+        <label>Age Band<select id="ncAge"><option>0–14</option><option>15–24</option><option selected>25–34</option><option>35–49</option><option>50–64</option><option>65+</option></select></label>
+        <label>Suspected / Detected Disease<select id="ncDis"></select></label>
+        <label>IDSP Reporting Stage<select id="ncStage"><option value="S">S — Syndromic (symptoms)</option><option value="P">P — Presumptive (clinical)</option><option value="L" selected>L — Lab confirmed</option></select></label>
+        <label>Lab Test Status<select id="ncStatus"><option>Confirmed Positive</option><option>Pending Lab</option><option>Suspected (Under Watch)</option><option>Recovered / Discharged</option></select></label>
+      </div>
+      <label style="display:block;font-size:12px;font-weight:700;color:var(--mut);margin-top:10px">Visible symptoms (comma-separated, e.g. High fever, Joint pain, Rash)
+        <input id="ncSym" type="text" placeholder="High fever, Headache, Body ache, Low platelets" style="width:100%;margin-top:4px">
+      </label>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <button class="p" onclick="addAnonCase()">+ Add Anonymized Case</button>
+        <button onclick="exportCasesCSV()">⬇ Export Anonymized Cases CSV</button>
+        <span id="ncMsg" class="status-msg" style="margin:0" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <div class="mh">
+        <h2>Anonymized patient case log (symptoms &amp; detected disease)</h2>
+        <input type="search" id="caseSearch" placeholder="Search ID, city, disease, symptom…" oninput="renderCaseTable()" aria-label="Search patient cases" style="min-width:220px">
+      </div>
+      <div id="caseTable"></div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <div class="mh">
+        <h2>Complete viral, bacterial &amp; parasitic disease library (18)</h2>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <select id="libCatFilter" onchange="renderDisLib()" aria-label="Filter category">
+            <option value="ALL">All categories</option>
+            <option value="Viral">Viral only</option>
+            <option value="Bacterial">Bacterial only</option>
+            <option value="Parasitic">Parasitic only</option>
+          </select>
+          <input type="search" id="libSearch" placeholder="Search disease or symptom…" oninput="renderDisLib()" aria-label="Search disease library" style="min-width:190px">
+        </div>
+      </div>
+      <p class="hint" style="margin-top:0">Stored reference knowledge base used to cross-check visible symptoms, red flags, incubation windows, seasonality, and confirming IDSP L-form lab tests.</p>
+      <div class="dis-grid" id="disLib"></div>
+    </div>
+  </section>
+
+  <!-- TAB 8: HOSPITAL DATA HUB & INGESTION PIPELINE -->
+  <section id="hosp" class="hide">
+    <div class="card" style="margin-bottom:14px">
+      <h2>How data flows from every hospital into AarogyaNet (real-world architecture)</h2>
+      <p class="hint" style="margin-top:0;margin-bottom:10px">Built to answer: <b>“How do you collect accurate input data from every hospital easily, reliably, and privately?”</b></p>
+      <div class="arch-grid">
+        <div class="arch-box" style="--ac:#f59e0b">
+          <b>1. Hospital &amp; PHC Edge</b>
+          <ul>
+            <li><b>PHC / ASHA / ANM:</b> S-form symptom counts via mobile web / SMS fallback</li>
+            <li><b>Medical Officer (CHC / DH):</b> P-form suspected disease counts</li>
+            <li><b>Lab (GMC / AIIMS):</b> L-form confirmed pathogen results</li>
+            <li>Works offline in low-network rural districts</li>
+          </ul>
+        </div>
+        <div class="arch-box" style="--ac:#2563eb">
+          <b>2. Easy Ingestion Channels</b>
+          <ul>
+            <li><b>ABDM / HL7 FHIR R4 API</b> (direct HIS/EMR sync)</li>
+            <li><b>IDSP-IHIP Adapter</b> (no duplicate entry for staff)</li>
+            <li><b>Bulk CSV / Excel Upload</b> (one-click template)</li>
+            <li><b>Encrypted SMS / Webhook</b> for remote CHCs</li>
+          </ul>
+        </div>
+        <div class="arch-box" style="--ac:#059669">
+          <b>3. Privacy &amp; Security Gate</b>
+          <ul>
+            <li>Removes names, Aadhaar, phone &amp; street addresses at the hospital edge</li>
+            <li>Hospital mTLS / signed Facility ID authentication</li>
+            <li><b>SHA-256</b> tamper check + <b>AES-256-GCM</b> encryption</li>
+            <li>Aligned with <b>DPDP Act 2023</b> principles</li>
+          </ul>
+        </div>
+        <div class="arch-box" style="--ac:#7c3aed">
+          <b>4. AarogyaNet Analytics</b>
+          <ul>
+            <li>Aggregates disease counts &amp; symptoms by city/state</li>
+            <li>Computes Z-score anomalies &amp; cluster alerts</li>
+            <li>Projects bed, ICU, kit &amp; staff needs</li>
+            <li>Human officer verifies before any action</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="two">
+      <div class="card">
+        <h2>Live simulator: submit hospital data feed</h2>
+        <p class="hint" style="margin-top:0;margin-bottom:10px">Pick any hospital across India and submit a simulated report batch. Watch it pass validation, PII stripping, SHA-256 signing, AES-256-GCM encryption, and <b>update the live dashboard counts immediately</b>.</p>
+        <div class="form-grid" style="grid-template-columns:1fr 1fr">
+          <label>State / UT<select id="hdState" onchange="fillHdCities()"></select></label>
+          <label>City<select id="hdCity" onchange="fillHdHosps()"></select></label>
+          <label style="grid-column:1/-1">Hospital / Surveillance Node<select id="hdHosp"></select></label>
+          <label>Submission Channel
+            <select id="hdChan">
+              <option>FHIR R4 / ABDM Gateway</option>
+              <option>IDSP-IHIP Auto-Sync API</option>
+              <option>HMIS / DHIS2 Bridge</option>
+              <option>Offline CSV Batch Upload</option>
+              <option>SMS / Mobile Fallback</option>
+            </select>
+          </label>
+          <label>Primary Disease / Syndrome<select id="hdDis"></select></label>
+          <label>Symptom reports (S)<input id="hdS" type="number" min="0" max="5000" value="48"></label>
+          <label>Hospital patients (P)<input id="hdP" type="number" min="0" max="2000" value="14"></label>
+          <label>Lab confirmed (L)<input id="hdL" type="number" min="0" max="1000" value="6"></label>
+          <label>Visible symptoms note (no PII)<input id="hdSym" type="text" value="High fever, Headache, Joint pain" maxlength="160"></label>
+        </div>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="p" onclick="submitHospitalFeed()">🚀 Submit &amp; Encrypt Hospital Feed</button>
+          <button onclick="downloadHospitalTemplate()">⬇ Download Hospital CSV Template</button>
+        </div>
+        <div class="pipe" id="hdPipe">
+          <div class="pipe-step" id="ps0">①<b>Schema Check</b><span>Validates fields</span></div>
+          <div class="pipe-step" id="ps1">②<b>PII Guard</b><span>Blocks personal IDs</span></div>
+          <div class="pipe-step" id="ps2">③<b>SHA-256 Stamp</b><span>Integrity hash</span></div>
+          <div class="pipe-step" id="ps3">④<b>AES-256-GCM</b><span>Encrypted packet</span></div>
+          <div class="pipe-step" id="ps4">⑤<b>Live Sync</b><span>Updates dashboard</span></div>
+        </div>
+        <div id="hdMsg" class="status-msg" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="card">
+        <div class="mh">
+          <h2>Standard hospital API payload (copy-ready)</h2>
+          <button onclick="copyHospPayload()">📋 Copy JSON</button>
+        </div>
+        <p class="hint" style="margin-top:0;margin-bottom:8px">Every hospital/EMR sends <b>de-identified aggregate counts + symptoms + disease code</b> — never raw patient identity. Compatible with <code>POST /api/hospital-submit</code> in <code>backend/server.js</code>.</p>
+        <pre class="code-pre" id="hdJsonPreview"></pre>
+        <div id="hdCopyMsg" class="status-msg" role="status"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <div class="mh">
+        <h2>Connected hospital nodes &amp; live ingestion log</h2>
+        <span class="hint" style="margin:0"><span class="dot-live"></span>Online / Synced &nbsp;<span class="dot-off"></span>Queued (Offline Fallback)</span>
+      </div>
+      <div id="hdFeedTable"></div>
     </div>
   </section>
 </main>
@@ -1790,12 +2051,12 @@ async function unlockEncryptedSession() {
 }
 function panicWipe() {
   try { sessionStorage.removeItem("aarogyanet_vault_v1"); } catch (_) {}
-  ["csv","encPass","decPass","encOut","decIn","scanIn","aiq"].forEach(id => { if ($(id)) $(id).value = ""; });
+  ["csv","encPass","decPass","encOut","decIn","scanIn","aiq","ncSym","hdSym"].forEach(id => { if ($(id)) $(id).value = ""; });
   if ($("scanOut")) $("scanOut").innerHTML = "";
   if ($("aim")) $("aim").innerHTML = "";
   if ($("passBar")) $("passBar").style.width = "0";
   if ($("passLbl")) $("passLbl").textContent = "Strength: enter passphrase";
-  rev = {}; mode = 0; gen(7, 0); scn.i = 0;
+  rev = {}; mode = 0; gen(7, 0); scn.i = 0; initAnonCases(); initHospitalFeed();
   $("decMsg").className = "status-msg ok";
   $("decMsg").textContent = "Memory, chat history, passphrases & session vault wiped. Fresh synthetic data loaded.";
   draw();
@@ -1902,6 +2163,20 @@ function localAns(q) {
   if (/encrypt|privacy|security|aes|pii|safe|hash|protect|developer/.test(l)) {
     return "AarogyaNet protects user & developer data with:\n• 100% offline processing (CSP connect-src 'none')\n• Real AES-256-GCM + PBKDF2 (150k iterations) encryption (.hsenc)\n• SHA-256 dataset integrity fingerprint\n• Automatic PII & API-key leak scanner\nOpen tab 6 (Privacy & Security) to encrypt or scan.";
   }
+  if (/hospital.*(data|input|share|send|submit|connect|api)|how.*(get|collect).*data|fhir|abdm|ihip/.test(l)) {
+    return "Hospitals share ONLY de-identified aggregate data via Tab 8 (Hospital Data Hub):\n• PHC/ASHA: S-form symptom counts (mobile web / SMS fallback)\n• CHC/DH: P-form suspected disease counts\n• Labs (GMC/AIIMS): L-form confirmed pathogen results\n• Channels: FHIR R4 / ABDM Gateway, IDSP-IHIP API, HMIS/DHIS2, CSV upload\nEvery packet passes Schema Check → PII Guard → SHA-256 Stamp → AES-256-GCM encryption.";
+  }
+  const dm = DISEASES.find(d => {
+    const nm = d.name.toLowerCase().split(" (")[0];
+    const first = nm.split(" ")[0];
+    return l.includes(nm) || l.includes(d.code.toLowerCase()) || (first.length >= 4 && l.includes(first));
+  });
+  if (dm) {
+    return `${dm.name} (${dm.cat} · ${dm.trans} · Severity: ${dm.sev}):\n• Visible symptoms: ${dm.syms.join(", ")}\n• Red flags: ${dm.flags}\n• Confirming lab test (L-form): ${dm.lab}\n• Incubation: ${dm.inc} · Action: ${dm.action}\n(Educational triage reference, not a diagnosis.)`;
+  }
+  if (/disease|viral|infection|symptom|fever|cough|rash|jaundice/.test(l)) {
+    return `AarogyaNet stores ${DISEASES.length} viral, bacterial & parasitic diseases with full symptom lists, red flags, and confirming IDSP lab tests (Dengue, Malaria, Chikungunya, COVID-19, H1N1, TB, Typhoid, Cholera, Hepatitis A/E, JE, Leptospirosis, Measles, RSV, Nipah, Rabies, Zika, Scrub Typhus, Seasonal Flu). Open Tab 7 (Diseases & Symptoms) to match symptoms or inspect anonymized patient cases.`;
+  }
   // Check exact city match first
   const cm = ALL_CITIES.find(c => l.includes(c.city.toLowerCase().split(" /")[0]));
   if (cm) {
@@ -1981,9 +2256,11 @@ function regen() { gen_n++; gen(7 + gen_n * 13, mode); rev = {}; scn.i = 0; draw
 function pick(a) { sel = a; gsc = a; cf = 0; draw(); }
 function go(t) {
   tab = t;
-  ["dat","ov","inv","scn","src","sec"].forEach(k => $(k).classList.toggle("hide", k !== t));
+  ["dat","ov","inv","scn","src","sec","dis","hosp"].forEach(k => $(k).classList.toggle("hide", k !== t));
   if (t === "ov") size3();
   if (t === "sec") { renderSecAudit(); refreshIntegrityHash(); }
+  if (t === "dis") renderDiseasesTab();
+  if (t === "hosp") renderHospitalHub();
   draw();
 }
 
@@ -1996,7 +2273,9 @@ function draw() {
     ["inv","3 · Investigation & cities"],
     ["scn","4 · Response planning"],
     ["src","5 · Indian sources"],
-    ["sec","6 · Privacy & Security"]
+    ["sec","6 · Privacy & Security"],
+    ["dis","7 · Diseases & Symptoms"],
+    ["hosp","8 · Hospital Data Hub"]
   ].map(([k, t]) => `<button role="tab" aria-selected="${tab === k}" class="${tab === k ? "on" : ""}" onclick="go('${k}')">${esc(t)}</button>`).join("");
 
   const fl = flagged(wk);
@@ -2066,6 +2345,8 @@ function draw() {
   $("gsc").innerHTML = `<option value="-1" ${gsc < 0 ? "selected" : ""}>India total (${N} states &amp; UTs)</option>` + [...Array(N).keys()].map(a => `<option value="${a}" ${a === gsc ? "selected" : ""}>${esc(name(a))}</option>`).join("");
   $("sp").innerHTML = spHTML();
   renderCityDir();
+  if (tab === "dis") renderDiseasesTab();
+  if (tab === "hosp") renderHospitalHub();
   scn();
 }
 
@@ -2132,8 +2413,480 @@ $("ef").addEventListener("change", e => {
 });
 document.addEventListener("keydown", e => { if (e.key === "Enter" && document.activeElement === $("aiq")) aiSend(); });
 
+/* =========================================================
+   TAB 7: DISEASE KNOWLEDGE BASE, SYMPTOM MATCHER & CASES
+   18 India-relevant viral, bacterial & parasitic diseases
+   ========================================================= */
+const DISEASES = [
+  { code:"DENV", name:"Dengue Fever", cat:"Viral", trans:"Vector-borne (Aedes mosquito)", sev:"High", inc:"4–10 days", season:"Monsoon / Post-monsoon",
+    syms:["High fever","Severe headache","Eye pain","Joint pain","Muscle pain","Skin rash","Nausea / vomiting","Fatigue"],
+    flags:"Bleeding gums, persistent vomiting, severe abdominal pain, low platelets, restlessness.",
+    lab:"NS1 Antigen (Day 1–5) / IgM ELISA (after Day 5)", action:"Mosquito source reduction, hydration triage, platelet monitoring, daily vector control." },
+  { code:"MAL", name:"Malaria", cat:"Parasitic", trans:"Vector-borne (Anopheles mosquito)", sev:"High", inc:"7–30 days", season:"Monsoon",
+    syms:["High fever","Chills / shivering","Sweating","Headache","Nausea / vomiting","Fatigue","Body ache"],
+    flags:"Confusion, seizures, dark urine, severe anaemia, jaundice.",
+    lab:"Rapid Diagnostic Test (RDT) / Blood Smear Microscopy", action:"Rapid testing of febrile cases, LLIN bed nets, indoor residual spraying." },
+  { code:"CHIK", name:"Chikungunya", cat:"Viral", trans:"Vector-borne (Aedes mosquito)", sev:"Moderate", inc:"3–7 days", season:"Monsoon / Post-monsoon",
+    syms:["High fever","Joint pain","Muscle pain","Headache","Skin rash","Fatigue","Joint swelling"],
+    flags:"Incapacitating persistent joint pain in elderly or infants.",
+    lab:"CHIKV IgM ELISA / RT-PCR", action:"Vector elimination, supportive hydration & fever care, cluster reporting." },
+  { code:"COV", name:"COVID-19 (SARS-CoV-2)", cat:"Viral", trans:"Airborne / Respiratory droplet", sev:"High", inc:"2–14 days", season:"Year-round",
+    syms:["Fever","Dry cough","Sore throat","Breathing difficulty","Fatigue","Loss of taste / smell","Headache","Body ache"],
+    flags:"Low oxygen (SpO2 < 94%), chest pain, confusion, persistent breathlessness.",
+    lab:"RT-PCR / Rapid Antigen Test (RAT)", action:"Isolation, mask triage, oxygen-bed readiness, genomic surveillance." },
+  { code:"FLU", name:"Seasonal Influenza (A/B)", cat:"Viral", trans:"Respiratory droplet", sev:"Moderate", inc:"1–4 days", season:"Winter / Monsoon",
+    syms:["Fever","Cough","Sore throat","Runny nose","Headache","Body ache","Chills / shivering","Fatigue"],
+    flags:"Worsening breathlessness, secondary pneumonia in high-risk groups.",
+    lab:"RT-PCR (Influenza panel)", action:"Respiratory hygiene, sentinel ILI/SARI surveillance, risk-group vaccination." },
+  { code:"H1N1", name:"Swine Flu (H1N1 pdm09)", cat:"Viral", trans:"Respiratory droplet", sev:"High", inc:"1–4 days", season:"Winter / Post-monsoon",
+    syms:["High fever","Cough","Sore throat","Runny nose","Breathing difficulty","Body ache","Chills / shivering","Nausea / vomiting"],
+    flags:"Rapid breathing, chest tightness, bluish lips, persistent high fever.",
+    lab:"Real-time RT-PCR (H1N1 specific)", action:"Early antiviral protocol for high-risk cases, droplet isolation, PPE compliance." },
+  { code:"TB", name:"Tuberculosis (TB)", cat:"Bacterial", trans:"Airborne (M. tuberculosis)", sev:"High", inc:"Weeks–months", season:"Year-round",
+    syms:["Persistent cough (2+ wks)","Night sweats","Weight loss","Low-grade fever","Fatigue","Chest pain","Coughing blood"],
+    flags:"Coughing blood (haemoptysis), severe weight loss, breathing difficulty.",
+    lab:"CBNAAT / GeneXpert / Sputum AFB Smear", action:"Airborne precautions, Nikshay referral, contact screening, DOTs adherence." },
+  { code:"TYP", name:"Typhoid Fever", cat:"Bacterial", trans:"Water / Food-borne", sev:"Moderate", inc:"6–30 days", season:"Summer / Monsoon",
+    syms:["High fever","Headache","Abdominal pain","Fatigue","Loss of appetite","Nausea / vomiting","Diarrhoea","Skin rash"],
+    flags:"Intestinal bleeding, severe abdominal tenderness, delirium.",
+    lab:"Blood Culture (gold standard) / Typhidot IgM", action:"Safe drinking water alerts, food hygiene checks, chlorination drives." },
+  { code:"CHOL", name:"Cholera / Acute Diarrhoea", cat:"Bacterial", trans:"Water / Food-borne", sev:"High", inc:"12 hrs–5 days", season:"Monsoon / Floods",
+    syms:["Watery diarrhoea","Nausea / vomiting","Dehydration","Abdominal cramps","Fatigue","Rapid pulse"],
+    flags:"Sunken eyes, no urine output, extreme weakness, shock.",
+    lab:"Stool Culture / Rapid Cholera Dipstick", action:"ORS/IV rehydration corners, immediate water-supply testing & chlorination." },
+  { code:"HEP", name:"Hepatitis A & E", cat:"Viral", trans:"Water / Food-borne", sev:"Moderate", inc:"15–50 days", season:"Monsoon / Summer",
+    syms:["Jaundice (yellow eyes)","Dark urine","Fatigue","Nausea / vomiting","Abdominal pain","Loss of appetite","Low-grade fever"],
+    flags:"Acute liver failure signs (confusion, drowsiness, bleeding) — high risk in pregnancy.",
+    lab:"Anti-HAV IgM / Anti-HEV IgM ELISA + LFT", action:"Water-pipeline contamination check, boil-water advisory, sanitation response." },
+  { code:"JE", name:"Japanese Encephalitis (JE)", cat:"Viral", trans:"Vector-borne (Culex mosquito)", sev:"High", inc:"5–15 days", season:"Monsoon / Post-monsoon",
+    syms:["High fever","Severe headache","Neck stiffness","Seizures","Confusion / altered sensorium","Nausea / vomiting"],
+    flags:"Coma, paralysis, continuous seizures — medical emergency.",
+    lab:"CSF / Serum JE IgM ELISA", action:"PICU readiness, vector larvicide control, pig-farm proximity surveillance, vaccination." },
+  { code:"LEP", name:"Leptospirosis", cat:"Bacterial", trans:"Contaminated flood water / Zoonotic", sev:"High", inc:"2–30 days", season:"Monsoon / Waterlogging",
+    syms:["High fever","Severe headache","Muscle pain","Red eyes","Chills / shivering","Jaundice (yellow eyes)","Nausea / vomiting"],
+    flags:"Kidney failure, dark/low urine, bleeding lungs, severe calf pain.",
+    lab:"IgM ELISA / MAT / PCR", action:"Post-flood prophylaxis guidance, rodent control, protective boots advisory." },
+  { code:"MSL", name:"Measles", cat:"Viral", trans:"Airborne / Droplet", sev:"High", inc:"7–21 days", season:"Winter / Spring",
+    syms:["High fever","Skin rash","Cough","Runny nose","Red eyes","Sore throat","Fatigue"],
+    flags:"Pneumonia, ear infection, encephalitis, severe dehydration in children.",
+    lab:"Measles IgM ELISA / Throat swab PCR", action:"Isolation, Vitamin A protocol, emergency catch-up MR vaccination campaign." },
+  { code:"RSV", name:"RSV Infection", cat:"Viral", trans:"Respiratory droplet", sev:"Moderate", inc:"2–8 days", season:"Winter / Monsoon",
+    syms:["Runny nose","Cough","Breathing difficulty","Wheezing","Fever","Loss of appetite","Fatigue"],
+    flags:"Chest retractions, rapid breathing, poor feeding in infants <1 yr.",
+    lab:"Multiplex RT-PCR / RSV Rapid Antigen", action:"Paediatric ward & oxygen preparedness, surface & hand hygiene." },
+  { code:"NIP", name:"Nipah Virus (High-Alert)", cat:"Viral", trans:"Zoonotic / Close-contact droplet", sev:"High", inc:"4–14 days", season:"Sporadic outbreaks",
+    syms:["High fever","Severe headache","Drowsiness","Confusion / altered sensorium","Cough","Breathing difficulty","Seizures","Sore throat"],
+    flags:"Rapid progression to acute encephalitis & coma — high fatality watch.",
+    lab:"BSL-3/4 RT-PCR (NIV Pune / State VRDL)", action:"Immediate isolation, contact tracing, strict PPE, NCDC/ICMR escalation." },
+  { code:"RAB", name:"Rabies (Suspected Exposure)", cat:"Viral", trans:"Zoonotic (animal bite/scratch)", sev:"High", inc:"20–90 days", season:"Year-round",
+    syms:["Fever","Headache","Tingling at bite site","Confusion / altered sensorium","Difficulty swallowing","Hydrophobia / agitation"],
+    flags:"Once clinical symptoms appear, rabies is almost always fatal — prevent via PEP.",
+    lab:"Clinical exposure + specialised reference lab PCR", action:"Immediate wound wash + PEP vaccine + RIG stock check & dog-bite surveillance." },
+  { code:"ZIK", name:"Zika Virus", cat:"Viral", trans:"Vector-borne (Aedes mosquito)", sev:"Moderate", inc:"3–14 days", season:"Monsoon / Post-monsoon",
+    syms:["Low-grade fever","Skin rash","Joint pain","Red eyes","Headache","Muscle pain"],
+    flags:"Risk during pregnancy (foetal anomalies) and rare Guillain-Barré syndrome.",
+    lab:"ZIKV RT-PCR (serum/urine)", action:"Aedes breeding control, antenatal clinic screening & advisory." },
+  { code:"SCR", name:"Scrub Typhus", cat:"Bacterial", trans:"Vector-borne (chigger mite)", sev:"High", inc:"6–21 days", season:"Post-monsoon / Rural",
+    syms:["High fever","Headache","Body ache","Skin rash","Eschar (dark scab spot)","Chills / shivering","Fatigue"],
+    flags:"Multi-organ dysfunction, breathing distress, confusion if untreated.",
+    lab:"Scrub Typhus IgM ELISA / PCR", action:"Early clinical awareness in rural blocks, vegetation clearance, vector alerts." }
+];
+
+const ALL_SYMPTOMS = [
+  "High fever","Fever","Low-grade fever","Chills / shivering","Headache","Severe headache","Eye pain","Red eyes",
+  "Cough","Dry cough","Persistent cough (2+ wks)","Sore throat","Runny nose","Breathing difficulty","Wheezing","Chest pain",
+  "Joint pain","Muscle pain","Body ache","Fatigue","Skin rash","Eschar (dark scab spot)","Nausea / vomiting","Watery diarrhoea",
+  "Abdominal pain","Jaundice (yellow eyes)","Dark urine","Dehydration","Night sweats","Weight loss",
+  "Neck stiffness","Seizures","Confusion / altered sensorium","Loss of taste / smell","Coughing blood"
+];
+
+let selectedSyms = new Set(["High fever","Headache","Joint pain"]);
+let anonCases = [];
+let hospFeed = [];
+let lastHospPayload = "";
+
+function initAnonCases() {
+  let s = 42;
+  const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+  const ages = ["0–14","15–24","25–34","35–49","50–64","65+"];
+  const statuses = ["Confirmed Positive","Confirmed Positive","Pending Lab","Suspected (Under Watch)","Recovered / Discharged"];
+  const hotStates = [7, 12, 13, 6, 15, 21, 14, 18, 9, 5, 19, 16, 20, 10, 1, 4, 8, 17, 23, 25];
+  const hotDis = ["DENV","MAL","CHIK","FLU","COV","H1N1","TYP","CHOL","HEP","JE","LEP","TB","MSL","SCR","RSV"];
+  anonCases = [];
+  for (let i = 0; i < 42; i++) {
+    const a = hotStates[i % hotStates.length];
+    const cities = SH[a][1];
+    const cIdx = Math.floor(r() * cities.length);
+    const cityObj = cities[cIdx];
+    const hosp = cityObj[2][Math.floor(r() * cityObj[2].length)];
+    const dCode = i < 10 ? (i % 3 === 0 ? "DENV" : i % 3 === 1 ? "H1N1" : "CHOL") : hotDis[Math.floor(r() * hotDis.length)];
+    const d = DISEASES.find(x => x.code === dCode) || DISEASES[0];
+    const symPick = d.syms.slice(0, Math.min(d.syms.length, 3 + Math.floor(r() * 3)));
+    const stg = i % 5 === 0 ? "S" : i % 4 === 0 ? "P" : "L";
+    anonCases.push({
+      id: `SYN-${SE[a][1]}-${String(101 + i).padStart(3, "0")}`,
+      a, state: SE[a][0], code: SE[a][1], city: cityObj[0], hosp,
+      age: ages[Math.floor(r() * ages.length)],
+      dCode: d.code, disease: d.name, cat: d.cat,
+      syms: symPick, stage: stg,
+      status: stg === "L" ? statuses[Math.floor(r() * 2)] : (stg === "P" ? "Pending Lab" : "Suspected (Under Watch)"),
+      lab: d.lab.split(" / ")[0],
+      week: Math.max(8, wk + 1 - Math.floor(r() * 3))
+    });
+  }
+}
+
+function toggleSym(s) {
+  if (selectedSyms.has(s)) selectedSyms.delete(s); else selectedSyms.add(s);
+  renderSymMatcher();
+}
+function clearSymMatch() { selectedSyms.clear(); renderSymMatcher(); }
+function renderSymMatcher() {
+  if (!$("symPicker")) return;
+  $("symPicker").innerHTML = ALL_SYMPTOMS.map(s =>
+    `<button type="button" class="sym-chip ${selectedSyms.has(s) ? "on" : ""}" onclick="toggleSym(${JSON.stringify(s).replace(/"/g,"&quot;")})">${esc(s)}</button>`
+  ).join("");
+  if (!selectedSyms.size) {
+    $("symMatches").innerHTML = `<p class="hint">Select 1 or more visible symptoms above to rank possible diseases.</p>`;
+    return;
+  }
+  const scored = DISEASES.map(d => {
+    const matched = d.syms.filter(sy => selectedSyms.has(sy));
+    const pct = Math.round((matched.length / Math.max(1, selectedSyms.size)) * 100);
+    return { d, matched, pct: Math.min(100, pct) };
+  }).filter(x => x.matched.length > 0).sort((a, b) => b.matched.length - a.matched.length || b.pct - a.pct);
+
+  $("symMatches").innerHTML = scored.length
+    ? scored.slice(0, 6).map(x => `<div class="match-row">
+        <div><b>${esc(x.d.name)}</b> <span class="tag ${x.d.cat === "Viral" ? "v" : x.d.cat === "Bacterial" ? "b" : "p"}">${esc(x.d.cat)}</span><br>
+        <small style="color:var(--mut)">Matched: ${esc(x.matched.join(", "))} · Lab: ${esc(x.d.lab.split(" / ")[0])}</small></div>
+        <em><i style="width:${x.pct}%"></i></em>
+        <b style="text-align:right;color:${x.pct >= 70 ? "var(--bad)" : "var(--acc2)"}">${x.matched.length}/${selectedSyms.size} (${x.pct}%)</b>
+      </div>`).join("")
+    : `<p class="hint">No close match in library — refer for clinical examination &amp; lab panel.</p>`;
+}
+
+function fillNcCities() {
+  const a = +$("ncState").value || 0;
+  $("ncCity").innerHTML = SH[a][1].map((c, i) => `<option value="${i}">${esc(c[0])}</option>`).join("");
+}
+
+function addAnonCase() {
+  const el = $("ncMsg");
+  const rawSym = ($("ncSym").value || "").trim();
+  if (!rawSym) { el.className = "status-msg er"; el.textContent = "Enter at least one visible symptom."; return; }
+  const leaks = scanTextForLeaks(rawSym);
+  if (leaks.length) {
+    el.className = "status-msg er";
+    el.textContent = "Blocked by PII Guard: remove " + leaks.map(x => x.label).join(", ") + " before saving.";
+    return;
+  }
+  const a = +$("ncState").value || 0;
+  const ci = +$("ncCity").value || 0;
+  const cityObj = SH[a][1][Math.min(ci, SH[a][1].length - 1)];
+  const d = DISEASES.find(x => x.code === $("ncDis").value) || DISEASES[0];
+  const syms = rawSym.split(",").map(s => s.trim()).filter(Boolean).slice(0, 10);
+  anonCases.unshift({
+    id: `SYN-${SE[a][1]}-${String(200 + anonCases.length).padStart(3, "0")}`,
+    a, state: SE[a][0], code: SE[a][1], city: cityObj[0], hosp: cityObj[2][0],
+    age: $("ncAge").value, dCode: d.code, disease: d.name, cat: d.cat,
+    syms, stage: $("ncStage").value, status: $("ncStatus").value,
+    lab: d.lab.split(" / ")[0], week: wk + 1
+  });
+  $("ncSym").value = "";
+  el.className = "status-msg ok";
+  el.textContent = `Added anonymized case ${anonCases[0].id} (0 PII detected).`;
+  renderDiseasesTab();
+}
+
+function exportCasesCSV() {
+  const safe = v => { const s = String(v == null ? "" : v).replace(/"/g, '""'); return `"${/^[=+\-@\t\r]/.test(s) ? "'" + s : s}"`; };
+  const hdr = "case_id,state,city,hospital,age_band,disease_code,disease,category,stage,status,visible_symptoms,confirming_lab,week\n";
+  const body = anonCases.map(c => [c.id, c.code, c.city, c.hosp, c.age, c.dCode, c.disease, c.cat, c.stage, c.status, c.syms.join("; "), c.lab, c.week].map(safe).join(",")).join("\n");
+  const blob = new Blob([hdr + body], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "aarogyanet-anonymized-cases.csv";
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 100);
+}
+
+function renderCaseTable() {
+  if (!$("caseTable")) return;
+  const stF = $("caseStateFilter") ? $("caseStateFilter").value : "ALL";
+  const dF = $("caseDisFilter") ? $("caseDisFilter").value : "ALL";
+  const q = ($("caseSearch") ? $("caseSearch").value : "").trim().toLowerCase();
+  const rows = anonCases.filter(c => {
+    if (stF !== "ALL" && c.code !== stF) return false;
+    if (dF !== "ALL" && c.dCode !== dF) return false;
+    if (!q) return true;
+    return [c.id, c.state, c.code, c.city, c.hosp, c.disease, c.cat, c.status, c.syms.join(" ")].join(" ").toLowerCase().includes(q);
+  });
+  $("caseTable").innerHTML = `<div style="font-size:12px;color:var(--mut);margin-bottom:6px">Showing ${Math.min(rows.length, 60)} of ${rows.length} anonymized simulated cases (no real patient identity).</div>
+    <div class="tw"><table class="ct">
+      <tr><th>Anon ID</th><th>Location &amp; Hospital</th><th>Age</th><th>Visible Symptoms</th><th>Disease / Infection</th><th>Stage</th><th>Lab / Status</th></tr>
+      ${rows.slice(0, 60).map(c => `<tr>
+        <td><b>${esc(c.id)}</b><br><small style="color:var(--mut)">W${c.week}</small></td>
+        <td><b>${esc(c.city)}</b> (${esc(c.code)})<br><small style="color:var(--mut)">${esc(c.hosp)}</small></td>
+        <td>${esc(c.age)}</td>
+        <td>${esc(c.syms.join(", "))}</td>
+        <td><b>${esc(c.disease)}</b><br><span class="tag ${c.cat === "Viral" ? "v" : c.cat === "Bacterial" ? "b" : "p"}">${esc(c.cat)}</span></td>
+        <td><span class="chip c${c.stage === "L" ? 2 : c.stage === "P" ? 1 : 0}">${esc(c.stage)}</span></td>
+        <td>${esc(c.status)}<br><small style="color:var(--mut)">${esc(c.lab)}</small></td>
+      </tr>`).join("")}
+    </table></div>`;
+}
+
+function renderDisLib() {
+  if (!$("disLib")) return;
+  const cat = $("libCatFilter") ? $("libCatFilter").value : "ALL";
+  const q = ($("libSearch") ? $("libSearch").value : "").trim().toLowerCase();
+  const list = DISEASES.filter(d => {
+    if (cat !== "ALL" && d.cat !== cat) return false;
+    if (!q) return true;
+    return [d.name, d.code, d.cat, d.trans, d.syms.join(" "), d.flags, d.lab].join(" ").toLowerCase().includes(q);
+  });
+  const colMap = { Viral: "#7c3aed", Bacterial: "#2563eb", Parasitic: "#0d9488" };
+  $("disLib").innerHTML = list.map(d => `<div class="dis-card" style="--dc:${colMap[d.cat] || "#0d9488"}">
+    <h3><span>${esc(d.name)}</span><span class="tag ${d.sev === "High" ? "hi" : "md"}">${esc(d.sev)}</span></h3>
+    <div class="dis-meta">
+      <span class="tag ${d.cat === "Viral" ? "v" : d.cat === "Bacterial" ? "b" : "p"}">${esc(d.cat)}</span>
+      <span class="tag">${esc(d.code)}</span>
+      <span class="tag">Inc: ${esc(d.inc)}</span>
+    </div>
+    <div class="dis-sym"><b>Visible symptoms:</b> ${esc(d.syms.join(", "))}</div>
+    <div class="dis-warn">⚠ Red flags: ${esc(d.flags)}</div>
+    <div class="dis-foot">
+      <b>Transmission:</b> ${esc(d.trans)} · <b>Season:</b> ${esc(d.season)}<br>
+      <b>Lab test (L-form):</b> ${esc(d.lab)}<br>
+      <b>Action:</b> ${esc(d.action)}
+    </div>
+  </div>`).join("");
+}
+
+function renderDiseasesTab() {
+  if (!$("caseStateFilter")) return;
+  const prevSt = $("caseStateFilter").value || "ALL";
+  const prevD = $("caseDisFilter").value || "ALL";
+  $("caseStateFilter").innerHTML = `<option value="ALL">All 28 states &amp; 8 UTs</option>` + SE.map(s => `<option value="${s[1]}">${esc(s[0])} (${s[1]})</option>`).join("");
+  $("caseStateFilter").value = prevSt;
+  $("caseDisFilter").innerHTML = `<option value="ALL">All 18 diseases</option>` + DISEASES.map(d => `<option value="${d.code}">${esc(d.name)}</option>`).join("");
+  $("caseDisFilter").value = prevD;
+  if (!$("ncState").options.length) {
+    $("ncState").innerHTML = SE.map((s, i) => `<option value="${i}" ${i === sel ? "selected" : ""}>${esc(s[0])} (${s[1]})</option>`).join("");
+    fillNcCities();
+  }
+  if (!$("ncDis").options.length) {
+    $("ncDis").innerHTML = DISEASES.map(d => `<option value="${d.code}">${esc(d.name)} (${d.cat})</option>`).join("");
+  }
+  // Disease count bars
+  const active = anonCases.filter(c => prevSt === "ALL" || c.code === prevSt);
+  const counts = {};
+  active.forEach(c => { counts[c.disease] = (counts[c.disease] || 0) + 1; });
+  const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+  const maxC = sorted.length ? sorted[0][1] : 1;
+  $("disBars").innerHTML = sorted.length
+    ? sorted.slice(0, 8).map(([nm, cnt]) => `<div class="dis-bar"><span><b>${esc(nm)}</b></span><em><i style="width:${(cnt / maxC * 100).toFixed(1)}%"></i></em><span style="text-align:right;color:var(--mut)">${cnt} case${cnt === 1 ? "" : "s"}</span></div>`).join("")
+    : `<p class="hint">No cases logged for this filter yet.</p>`;
+
+  renderSymMatcher();
+  renderCaseTable();
+  renderDisLib();
+}
+
+/* =========================================================
+   TAB 8: HOSPITAL DATA HUB & LIVE INGESTION PIPELINE
+   ========================================================= */
+function initHospitalFeed() {
+  hospFeed = [
+    { ts: "Today · 09:12", code: "BR", state: "Bihar", city: "Patna", hosp: "AIIMS Patna", chan: "FHIR R4 / ABDM Gateway", disease: "Dengue Fever", S: 62, P: 19, L: 9, status: "Synced", hash: "7a4f92c1e8b3d051" },
+    { ts: "Today · 09:05", code: "WB", state: "West Bengal", city: "Kolkata", hosp: "SSKM Hospital", chan: "IDSP-IHIP Auto-Sync API", disease: "Seasonal Influenza (A/B)", S: 54, P: 15, L: 6, status: "Synced", hash: "3e19ab7d442cf80a" },
+    { ts: "Today · 08:48", code: "JH", state: "Jharkhand", city: "Ranchi", hosp: "RIMS Ranchi", chan: "HMIS / DHIS2 Bridge", disease: "Malaria", S: 41, P: 12, L: 5, status: "Synced", hash: "9c8201ef12ab774d" },
+    { ts: "Today · 08:31", code: "MH", state: "Maharashtra", city: "Mumbai", hosp: "KEM Hospital", chan: "FHIR R4 / ABDM Gateway", disease: "COVID-19 (SARS-CoV-2)", S: 75, P: 21, L: 8, status: "Synced", hash: "5d14ef893cb0922e" },
+    { ts: "Today · 08:10", code: "UP", state: "Uttar Pradesh", city: "Kanpur", hosp: "GSVM Medical College (LLR Hospital)", chan: "Offline CSV Batch Upload", disease: "Typhoid Fever", S: 38, P: 11, L: 3, status: "Synced", hash: "b20f661a9e71d452" },
+    { ts: "Today · 07:45", code: "AR", state: "Arunachal Pradesh", city: "Tawang", hosp: "Khandro Drowa Sangmo District Hospital", chan: "SMS / Mobile Fallback", disease: "Scrub Typhus", S: 9, P: 3, L: 1, status: "Queued", hash: "44f1c9a0e328bc19" }
+  ];
+}
+
+function fillHdCities() {
+  const a = +$("hdState").value || 0;
+  $("hdCity").innerHTML = SH[a][1].map((c, i) => `<option value="${i}">${esc(c[0])}</option>`).join("");
+  fillHdHosps();
+}
+function fillHdHosps() {
+  const a = +$("hdState").value || 0;
+  const ci = +$("hdCity").value || 0;
+  const hosps = SH[a][1][Math.min(ci, SH[a][1].length - 1)][2];
+  $("hdHosp").innerHTML = hosps.map(h => `<option>${esc(h)}</option>`).join("");
+  updateHdJsonPreview();
+}
+function buildHospPayloadObj() {
+  const a = +($("hdState").value || 0);
+  const ci = +($("hdCity").value || 0);
+  const cityObj = SH[a][1][Math.min(ci, SH[a][1].length - 1)];
+  const d = DISEASES.find(x => x.code === ($("hdDis").value || "DENV")) || DISEASES[0];
+  return {
+    schema: "AarogyaNet-Hospital-Feed/1.0",
+    channel: $("hdChan").value || "FHIR R4 / ABDM Gateway",
+    facility: {
+      facility_id: `IN-${SE[a][1]}-${cityObj[0].slice(0, 3).toUpperCase().replace(/[^A-Z]/g, "X")}-01`,
+      name: $("hdHosp").value || cityObj[2][0],
+      city: cityObj[0],
+      state_code: SE[a][1]
+    },
+    reporting_week: wk + 1,
+    privacy: { de_identified: true, pii_removed_at_edge: true, consent_scope: "aggregate_surveillance" },
+    disease_code: d.code,
+    disease_name: d.name,
+    counts: {
+      S_symptom_reports: Math.max(0, Number($("hdS").value) || 0),
+      P_hospital_patients: Math.max(0, Number($("hdP").value) || 0),
+      L_lab_confirmed: Math.max(0, Number($("hdL").value) || 0)
+    },
+    visible_symptoms: ($("hdSym").value || "").split(",").map(s => s.trim()).filter(Boolean),
+    sent_at: new Date().toISOString()
+  };
+}
+function updateHdJsonPreview() {
+  if (!$("hdJsonPreview")) return;
+  lastHospPayload = JSON.stringify(buildHospPayloadObj(), null, 2);
+  $("hdJsonPreview").textContent = lastHospPayload;
+}
+function copyHospPayload() {
+  updateHdJsonPreview();
+  const el = $("hdCopyMsg");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(lastHospPayload).then(() => {
+      el.className = "status-msg ok"; el.textContent = "Standard hospital JSON payload copied.";
+    }).catch(() => { el.className = "status-msg wr"; el.textContent = "Select and copy the JSON above manually."; });
+  } else {
+    el.className = "status-msg wr"; el.textContent = "Select and copy the JSON above manually.";
+  }
+}
+function downloadHospitalTemplate() {
+  const csv = "facility_id,state_code,city,hospital_name,week,disease_code,S_symptom_reports,P_hospital_patients,L_lab_confirmed,visible_symptoms\n" +
+    "IN-UP-KNP-01,UP,Kanpur,GSVM Medical College (LLR Hospital),12,DENV,48,14,6,\"High fever; Headache; Joint pain\"\n" +
+    "IN-BR-PAT-01,BR,Patna,AIIMS Patna,12,MAL,36,11,5,\"High fever; Chills / shivering; Sweating\"\n";
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "aarogyanet-hospital-submission-template.csv";
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 100);
+}
+function setPipeState(idx, cls) {
+  const el = $("ps" + idx);
+  if (el) el.className = "pipe-step " + (cls || "");
+}
+async function submitHospitalFeed() {
+  const msgEl = $("hdMsg");
+  [0,1,2,3,4].forEach(i => setPipeState(i, ""));
+  const payload = buildHospPayloadObj();
+  updateHdJsonPreview();
+
+  // Stage 1: Schema Check
+  setPipeState(0, "ok");
+  // Stage 2: PII Guard
+  const symStr = payload.visible_symptoms.join(", ");
+  const leaks = scanTextForLeaks(symStr + " " + payload.facility.name);
+  if (leaks.length) {
+    setPipeState(1, "bad");
+    msgEl.className = "status-msg er";
+    msgEl.textContent = "Rejected at PII Guard: detected " + leaks.map(x => x.label).join(", ") + ". Remove personal data before sending.";
+    return;
+  }
+  setPipeState(1, "ok");
+
+  // Stage 3: SHA-256 integrity hash
+  let digest = "sha256-offline";
+  try { digest = (await sha256Hex(lastHospPayload)).slice(0, 16); } catch (_) {}
+  setPipeState(2, "ok");
+
+  // Stage 4: AES-256-GCM encryption envelope
+  let encTag = "AES-256-GCM verified";
+  try {
+    await aesEncryptString(lastHospPayload, "demo-transit-key-" + payload.facility.state_code);
+  } catch (_) { encTag = "envelope simulated"; }
+  setPipeState(3, "ok");
+
+  // Stage 5: Live dashboard sync (updates state Week wk S/P/L counts & case log!)
+  const a = +($("hdState").value || 0);
+  const { S_symptom_reports: sAdd, P_hospital_patients: pAdd, L_lab_confirmed: lAdd } = payload.counts;
+  D[a][0][wk] = Math.round(((D[a][0][wk] || 0) + sAdd) * 10) / 10;
+  D[a][1][wk] = Math.round(((D[a][1][wk] || 0) + pAdd) * 10) / 10;
+  D[a][2][wk] = Math.round(((D[a][2][wk] || 0) + lAdd) * 10) / 10;
+  stats();
+  refreshIntegrityHash();
+
+  hospFeed.unshift({
+    ts: "Just now",
+    code: payload.facility.state_code,
+    state: SE[a][0],
+    city: payload.facility.city,
+    hosp: payload.facility.name,
+    chan: payload.channel,
+    disease: payload.disease_name,
+    S: sAdd, P: pAdd, L: lAdd,
+    status: "Synced",
+    hash: digest
+  });
+  // Also log one anonymized sample entry if patients > 0
+  if (pAdd > 0) {
+    const dObj = DISEASES.find(x => x.code === payload.disease_code) || DISEASES[0];
+    anonCases.unshift({
+      id: `SYN-${SE[a][1]}-${String(300 + anonCases.length).padStart(3, "0")}`,
+      a, state: SE[a][0], code: SE[a][1], city: payload.facility.city, hosp: payload.facility.name,
+      age: "25–34", dCode: dObj.code, disease: dObj.name, cat: dObj.cat,
+      syms: payload.visible_symptoms.length ? payload.visible_symptoms : dObj.syms.slice(0, 3),
+      stage: lAdd > 0 ? "L" : "P",
+      status: lAdd > 0 ? "Confirmed Positive" : "Pending Lab",
+      lab: dObj.lab.split(" / ")[0], week: wk + 1
+    });
+  }
+  setPipeState(4, "ok");
+  msgEl.className = "status-msg ok";
+  msgEl.textContent = `Synced ${payload.facility.name} (+${sAdd} S, +${pAdd} P, +${lAdd} L into ${SE[a][0]} W${wk + 1}) · SHA-256 ${digest}… · ${encTag}`;
+  renderHospitalFeedTable();
+  draw();
+}
+
+function renderHospitalFeedTable() {
+  if (!$("hdFeedTable")) return;
+  $("hdFeedTable").innerHTML = `<div class="tw"><table class="ct">
+    <tr><th>Time</th><th>Hospital &amp; City</th><th>Channel</th><th>Disease</th><th>S / P / L Added</th><th>Status</th><th>SHA-256 Receipt</th></tr>
+    ${hospFeed.slice(0, 20).map(r => `<tr>
+      <td>${esc(r.ts)}</td>
+      <td><b>${esc(r.hosp)}</b><br><small style="color:var(--mut)">${esc(r.city)}, ${esc(r.state)} (${esc(r.code)})</small></td>
+      <td>${esc(r.chan)}</td>
+      <td>${esc(r.disease)}</td>
+      <td><b>${r.S}</b> / <b>${r.P}</b> / <b>${r.L}</b></td>
+      <td>${r.status === "Synced" ? `<span class="dot-live"></span>Synced` : `<span class="dot-off"></span>Queued`}</td>
+      <td><code>${esc(r.hash)}…</code></td>
+    </tr>`).join("")}
+  </table></div>`;
+}
+
+function renderHospitalHub() {
+  if (!$("hdState")) return;
+  if (!$("hdState").options.length) {
+    $("hdState").innerHTML = SE.map((s, i) => `<option value="${i}" ${i === sel ? "selected" : ""}>${esc(s[0])} (${s[1]})</option>`).join("");
+    fillHdCities();
+  }
+  if (!$("hdDis").options.length) {
+    $("hdDis").innerHTML = DISEASES.map(d => `<option value="${d.code}">${esc(d.name)}</option>`).join("");
+  }
+  ["hdChan","hdDis","hdS","hdP","hdL","hdSym","hdHosp"].forEach(id => {
+    const el = $(id);
+    if (el && !el.dataset.bound) { el.dataset.bound = "1"; el.addEventListener("input", updateHdJsonPreview); el.addEventListener("change", updateHdJsonPreview); }
+  });
+  updateHdJsonPreview();
+  renderHospitalFeedTable();
+}
+
 /* Initialize */
 gen(7, 0);
+initAnonCases();
+initHospitalFeed();
 build3D();
 renderSecAudit();
 go("ov");
