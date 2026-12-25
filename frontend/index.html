@@ -64,9 +64,10 @@
       <button class="nav-btn" data-n="1" data-tab="dat" onclick="go('dat')"><span class="num">1</span><span class="lbl">Data Ingestion<span class="sub">Hospitals &amp; CSV input</span></span></button>
       <button class="nav-btn on" data-n="2" data-tab="ov" onclick="go('ov')"><span class="num">2</span><span class="lbl">Signal Monitoring<span class="sub">28 states, 8 UTs &amp; maps</span></span></button>
       <button class="nav-btn" data-n="3" data-tab="cl" onclick="go('cl')"><span class="num">3</span><span class="lbl">Cluster &amp; Risk<span class="sub">Relative risk &amp; quality</span></span></button>
-      <button class="nav-btn" data-n="4" data-tab="inv" onclick="go('inv')"><span class="num">4</span><span class="lbl">Investigation<span class="sub">Cities, diseases &amp; cases</span></span></button>
-      <button class="nav-btn" data-n="5" data-tab="scn" onclick="go('scn')"><span class="num">5</span><span class="lbl">Response Planning<span class="sub">Scenarios &amp; resources</span></span></button>
-      <button class="nav-btn" data-n="6" data-tab="src" onclick="go('src')"><span class="num">6</span><span class="lbl">References<span class="sub">IDSP, WHO, CDC, OGD</span></span></button>
+      <button class="nav-btn" data-n="4" data-tab="inv" onclick="go('inv')"><span class="num">4</span><span class="lbl">Investigation<span class="sub">Evidence &amp; major cities</span></span></button>
+      <button class="nav-btn" data-n="5" data-tab="dis" onclick="go('dis')"><span class="num">5</span><span class="lbl">Diseases &amp; Symptoms<span class="sub">18 diseases &amp; case log</span></span></button>
+      <button class="nav-btn" data-n="6" data-tab="scn" onclick="go('scn')"><span class="num">6</span><span class="lbl">Response Planning<span class="sub">Scenarios &amp; resources</span></span></button>
+      <button class="nav-btn" data-n="7" data-tab="src" onclick="go('src')"><span class="num">7</span><span class="lbl">References<span class="sub">IDSP, WHO, CDC, OGD</span></span></button>
     </nav>
 
     <div class="nav-foot">
@@ -303,13 +304,8 @@
         </div>
       </section>
 
-      <!-- MODULE 4: INVESTIGATION WORKSPACE (Evidence + Cities + Diseases & Symptoms) -->
+      <!-- MODULE 4: INVESTIGATION WORKSPACE (Evidence & Major Cities) -->
       <section id="inv" class="hide">
-        <div class="subtabs">
-          <button class="on" id="isub-ev" onclick="setInvSub('ev')">Evidence &amp; Major Cities</button>
-          <button id="isub-dis" onclick="setInvSub('dis')">Diseases, Symptoms &amp; Case Log (18)</button>
-        </div>
-
         <div id="inv-ev">
           <div class="card">
             <div class="mh">
@@ -339,8 +335,10 @@
             <div id="cityDir"></div>
           </div>
         </div>
+      </section>
 
-        <div id="inv-dis" class="hide">
+      <!-- MODULE 5: DISEASES, SYMPTOMS & ANONYMIZED CASE LOG (18) -->
+      <section id="dis" class="hide">
           <div class="two">
             <div class="card">
               <div class="mh">
@@ -402,10 +400,9 @@
             </div>
             <div class="dis-grid" id="disLib"></div>
           </div>
-        </div>
       </section>
 
-      <!-- MODULE 5: RESPONSE PLANNING -->
+      <!-- MODULE 6: RESPONSE PLANNING -->
       <section id="scn" class="hide">
         <div class="card" id="pw2" style="margin-bottom:14px"></div>
         <div class="two">
@@ -432,7 +429,7 @@
         </div>
       </section>
 
-      <!-- MODULE 6: RESEARCH, DATA & REFERENCES (PPT Slide 7) -->
+      <!-- MODULE 7: RESEARCH, DATA & REFERENCES (PPT Slide 7) -->
       <section id="src" class="hide">
         <div class="two">
           <div class="card">
