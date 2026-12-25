@@ -8,7 +8,7 @@ An interactive, privacy-first, single-file public-health early-warning dashboard
 
 ## ✨ Key Features
 
-- **Clean Authority-First Interface (Matched to Team Horizon VYOM PPT)** — Navy (`#0E2A47`) & Teal (`#0E7C86`) clinical palette with a 6-module left sidebar (`Data Ingestion`, `Signal Monitoring`, `Cluster & Risk`, `Investigation`, `Response Planning`, `References`), authorized-role demo gate, and a discreet top-right corner `🔒` Security & Privacy Vault drawer.
+- **Clean Authority-First Interface (Matched to Team Horizon VYOM PPT)** — Navy (`#0E2A47`) & Teal (`#0E7C86`) clinical palette with a 7-module left sidebar (`Data Ingestion`, `Signal Monitoring`, `Cluster & Risk`, `Investigation`, `Diseases & Symptoms`, `Response Planning`, `References`), authorized-role demo gate, and a discreet top-right corner lock icon for the Security & Privacy Vault drawer.
 - **All 28 States & 8 Union Territories (36 total)** — Complete India coverage on an 8×8 2D tile grid & optional rotating 3D column map.
 - **231 Major Cities & Public Hospitals** — Clean Investigation view showing simulated **patients (P), symptom reports (S), lab reports (L), and total reports** per city and hospital.
 - **18 Infectious Diseases & Weighted Symptom Checker** — Hallmark symptoms carry 2× weight; includes anonymized case log (`SYN-*`), red flags, confirming IDSP L-form lab tests, and PII-guarded case entry.
