@@ -100,7 +100,8 @@ aside.nav{
 .nav-btn[data-n="3"] .num{background:var(--amber)}
 .nav-btn[data-n="4"] .num{background:var(--green)}
 .nav-btn[data-n="5"] .num{background:#234B72}
-.nav-btn[data-n="6"] .num{background:#47607A}
+.nav-btn[data-n="6"] .num{background:#0B656D}
+.nav-btn[data-n="7"] .num{background:#47607A}
 .nav-btn.on .num{background:rgba(255,255,255,.22)}
 .nav-btn span.lbl{display:block;line-height:1.2}
 .nav-btn span.sub{display:block;font-size:10px;font-weight:400;opacity:.75}
