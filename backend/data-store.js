@@ -60,6 +60,11 @@ function createStore(initialSeed = 7) {
   const reviews = {};
   const hospitalFeed = [];
   const anonCases = [];
+  const auditLog = [];
+  const addAudit = (actor, action) => {
+    auditLog.unshift({ ts: new Date().toISOString(), actor: String(actor || "system"), action });
+    if (auditLog.length > 200) auditLog.length = 200;
+  };
 
   function generate(seedVal = initialSeed, mode = 0) {
     let s = Math.max(1, Number(seedVal) | 0);
@@ -214,17 +219,22 @@ function createStore(initialSeed = 7) {
           dCode: entry.disease_code, syms, week: weekNum, stage: lAdd > 0 ? "L" : "P"
         });
       }
+      addAudit(entry.facility_id, `Hospital feed synced (+${sAdd} S / +${pAdd} P / +${lAdd} L)`);
       return { ok: true, receiptHash, entry };
     },
     getHospitalFeed() {
       return hospitalFeed.slice(0, 50);
     },
-    setReview(stateCode, status) {
+    getAuditLog() {
+      return auditLog.slice(0, 100);
+    },
+    setReview(stateCode, status, actor = "authority") {
       const code = String(stateCode || "").trim().toUpperCase();
       const found = CAT.SE.find(s => s[1] === code);
       if (!found) return { error: "Unknown state/UT code." };
       if (!["v", "d"].includes(status)) return { error: "Status must be 'v' (verify) or 'd' (dismiss)." };
       reviews[code] = { status, updatedAt: new Date().toISOString() };
+      addAudit(actor, `Review set for ${code}: ${status === "v" ? "verification_requested" : "dismissed"}`);
       return { ok: true, state: found[0], code, review: reviews[code] };
     }
   };
