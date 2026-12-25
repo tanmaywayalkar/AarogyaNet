@@ -402,9 +402,86 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:18px 14px 28px}
 .aif{display:flex;gap:6px;padding:9px;border-top:1px solid var(--line)}
 .aif input{flex:1}
 
+/* Tab 7: Diseases, Symptoms & Anonymized Case Log */
+.sym-grid{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.sym-chip{
+  padding:5px 11px;border-radius:99px;font-size:12px;font-weight:700;
+  border:1px solid var(--line);background:var(--card-solid);color:var(--ink);cursor:pointer;
+}
+.sym-chip:hover{border-color:var(--acc4)}
+.sym-chip.on{
+  background:linear-gradient(135deg,var(--acc4),var(--acc5));color:#fff;
+  border-color:transparent;box-shadow:0 4px 10px rgba(124,58,237,.28);
+}
+.match-row{
+  display:grid;grid-template-columns:1.3fr 1fr 78px;gap:8px;align-items:center;
+  padding:9px 11px;border-radius:11px;background:var(--bg);border:1px solid var(--line);margin-bottom:7px;
+  font-size:12.5px;
+}
+.match-row em{height:9px;background:var(--line);border-radius:99px;overflow:hidden;display:block}
+.match-row em i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--acc3),var(--acc5),var(--acc4))}
+.dis-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:10px}
+.dis-card{
+  background:var(--card-solid);border:1px solid var(--line);border-top:4px solid var(--dc,var(--acc1));
+  border-radius:13px;padding:12px;display:flex;flex-direction:column;gap:6px;
+  transition:transform .18s,box-shadow .18s;
+}
+.dis-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.dis-card h3{margin:0;font-size:14.5px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.dis-meta{display:flex;gap:5px;flex-wrap:wrap;font-size:10.5px}
+.tag{
+  padding:2px 7px;border-radius:99px;font-weight:700;background:var(--bg);
+  border:1px solid var(--line);color:var(--mut);
+}
+.tag.v{background:rgba(124,58,237,.12);color:var(--acc4);border-color:rgba(124,58,237,.3)}
+.tag.b{background:rgba(37,99,235,.12);color:var(--acc2);border-color:rgba(37,99,235,.3)}
+.tag.p{background:rgba(13,148,136,.12);color:var(--acc1);border-color:rgba(13,148,136,.3)}
+.tag.hi{background:rgba(220,38,38,.12);color:var(--bad);border-color:rgba(220,38,38,.35)}
+.tag.md{background:rgba(245,158,11,.14);color:var(--warn);border-color:rgba(245,158,11,.35)}
+.dis-sym{font-size:12px;color:var(--ink);line-height:1.4}
+.dis-warn{font-size:11.5px;color:var(--bad);font-weight:600}
+.dis-foot{font-size:11.5px;color:var(--mut);margin-top:auto;padding-top:6px;border-top:1px dashed var(--line)}
+.dis-bar{display:grid;grid-template-columns:150px 1fr 64px;gap:8px;align-items:center;margin:6px 0;font-size:12.5px}
+.dis-bar em{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.dis-bar em i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--acc2),var(--acc4),var(--acc5))}
+.form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.form-grid label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--mut)}
+.form-grid input,.form-grid select{width:100%}
+
+/* Tab 8: Hospital Data Hub & Ingestion Pipeline */
+.pipe{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}
+.pipe-step{
+  padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card-solid);
+  text-align:center;font-size:12px;position:relative;transition:all .25s;
+}
+.pipe-step b{display:block;font-size:12.5px;margin-top:3px}
+.pipe-step span{font-size:11px;color:var(--mut);display:block;margin-top:2px}
+.pipe-step.run{border-color:var(--acc2);background:rgba(37,99,235,.09);transform:translateY(-2px)}
+.pipe-step.ok{border-color:var(--ok);background:rgba(5,150,105,.1);box-shadow:0 4px 12px rgba(5,150,105,.18)}
+.pipe-step.bad{border-color:var(--bad);background:rgba(220,38,38,.1)}
+.arch-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0}
+.arch-box{
+  padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card-solid);
+  border-top:4px solid var(--ac,var(--acc1));font-size:12px;
+}
+.arch-box > b{display:block;font-size:13px;margin-bottom:4px}
+.arch-box ul{margin:4px 0 0;padding-left:16px;color:var(--mut);line-height:1.45}
+.code-pre{
+  font:11.5px/1.45 ui-monospace,Consolas,Menlo,monospace;
+  background:var(--bg);border:1px solid var(--line);border-radius:10px;
+  padding:10px;overflow-x:auto;margin:0;white-space:pre;color:var(--ink);
+}
+.dot-live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:5px;box-shadow:0 0 0 3px rgba(5,150,105,.22)}
+.dot-off{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--warn);margin-right:5px}
+
 @media(prefers-reduced-motion:reduce){
   header,.tk div,.sweep,.col3 .gl,.tile,.chip,.kpi b,section>*,.rb i,.aib,.pwb i,.rb2 em i,.orb i{animation:none!important}
   .col3 .t,.col3 .s,.col3 .lb{transition:none}
+}
+@media(max-width:960px){
+  .dis-grid{grid-template-columns:repeat(2,1fr)}
+  .pipe,.arch-grid{grid-template-columns:repeat(2,1fr)}
+  .form-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:900px){
   .kpis{grid-template-columns:repeat(2,1fr)}
@@ -412,9 +489,10 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:18px 14px 28px}
   .two,.grid2{grid-template-columns:1fr}
 }
 @media(max-width:640px){
-  .kpis,.tri,.sec-grid,.srcs,.pwc2{grid-template-columns:1fr}
+  .kpis,.tri,.sec-grid,.srcs,.pwc2,.dis-grid,.pipe,.arch-grid,.form-grid{grid-template-columns:1fr}
   .rb2{grid-template-columns:120px 1fr 52px}
   .city-bar{grid-template-columns:110px 1fr 70px}
+  .match-row{grid-template-columns:1fr}
   .s3w{height:330px}
   .kpi b{font-size:26px}
 }
