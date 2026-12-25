@@ -1,510 +1,556 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="aurora" data-mode="light">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="AarogyaNet India — Privacy-first public-health early-warning dashboard covering all 28 states &amp; 8 UTs (36), 231 major cities, 18 infectious diseases, and Hospital Data Hub.">
+<meta name="description" content="AarogyaNet (HealthSignal) — Public Health Outbreak Intelligence Platform for authorized healthcare authorities. Team Horizon · VYOM National Level Hackathon.">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none';">
-<title>AarogyaNet India · Modular Frontend</title>
+<title>AarogyaNet · Public Health Outbreak Intelligence Platform</title>
 <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
 
-<header>
-  <div class="hd">
-    <div class="orb" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
-    <div>
-      <h1>Aarogya<span>Net</span><span class="sp-gap" style="color:#fff">India</span></h1>
-      <p>आरोग्यनेट · Early-warning outbreak dashboard for Bharat · All 28 states &amp; 8 UTs · <span id="cityTotalHdr">190+</span> major cities</p>
-      <div class="badges">
-        <span class="badge sec">🔒 AES-256-GCM Vault</span>
-        <span class="badge">🛡 Zero Trackers · Offline</span>
-        <span class="badge">IDSP S · P · L Model</span>
-        <span class="badge">Census 2011 Scaled</span>
+<!-- AUTHORIZED HEALTHCARE AUTHORITY ACCESS GATE -->
+<div class="gate" id="authGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <div class="gate-card">
+    <div class="gate-brand">
+      <div class="gate-logo" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="M12 8v6M9 11h6"/>
+        </svg>
+      </div>
+      <div>
+        <h1 id="gateTitle">Aarogya<span>Net</span></h1>
+        <p>Public Health Outbreak Intelligence Platform · Team Horizon</p>
       </div>
     </div>
-  </div>
-  <div class="hdr-ctrl">
-    <div class="theme-dots" role="group" aria-label="Color theme">
-      <button class="dot d-aurora on" data-t="aurora" title="Aurora Bharat theme" onclick="setTheme('aurora')" aria-label="Aurora Bharat theme"></button>
-      <button class="dot d-peacock" data-t="peacock" title="Peacock Royal theme" onclick="setTheme('peacock')" aria-label="Peacock Royal theme"></button>
-      <button class="dot d-coral" data-t="coral" title="Coral Sunset theme" onclick="setTheme('coral')" aria-label="Coral Sunset theme"></button>
-      <button class="dot d-emerald" data-t="emerald" title="Emerald Prism theme" onclick="setTheme('emerald')" aria-label="Emerald Prism theme"></button>
+    <div class="gate-warn">
+      <b>Authorized Personnel Notice:</b> Internal surveillance decision-support prototype using <b>simulated data only</b>. Unrestricted public viewing is disabled to prevent misinformation or panic. It does not diagnose patients or declare an outbreak.
     </div>
-    <button class="hd-btn" id="modeBtn" onclick="toggleDark()" aria-label="Toggle dark mode">🌙 Dark</button>
-    <button class="hd-btn" onclick="regen()">↻ New Data</button>
-  </div>
-</header>
-<div class="trib"></div>
-<div class="tk" aria-hidden="true"><div id="tkc"></div></div>
-
-<main>
-  <div class="note">
-    <span><b>Simulated &amp; Privacy-Safe:</b> All weekly figures are simulated and scaled by Census 2011 state &amp; city populations. All processing runs 100% locally in your browser — zero external requests, zero developer/user data leaves this device.</span>
-    <span id="hdrHash" class="badge" style="background:rgba(13,148,136,.18);color:var(--ink);border-color:var(--acc1)">SHA-256: verifying…</span>
-  </div>
-
-  <details class="card" style="margin-top:12px">
-    <summary style="cursor:pointer;font-weight:800">How to use this prototype (8 tabs)</summary>
-    <ol>
-      <li><b>Data input:</b> Load synthetic reports, import/export sanitized CSV, or decrypt an encrypted <code>.hsenc</code> dataset. Built-in PII scanner blocks personal/developer data leaks.</li>
-      <li><b>Signals &amp; map:</b> Drag the week slider or click Replay. Switch between 3D rotating column map and 2D tile grid across all 28 states &amp; 8 UTs (36 total).</li>
-      <li><b>Investigation &amp; cities:</b> Inspect any state or UT, compare S/P/L z-scores, drill into <b>capitals, major cities, hospitals &amp; simulated patients/reports</b>.</li>
-      <li><b>Response planning:</b> Adjust growth, response effectiveness, and hospital capacity to project bed, ICU, staff, kit, RRT, and ambulance demand.</li>
-      <li><b>Indian sources:</b> Official IDSP, IHIP, NCDC, HMIS, data.gov.in, Census 2011, MoHFW, and ICMR references.</li>
-      <li><b>Privacy &amp; Security:</b> Encrypt datasets with <b>AES-256-GCM + PBKDF2</b>, lock session state locally, scan snippets for leaked Aadhaar/PAN/API keys, or wipe memory instantly.</li>
-      <li><b>Diseases &amp; Symptoms:</b> Interactive symptom-to-disease matcher, full library of <b>18 viral/bacterial/parasitic diseases</b>, and anonymized per-patient case log with visible symptoms &amp; lab tests.</li>
-      <li><b>Hospital Data Hub:</b> Live simulator answering how every hospital shares input data safely (FHIR R4/ABDM, IHIP/IDSP sync, offline CSV/SMS fallback) with schema check, PII stripping, SHA-256 receipt &amp; AES-256-GCM encryption.</li>
-    </ol>
-  </details>
-
-  <div class="bar">
-    <div class="sl">
-      <b id="wl" style="min-width:68px">Week 12</b>
-      <input id="wk" type="range" min="1" max="12" value="12" oninput="setWk(+this.value-1)" aria-label="Select week">
-    </div>
-    <button class="p" id="pl" onclick="play()">▶ Replay weeks</button>
-    <button class="vio-b" onclick="go('dis')">🦠 Diseases &amp; Symptoms</button>
-    <button class="sec-b" onclick="go('hosp')">🏥 Hospital Data Hub</button>
-  </div>
-
-  <div class="tabs" id="tabs" role="tablist"></div>
-
-  <!-- TAB 1: DATA INPUT -->
-  <section id="dat" class="hide">
-    <div class="two">
-      <div class="card">
-        <h2>Load weekly reports (CSV with PII Guard)</h2>
-        <p style="margin-top:0;color:var(--mut)">Columns: <code>state, week, symptom, hospital, lab</code>. Use 2-letter state codes (e.g., UP, BR, MH, TN). Weeks 1–8 establish the normal baseline. Blank cells indicate missing data.</p>
-        <textarea id="csv" rows="9" spellcheck="false" aria-label="CSV data" placeholder="state,week,symptom,hospital,lab&#10;UP,1,3600,900,240"></textarea>
-        <div style="margin:10px 0;display:flex;gap:8px;flex-wrap:wrap">
-          <button class="p" onclick="loadText($('csv').value)">Load &amp; Scan CSV</button>
-          <button onclick="fillCur()">Fill Current Data</button>
-          <button onclick="exportCSV()">⬇ Export Safe CSV</button>
-          <button onclick="$('cf').click()">📂 Import CSV</button>
-          <button onclick="mode=0;gen(7,0);rev={};scn.i=0;msg('Demo data restored.',1);draw()">Reset Demo</button>
-          <input type="file" id="cf" accept=".csv,text/csv" hidden>
-        </div>
-        <div id="msg" class="status-msg" role="status" aria-live="polite"></div>
-      </div>
-      <div class="card">
-        <h2>Data preview</h2>
-        <div style="margin-bottom:8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-          <select id="tix" onchange="ti=+this.value;draw()" aria-label="Indicator"></select>
-          <span id="dq" style="color:var(--mut);font-size:12px"></span>
-        </div>
-        <div class="tw" id="tbl"></div>
-        <div class="legend"><span>Red shade = above baseline</span><span>Faded = after selected week</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TAB 2: OVERVIEW / SIGNALS & MAP -->
-  <section id="ov">
-    <div class="kpis" id="kpi"></div>
-    <div class="card" id="pw" style="margin-bottom:14px"></div>
-    <div class="two">
-      <div class="card">
-        <div class="mh">
-          <h2>Signal map · tap a state</h2>
-          <div class="seg">
-            <button id="v3" class="on" onclick="view3(1)">3D</button>
-            <button id="v2" onclick="view3(0)">2D</button>
-          </div>
-        </div>
-        <div class="s3w" id="s3w"><div class="stg" id="stg" style="--rz:-32deg"></div></div>
-        <p class="hint" id="hint">Drag horizontally to rotate. Column height = signal score. Tap or press Enter on any column to inspect its major cities.</p>
-        <div class="map hide" id="map"></div>
-        <div class="legend">
-          <span><i style="background:rgba(13,148,136,.6)"></i>Normal</span>
-          <span><i style="background:rgba(245,158,11,.8)"></i>Watch</span>
-          <span><i style="background:rgba(220,38,38,.88)"></i>Alert</span>
-          <span>Hatched = missing data</span>
-        </div>
-      </div>
-      <div class="card">
-        <h2>Alerts to review</h2>
-        <div id="al"></div>
-      </div>
-    </div>
-    <div class="card" style="margin-top:14px">
-      <div class="mh">
-        <h2>All indicators &amp; signal trend</h2>
-        <select id="gsc" onchange="gs(+this.value)" aria-label="Graph scope"></select>
-      </div>
-      <div id="ag"></div>
-    </div>
-  </section>
-
-  <!-- TAB 3: INVESTIGATION & MAJOR CITIES -->
-  <section id="inv" class="hide">
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;align-items:center">
-        <h2 id="it" style="margin:0"></h2>
-        <select id="ss" onchange="pick(+this.value)" aria-label="Select state"></select>
-      </div>
-      <div class="tri" id="ch"></div>
-    </div>
-    <div class="two" style="margin-top:14px">
-      <div class="card">
-        <h2>Indicator drivers (SD above baseline)</h2>
-        <div class="bars" id="bars"></div>
-        <h2 style="margin-top:16px">Human review</h2>
-        <div id="rv"></div>
-      </div>
-      <div class="card">
-        <h2>Alert details</h2>
-        <dl id="dt"></dl>
-      </div>
-    </div>
-    <div class="card" id="sp" style="margin-top:14px"></div>
-    <div class="card" style="margin-top:14px">
-      <div class="mh">
-        <h2>All-India major cities &amp; hospitals directory</h2>
-        <input type="search" id="citySearch" placeholder="Search city, state or hospital…" oninput="renderCityDir()" aria-label="Search cities" style="min-width:230px">
-      </div>
-      <p class="hint" style="margin-top:0;margin-bottom:10px">Major cities and public hospitals across all 28 states &amp; 8 UTs of India. Click any row to open that state/UT.</p>
-      <div id="cityDir"></div>
-    </div>
-  </section>
-
-  <!-- TAB 4: RESPONSE PLANNING -->
-  <section id="scn" class="hide">
-    <div class="card" id="pw2" style="margin-bottom:14px"></div>
-    <div class="two">
-      <div class="card">
-        <h2>Assumptions</h2>
-        <p id="sc0" style="color:var(--mut);margin-top:0"></p>
-        <label class="r">Weekly growth if nothing changes <b id="gv"></b><input id="g" type="range" min="0" max="50" value="15" oninput="scn()"></label>
-        <label class="r">Response effect on growth <b id="ev"></b><input id="e" type="range" min="0" max="80" value="40" oninput="scn()"></label>
-        <label class="r">Health-system capacity (cases/week) <b id="cv"></b><input id="c" type="range" min="10" max="400" value="100" oninput="scn()"></label>
-      </div>
-      <div class="card">
-        <h2>Projected hospital cases (flagged states, next 6 weeks)</h2>
-        <div id="so"></div>
-      </div>
-    </div>
-    <div class="card" style="margin-top:14px">
-      <div class="mh">
-        <h2>Resource demand outlook across major city hospitals</h2>
-        <label style="font-size:13px;font-weight:600">Look ahead
-          <select id="hz" onchange="scn()">
-            <option value="2">2 weeks</option>
-            <option value="4" selected>4 weeks</option>
-            <option value="6">6 weeks</option>
-          </select>
-        </label>
-      </div>
-      <div id="rs"></div>
-    </div>
-  </section>
-
-  <!-- TAB 5: INDIAN SOURCES -->
-  <section id="src" class="hide">
-    <div class="two">
-      <div class="card">
-        <h2>Official Indian data &amp; health portals</h2>
-        <div class="srcs">
-          <a class="sc" style="--sa:#FF9933" href="https://idsp.mohfw.gov.in/" target="_blank" rel="noopener noreferrer"><b>IDSP</b><span>Integrated Disease Surveillance Programme, MoHFW. Model for S, P, and L reporting.</span></a>
-          <a class="sc" style="--sa:#10b981" href="https://ihip.mohfw.gov.in/" target="_blank" rel="noopener noreferrer"><b>IHIP</b><span>Integrated Health Information Platform for real-time surveillance entry &amp; heat maps.</span></a>
-          <a class="sc" style="--sa:#2563eb" href="https://ncdc.mohfw.gov.in/" target="_blank" rel="noopener noreferrer"><b>NCDC</b><span>National Centre for Disease Control — runs IDSP and issues surveillance advisories.</span></a>
-          <a class="sc" style="--sa:#0d9488" href="https://hmis.nhp.gov.in/" target="_blank" rel="noopener noreferrer"><b>HMIS (NHM)</b><span>Health Management Information System with facility-level service reporting.</span></a>
-          <a class="sc" style="--sa:#f59e0b" href="https://www.data.gov.in/" target="_blank" rel="noopener noreferrer"><b>data.gov.in</b><span>Open Government Data Platform India. Review licence &amp; schema before use.</span></a>
-          <a class="sc" style="--sa:#e11d48" href="https://censusindia.gov.in/" target="_blank" rel="noopener noreferrer"><b>Census of India 2011</b><span>State &amp; city urban population baselines used for weighting.</span></a>
-          <a class="sc" style="--sa:#7c3aed" href="https://www.mohfw.gov.in/" target="_blank" rel="noopener noreferrer"><b>MoHFW</b><span>Ministry of Health &amp; Family Welfare, Government of India.</span></a>
-          <a class="sc" style="--sa:#059669" href="https://www.icmr.gov.in/" target="_blank" rel="noopener noreferrer"><b>ICMR</b><span>Indian Council of Medical Research &amp; national laboratory network.</span></a>
-        </div>
-      </div>
-      <div class="card">
-        <h2>IDSP form mapping</h2>
-        <table class="mp" style="min-width:0">
-          <tr><th>Form</th><th>Submitted by</th><th>Dashboard indicator</th></tr>
-          <tr><td><b>S</b> syndromic</td><td>Health workers</td><td>Symptom reports</td></tr>
-          <tr><td><b>P</b> presumptive</td><td>Medical officers</td><td>Hospital cases</td></tr>
-          <tr><td><b>L</b> laboratory</td><td>Lab technicians</td><td>Lab results</td></tr>
-        </table>
-        <h2 style="margin-top:18px">Illustrative IDSP reporting coverage (2025)</h2>
-        <div class="rb"><span>S form</span><em><i style="width:77%;background:linear-gradient(90deg,#FF9933,#ea580c)"></i></em><b>77%</b></div>
-        <div class="rb"><span>P form</span><em><i style="width:81%;background:linear-gradient(90deg,#2563eb,#7c3aed)"></i></em><b>81%</b></div>
-        <div class="rb"><span>L form</span><em><i style="width:82%;background:linear-gradient(90deg,#10b981,#0d9488)"></i></em><b>82%</b></div>
-        <p class="hint">Reference figures from the original prototype: S 142,888 / 184,895; P 35,003 / 43,180; L 29,949 / 36,414 (NCDC). Weekly case numbers in this dashboard remain simulated.</p>
-        <h2 style="margin-top:18px">Offline-first privacy note</h2>
-        <p style="margin:0;font-size:13px;color:var(--mut)">Because this prototype enforces a strict Content Security Policy (<code>connect-src 'none'</code>), it makes zero live requests to these portals or any external server. Links open in a new tab with <code>rel="noopener noreferrer"</code> only when you click them.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- TAB 6: PRIVACY, ENCRYPTION & DEVELOPER DATA SHIELD -->
-  <section id="sec" class="hide">
-    <div class="card" style="margin-bottom:14px">
-      <h2>Privacy &amp; encryption posture (live browser audit)</h2>
-      <div class="sec-grid" id="secAudit"></div>
-      <div style="margin-top:8px">
-        <div style="font-size:12px;color:var(--mut);font-weight:700;margin-bottom:4px">ACTIVE DATASET SHA-256 INTEGRITY FINGERPRINT</div>
-        <div class="hash-box" id="secHash">computing…</div>
-      </div>
-    </div>
-
-    <div class="two">
-      <div class="card">
-        <h2>🔒 Encrypt active dataset (AES-256-GCM + PBKDF2)</h2>
-        <p style="margin-top:0;color:var(--mut);font-size:12.5px">Uses the browser’s native Web Crypto API: <b>PBKDF2-HMAC-SHA256</b> (150,000 iterations, random 16-byte salt) + <b>AES-256-GCM</b> (random 12-byte IV, authenticated tag). Your passphrase never leaves memory.</p>
-        <label style="font-size:12.5px;font-weight:700;display:block;margin-bottom:4px">Encryption passphrase (min 8 chars recommended)</label>
-        <input type="password" id="encPass" placeholder="Enter strong passphrase…" autocomplete="new-password" oninput="updatePassMeter(this.value)" style="width:100%">
-        <div class="meter"><i id="passBar"></i></div>
-        <div id="passLbl" style="font-size:11.5px;color:var(--mut);margin-bottom:10px">Strength: enter passphrase</div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
-          <button class="sec-b" onclick="encryptDataset(false)">🔐 Encrypt to Box</button>
-          <button class="p" onclick="encryptDataset(true)">⬇ Download .hsenc</button>
-          <button class="vio-b" onclick="saveEncryptedSession()">💾 Lock Session Vault</button>
-        </div>
-        <textarea id="encOut" rows="6" readonly spellcheck="false" aria-label="Encrypted output" placeholder="Encrypted AES-256-GCM JSON envelope will appear here…"></textarea>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
-          <button onclick="copyEnc()">📋 Copy Ciphertext</button>
-        </div>
-        <div id="encMsg" class="status-msg" role="status" aria-live="polite"></div>
-      </div>
-
-      <div class="card">
-        <h2>🔓 Decrypt &amp; restore dataset</h2>
-        <p style="margin-top:0;color:var(--mut);font-size:12.5px">Paste a <code>.hsenc</code> JSON envelope or upload a file, then enter the matching passphrase. Tampered ciphertext is rejected automatically by GCM authentication.</p>
-        <label style="font-size:12.5px;font-weight:700;display:block;margin-bottom:4px">Decryption passphrase</label>
-        <input type="password" id="decPass" placeholder="Enter passphrase…" autocomplete="off" style="width:100%;margin-bottom:10px">
-        <textarea id="decIn" rows="6" spellcheck="false" aria-label="Encrypted input" placeholder='{"app":"AarogyaNet-India","v":1,"alg":"AES-256-GCM",...}'></textarea>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
-          <button class="p" onclick="decryptDataset()">🔓 Decrypt &amp; Load</button>
-          <button onclick="$('ef').click()">📂 Upload .hsenc</button>
-          <button onclick="unlockEncryptedSession()">🗄 Restore Session Vault</button>
-          <button class="warn-b" onclick="panicWipe()">🗑 Wipe Sensitive Data</button>
-          <input type="file" id="ef" accept=".hsenc,.json,application/json,text/plain" hidden>
-        </div>
-        <div id="decMsg" class="status-msg" role="status" aria-live="polite"></div>
-      </div>
-    </div>
-
-    <div class="two" style="margin-top:14px">
-      <div class="card">
-        <h2>🕵 Developer &amp; PII leak scanner</h2>
-        <p style="margin-top:0;color:var(--mut);font-size:12.5px">Before publishing code or CSV files to GitHub, paste a snippet below to check for accidentally exposed emails, mobile numbers, Aadhaar/PAN IDs, API keys, GitHub tokens, or private paths.</p>
-        <textarea id="scanIn" rows="5" spellcheck="false" aria-label="Leak scanner input" placeholder="Paste code, config, JSON, or CSV text to scan for PII &amp; developer secrets…"></textarea>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
-          <button class="p" onclick="runManualScan()">Scan Snippet</button>
-          <button onclick="redactSnippet()">Auto-Redact Matches</button>
-          <button onclick="$('scanIn').value='';$('scanOut').innerHTML=''">Clear</button>
-        </div>
-        <div id="scanOut" style="margin-top:10px;font-size:12.5px"></div>
-      </div>
-
-      <div class="card">
-        <h2>Developer &amp; user data protection checklist</h2>
-        <ul class="check-list">
-          <li><span>✅</span><span><b>Zero hardcoded secrets:</b> No API keys, OAuth tokens, passwords, emails, or personal file paths anywhere in the source code.</span></li>
-          <li><span>✅</span><span><b>Strict CSP enforced:</b> <code>connect-src 'none'</code> blocks all outbound HTTP/WebSocket telemetry, analytics, or silent data exfiltration.</span></li>
-          <li><span>✅</span><span><b>No plaintext persistence:</b> Raw CSV and review notes stay strictly in RAM unless explicitly locked with AES-256-GCM in <code>sessionStorage</code>.</span></li>
-          <li><span>✅</span><span><b>XSS &amp; CSV-injection defence:</b> Every dynamic string is HTML-escaped via <code>esc()</code>, and CSV exports prefix risky formula chars (<code>= + - @</code>).</span></li>
-          <li><span>✅</span><span><b>Automated PII blocker:</b> Uploads containing Aadhaar, PAN, phone, email, or patient-name columns are flagged &amp; blocked by default.</span></li>
-          <li><span>✅</span><span><b>GitHub safe publishing:</b> Included <code>.gitignore</code> blocks <code>.env</code>, <code>*.pem</code>, <code>*.key</code>, <code>*.hsenc</code>, and local IDE secrets from accidental commits.</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- TAB 7: DISEASES, SYMPTOMS & ANONYMIZED CASE LOG -->
-  <section id="dis" class="hide">
-    <div class="note" style="margin-bottom:14px;border-left-color:var(--acc4)">
-      <span><b>Clinical Safety &amp; Privacy Notice:</b> All patient cases below are <b>simulated &amp; anonymized</b> (synthetic Case IDs only — zero real names, Aadhaar, phone numbers, or addresses). Symptom matching is a <b>surveillance &amp; triage reference helper</b>, not a medical diagnosis. Real confirmation requires a doctor &amp; IDSP L-form lab test.</span>
-      <span class="badge" style="background:rgba(124,58,237,.16);color:var(--ink);border-color:var(--acc4)">18 Diseases Tracked</span>
-    </div>
-
-    <div class="two">
-      <div class="card">
-        <div class="mh">
-          <h2>Interactive symptom checker (triage helper)</h2>
-          <button onclick="clearSymMatch()">Clear symptoms</button>
-        </div>
-        <p class="hint" style="margin-top:0">Tap visible symptoms observed in a patient to rank possible viral, bacterial, or parasitic diseases and the confirming lab test:</p>
-        <div class="sym-grid" id="symPicker"></div>
-        <div id="symMatches"></div>
-      </div>
-
-      <div class="card">
-        <h2>Simulated disease distribution (active cases)</h2>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center">
-          <select id="caseStateFilter" onchange="renderDiseasesTab()" aria-label="Filter by state"></select>
-          <select id="caseDisFilter" onchange="renderDiseasesTab()" aria-label="Filter by disease"></select>
-        </div>
-        <div id="disBars"></div>
-        <p class="hint" style="margin-top:10px">Bars summarize anonymized simulated patient cases currently logged for the selected state/UT (or all India).</p>
-      </div>
-    </div>
-
-    <div class="card" style="margin-top:14px">
-      <div class="mh">
-        <h2>Log new anonymized patient case (PII-protected)</h2>
-        <span class="hint" style="margin:0">Do NOT enter real names, phones, emails, or Aadhaar IDs.</span>
-      </div>
-      <div class="form-grid">
-        <label>State / UT<select id="ncState" onchange="fillNcCities()"></select></label>
-        <label>City<select id="ncCity"></select></label>
-        <label>Age Band<select id="ncAge"><option>0–14</option><option>15–24</option><option selected>25–34</option><option>35–49</option><option>50–64</option><option>65+</option></select></label>
-        <label>Suspected / Detected Disease<select id="ncDis"></select></label>
-        <label>IDSP Reporting Stage<select id="ncStage"><option value="S">S — Syndromic (symptoms)</option><option value="P">P — Presumptive (clinical)</option><option value="L" selected>L — Lab confirmed</option></select></label>
-        <label>Lab Test Status<select id="ncStatus"><option>Confirmed Positive</option><option>Pending Lab</option><option>Suspected (Under Watch)</option><option>Recovered / Discharged</option></select></label>
-      </div>
-      <label style="display:block;font-size:12px;font-weight:700;color:var(--mut);margin-top:10px">Visible symptoms (comma-separated, e.g. High fever, Joint pain, Rash)
-        <input id="ncSym" type="text" placeholder="High fever, Headache, Body ache, Low platelets" style="width:100%;margin-top:4px">
-      </label>
-      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-        <button class="p" onclick="addAnonCase()">+ Add Anonymized Case</button>
-        <button onclick="exportCasesCSV()">⬇ Export Anonymized Cases CSV</button>
-        <span id="ncMsg" class="status-msg" style="margin:0" role="status" aria-live="polite"></span>
-      </div>
-    </div>
-
-    <div class="card" style="margin-top:14px">
-      <div class="mh">
-        <h2>Anonymized patient case log (symptoms &amp; detected disease)</h2>
-        <input type="search" id="caseSearch" placeholder="Search ID, city, disease, symptom…" oninput="renderCaseTable()" aria-label="Search patient cases" style="min-width:220px">
-      </div>
-      <div id="caseTable"></div>
-    </div>
-
-    <div class="card" style="margin-top:14px">
-      <div class="mh">
-        <h2>Complete viral, bacterial &amp; parasitic disease library (18)</h2>
-        <div style="display:flex;gap:6px;flex-wrap:wrap">
-          <select id="libCatFilter" onchange="renderDisLib()" aria-label="Filter category">
-            <option value="ALL">All categories</option>
-            <option value="Viral">Viral only</option>
-            <option value="Bacterial">Bacterial only</option>
-            <option value="Parasitic">Parasitic only</option>
-          </select>
-          <input type="search" id="libSearch" placeholder="Search disease or symptom…" oninput="renderDisLib()" aria-label="Search disease library" style="min-width:190px">
-        </div>
-      </div>
-      <p class="hint" style="margin-top:0">Stored reference knowledge base used to cross-check visible symptoms, red flags, incubation windows, seasonality, and confirming IDSP L-form lab tests.</p>
-      <div class="dis-grid" id="disLib"></div>
-    </div>
-  </section>
-
-  <!-- TAB 8: HOSPITAL DATA HUB & INGESTION PIPELINE -->
-  <section id="hosp" class="hide">
-    <div class="card" style="margin-bottom:14px">
-      <h2>How data flows from every hospital into AarogyaNet (real-world architecture)</h2>
-      <p class="hint" style="margin-top:0;margin-bottom:10px">Built to answer: <b>“How do you collect accurate input data from every hospital easily, reliably, and privately?”</b></p>
-      <div class="arch-grid">
-        <div class="arch-box" style="--ac:#f59e0b">
-          <b>1. Hospital &amp; PHC Edge</b>
-          <ul>
-            <li><b>PHC / ASHA / ANM:</b> S-form symptom counts via mobile web / SMS fallback</li>
-            <li><b>Medical Officer (CHC / DH):</b> P-form suspected disease counts</li>
-            <li><b>Lab (GMC / AIIMS):</b> L-form confirmed pathogen results</li>
-            <li>Works offline in low-network rural districts</li>
-          </ul>
-        </div>
-        <div class="arch-box" style="--ac:#2563eb">
-          <b>2. Easy Ingestion Channels</b>
-          <ul>
-            <li><b>ABDM / HL7 FHIR R4 API</b> (direct HIS/EMR sync)</li>
-            <li><b>IDSP-IHIP Adapter</b> (no duplicate entry for staff)</li>
-            <li><b>Bulk CSV / Excel Upload</b> (one-click template)</li>
-            <li><b>Encrypted SMS / Webhook</b> for remote CHCs</li>
-          </ul>
-        </div>
-        <div class="arch-box" style="--ac:#059669">
-          <b>3. Privacy &amp; Security Gate</b>
-          <ul>
-            <li>Removes names, Aadhaar, phone &amp; street addresses at the hospital edge</li>
-            <li>Hospital mTLS / signed Facility ID authentication</li>
-            <li><b>SHA-256</b> tamper check + <b>AES-256-GCM</b> encryption</li>
-            <li>Aligned with <b>DPDP Act 2023</b> principles</li>
-          </ul>
-        </div>
-        <div class="arch-box" style="--ac:#7c3aed">
-          <b>4. AarogyaNet Analytics</b>
-          <ul>
-            <li>Aggregates disease counts &amp; symptoms by city/state</li>
-            <li>Computes Z-score anomalies &amp; cluster alerts</li>
-            <li>Projects bed, ICU, kit &amp; staff needs</li>
-            <li>Human officer verifies before any action</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="two">
-      <div class="card">
-        <h2>Live simulator: submit hospital data feed</h2>
-        <p class="hint" style="margin-top:0;margin-bottom:10px">Pick any hospital across India and submit a simulated report batch. Watch it pass validation, PII stripping, SHA-256 signing, AES-256-GCM encryption, and <b>update the live dashboard counts immediately</b>.</p>
-        <div class="form-grid" style="grid-template-columns:1fr 1fr">
-          <label>State / UT<select id="hdState" onchange="fillHdCities()"></select></label>
-          <label>City<select id="hdCity" onchange="fillHdHosps()"></select></label>
-          <label style="grid-column:1/-1">Hospital / Surveillance Node<select id="hdHosp"></select></label>
-          <label>Submission Channel
-            <select id="hdChan">
-              <option>FHIR R4 / ABDM Gateway</option>
-              <option>IDSP-IHIP Auto-Sync API</option>
-              <option>HMIS / DHIS2 Bridge</option>
-              <option>Offline CSV Batch Upload</option>
-              <option>SMS / Mobile Fallback</option>
-            </select>
-          </label>
-          <label>Primary Disease / Syndrome<select id="hdDis"></select></label>
-          <label>Symptom reports (S)<input id="hdS" type="number" min="0" max="5000" value="48"></label>
-          <label>Hospital patients (P)<input id="hdP" type="number" min="0" max="2000" value="14"></label>
-          <label>Lab confirmed (L)<input id="hdL" type="number" min="0" max="1000" value="6"></label>
-          <label>Visible symptoms note (no PII)<input id="hdSym" type="text" value="High fever, Headache, Joint pain" maxlength="160"></label>
-        </div>
-        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
-          <button class="p" onclick="submitHospitalFeed()">🚀 Submit &amp; Encrypt Hospital Feed</button>
-          <button onclick="downloadHospitalTemplate()">⬇ Download Hospital CSV Template</button>
-        </div>
-        <div class="pipe" id="hdPipe">
-          <div class="pipe-step" id="ps0">①<b>Schema Check</b><span>Validates fields</span></div>
-          <div class="pipe-step" id="ps1">②<b>PII Guard</b><span>Blocks personal IDs</span></div>
-          <div class="pipe-step" id="ps2">③<b>SHA-256 Stamp</b><span>Integrity hash</span></div>
-          <div class="pipe-step" id="ps3">④<b>AES-256-GCM</b><span>Encrypted packet</span></div>
-          <div class="pipe-step" id="ps4">⑤<b>Live Sync</b><span>Updates dashboard</span></div>
-        </div>
-        <div id="hdMsg" class="status-msg" role="status" aria-live="polite"></div>
-      </div>
-
-      <div class="card">
-        <div class="mh">
-          <h2>Standard hospital API payload (copy-ready)</h2>
-          <button onclick="copyHospPayload()">📋 Copy JSON</button>
-        </div>
-        <p class="hint" style="margin-top:0;margin-bottom:8px">Every hospital/EMR sends <b>de-identified aggregate counts + symptoms + disease code</b> — never raw patient identity. Compatible with <code>POST /api/hospital-submit</code> in <code>backend/server.js</code>.</p>
-        <pre class="code-pre" id="hdJsonPreview"></pre>
-        <div id="hdCopyMsg" class="status-msg" role="status"></div>
-      </div>
-    </div>
-
-    <div class="card" style="margin-top:14px">
-      <div class="mh">
-        <h2>Connected hospital nodes &amp; live ingestion log</h2>
-        <span class="hint" style="margin:0"><span class="dot-live"></span>Online / Synced &nbsp;<span class="dot-off"></span>Queued (Offline Fallback)</span>
-      </div>
-      <div id="hdFeedTable"></div>
-    </div>
-  </section>
-</main>
-
-<button id="aib" class="aib" onclick="aiOpen()" aria-expanded="false" aria-controls="aip">💬 Ask Offline AI</button>
-<div id="aip" class="aip hide" role="dialog" aria-label="Offline AarogyaNet Assistant">
-  <div class="aih"><b>AarogyaNet Assistant</b><span id="ais">100% offline</span><button onclick="aiOpen()" aria-label="Close chat">✕</button></div>
-  <div id="aim" class="aim" aria-live="polite"></div>
-  <div class="aic" id="aic"></div>
-  <div class="aif">
-    <input id="aiq" type="text" placeholder="Ask about any state, city, hospital, risk…" maxlength="300" aria-label="Your question">
-    <button class="p" onclick="aiSend()">Send</button>
+    <label for="gateRole">Select Authorized Role (Hackathon Demo)</label>
+    <select id="gateRole">
+      <option value="MoHFW / NCDC National Authority">MoHFW / NCDC National Authority (Full View)</option>
+      <option value="State / District Surveillance Officer">State / District Surveillance Officer</option>
+      <option value="Hospital / VRDL Lab Reporting Node">Hospital / VRDL Lab Reporting Node</option>
+    </select>
+    <label for="gateId">Official Facility / Officer ID (anonymized demo code)</label>
+    <input id="gateId" type="text" value="NCDC-DEMO-01" maxlength="32" autocomplete="off">
+    <button class="enter" onclick="enterAuthorizedSession()">Enter Authorized Workspace →</button>
+    <p class="gate-note">Prototype UI gate for VYOM Hackathon demonstration. In production deployment, access is enforced strictly via server-side government SSO, RBAC, and mTLS.</p>
   </div>
 </div>
 
-<footer>Made for India · AarogyaNet India Prototype · Privacy-First Offline Build · Zero External Trackers · Team Horizon</footer>
+<!-- MAIN APPLICATION SHELL -->
+<div class="shell">
+  <!-- LEFT SIDEBAR (PPT Slide 3: Core Modules & User Workflow) -->
+  <aside class="nav" aria-label="Core modules">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="M12 8v6M9 11h6"/>
+        </svg>
+      </div>
+      <div class="brand-t">
+        <b>Aarogya<span>Net</span></b>
+        <small>Outbreak Intelligence</small>
+      </div>
+    </div>
+
+    <div class="nav-label">Core Workflow</div>
+    <nav class="nav-list" id="sideNav">
+      <button class="nav-btn" data-n="1" data-tab="dat" onclick="go('dat')"><span class="num">1</span><span class="lbl">Data Ingestion<span class="sub">Hospitals &amp; CSV input</span></span></button>
+      <button class="nav-btn on" data-n="2" data-tab="ov" onclick="go('ov')"><span class="num">2</span><span class="lbl">Signal Monitoring<span class="sub">28 states, 8 UTs &amp; maps</span></span></button>
+      <button class="nav-btn" data-n="3" data-tab="cl" onclick="go('cl')"><span class="num">3</span><span class="lbl">Cluster &amp; Risk<span class="sub">Relative risk &amp; quality</span></span></button>
+      <button class="nav-btn" data-n="4" data-tab="inv" onclick="go('inv')"><span class="num">4</span><span class="lbl">Investigation<span class="sub">Cities, diseases &amp; cases</span></span></button>
+      <button class="nav-btn" data-n="5" data-tab="scn" onclick="go('scn')"><span class="num">5</span><span class="lbl">Response Planning<span class="sub">Scenarios &amp; resources</span></span></button>
+      <button class="nav-btn" data-n="6" data-tab="src" onclick="go('src')"><span class="num">6</span><span class="lbl">References<span class="sub">IDSP, WHO, CDC, OGD</span></span></button>
+    </nav>
+
+    <div class="nav-foot">
+      <div class="role-line">
+        <span id="roleBadge">Authority Demo</span>
+        <button class="lk-out" onclick="lockGate()" title="Lock workspace">Lock</button>
+      </div>
+      <div>VYOM National Level Hackathon<br>Team Horizon</div>
+    </div>
+  </aside>
+
+  <!-- RIGHT WORKSPACE -->
+  <div class="content">
+    <header class="topbar">
+      <div class="tb-left">
+        <h2 class="page-title" id="pageTitle">Signal Monitoring</h2>
+        <p id="pageSub">Spotting unusual health trends early, so teams can act sooner · All 28 states &amp; 8 UTs · <span id="cityTotalHdr">231</span> major cities</p>
+      </div>
+      <div class="tb-right">
+        <span class="sim-tag">Simulated Data · Internal Review</span>
+        <div class="wk-pill">
+          <span id="wl">Week 12</span>
+          <input id="wk" type="range" min="1" max="12" value="12" oninput="setWk(+this.value-1)" aria-label="Select week">
+          <button class="sm n" id="pl" onclick="play()">▶ Replay</button>
+        </div>
+        <button class="ico-btn" onclick="openSecDrawer()" title="Authorized Security &amp; Encryption Vault" aria-label="Open Security &amp; Encryption Vault"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></button>
+      </div>
+    </header>
+
+    <main>
+      <!-- MODULE 2: SIGNAL MONITORING -->
+      <section id="ov">
+        <!-- PPT Slide 4 Analytics Pipeline Strip -->
+        <div class="pipe-strip">
+          <div class="ps-card" style="--pc:#0E7C86"><b>1. Baseline Comparison</b><span>Flag values far from W1–W8 normal</span></div>
+          <div class="ps-card" style="--pc:#1F5D99"><b>2. Spatial Clustering</b><span>Group nearby states &amp; dates</span></div>
+          <div class="ps-card" style="--pc:#D97F2B"><b>3. Short-Term Forecast</b><span>Estimate hospital trend direction</span></div>
+          <div class="ps-card" style="--pc:#1E7E5A"><b>4. Human-Led Review</b><span>Evidence first, officer decides</span></div>
+        </div>
+
+        <div class="kpis" id="kpi"></div>
+
+        <div class="two">
+          <div class="card">
+            <div class="mh">
+              <h2 class="sec-h">Relative signal level · tap any state or UT</h2>
+              <div class="seg">
+                <button id="v3" onclick="view3(1)">3D</button>
+                <button id="v2" class="on" onclick="view3(0)">2D</button>
+              </div>
+            </div>
+            <div class="s3w hide" id="s3w"><div class="stg" id="stg" style="--rz:-32deg"></div></div>
+            <p class="hint hide" id="hint">Drag horizontally to rotate. Column height reflects relative signal level.</p>
+            <div class="map" id="map"></div>
+            <div class="legend">
+              <span><i style="background:rgba(14,124,134,.55)"></i>Normal</span>
+              <span><i style="background:rgba(217,127,43,.8)"></i>Watch</span>
+              <span><i style="background:rgba(184,66,57,.85)"></i>Elevated / Review</span>
+              <span>Hatched = missing data</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="mh">
+              <h2 class="sec-h">Signals queued for review</h2>
+              <button class="sm" onclick="regen()">↻ New sample</button>
+            </div>
+            <div id="al"></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <div class="mh">
+            <h2 class="sec-h">Signal trend (S, P, L indices vs baseline)</h2>
+            <select id="gsc" onchange="gs(+this.value)" aria-label="Graph scope"></select>
+          </div>
+          <div id="ag"></div>
+        </div>
+      </section>
+
+      <!-- MODULE 1: DATA INGESTION (Hospital Hub + CSV Input) -->
+      <section id="dat" class="hide">
+        <div class="subtabs">
+          <button class="on" id="dsub-hosp" onclick="setDatSub('hosp')">Hospital Data Feed (Live Simulator)</button>
+          <button id="dsub-csv" onclick="setDatSub('csv')">CSV / File Upload &amp; Validation</button>
+        </div>
+
+        <!-- Hospital Feed Sub-view -->
+        <div id="dat-hosp">
+          <div class="card" style="margin-bottom:14px">
+            <h2 class="sec-h">How input data arrives from every hospital (architecture)</h2>
+            <div class="arch-grid">
+              <div class="arch-box" style="--ac:#0E7C86">
+                <b>1. Hospital &amp; PHC Edge</b>
+                <ul>
+                  <li><b>PHC / ASHA:</b> S-form symptom counts</li>
+                  <li><b>CHC / DH:</b> P-form hospital patients</li>
+                  <li><b>Lab / VRDL:</b> L-form confirmed pathogen</li>
+                </ul>
+              </div>
+              <div class="arch-box" style="--ac:#1F5D99">
+                <b>2. Ingestion Channels</b>
+                <ul>
+                  <li>ABDM / HL7 FHIR R4 API sync</li>
+                  <li>IDSP-IHIP adapter (no re-entry)</li>
+                  <li>CSV upload or SMS fallback (rural)</li>
+                </ul>
+              </div>
+              <div class="arch-box" style="--ac:#1E7E5A">
+                <b>3. Privacy &amp; Validation</b>
+                <ul>
+                  <li>Clean, check &amp; match dates/areas</li>
+                  <li>De-identify personal details at edge</li>
+                  <li>SHA-256 receipt + TLS 1.3 / mTLS</li>
+                </ul>
+              </div>
+              <div class="arch-box" style="--ac:#D97F2B">
+                <b>4. Analytics &amp; Review</b>
+                <ul>
+                  <li>Updates city/state S, P, L signals</li>
+                  <li>Flags missing/late hospital feeds</li>
+                  <li>Logged in timestamped audit trail</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="two">
+            <div class="card">
+              <h2 class="sec-h">Simulate hospital submission</h2>
+              <div class="form-grid" style="grid-template-columns:1fr 1fr">
+                <label>State / UT<select id="hdState" onchange="fillHdCities()"></select></label>
+                <label>City<select id="hdCity" onchange="fillHdHosps()"></select></label>
+                <label style="grid-column:1/-1">Hospital / Surveillance Node<select id="hdHosp"></select></label>
+                <label>Submission Channel
+                  <select id="hdChan">
+                    <option>FHIR R4 / ABDM Gateway</option>
+                    <option>IDSP-IHIP Auto-Sync API</option>
+                    <option>HMIS / DHIS2 Bridge</option>
+                    <option>Offline CSV Batch Upload</option>
+                    <option>SMS / Mobile Fallback</option>
+                  </select>
+                </label>
+                <label>Disease / Syndrome<select id="hdDis"></select></label>
+                <label>Symptom reports (S)<input id="hdS" type="number" min="0" max="5000" value="48"></label>
+                <label>Hospital patients (P)<input id="hdP" type="number" min="0" max="2000" value="14"></label>
+                <label>Lab confirmed (L)<input id="hdL" type="number" min="0" max="1000" value="6"></label>
+                <label>Visible symptoms (no PII)<input id="hdSym" type="text" value="High fever, Headache, Joint pain" maxlength="160"></label>
+              </div>
+              <div style="margin-top:11px;display:flex;gap:8px;flex-wrap:wrap">
+                <button class="p" onclick="submitHospitalFeed()">Submit &amp; Verify Feed</button>
+                <button onclick="downloadHospitalTemplate()">⬇ CSV Template</button>
+              </div>
+              <div class="pipe">
+                <div class="pipe-step" id="ps0">①<b>Schema</b><span>Field check</span></div>
+                <div class="pipe-step" id="ps1">②<b>PII Guard</b><span>Strip IDs</span></div>
+                <div class="pipe-step" id="ps2">③<b>SHA-256</b><span>Integrity</span></div>
+                <div class="pipe-step" id="ps3">④<b>Encrypted</b><span>Session key</span></div>
+                <div class="pipe-step" id="ps4">⑤<b>Synced</b><span>Live update</span></div>
+              </div>
+              <div id="hdMsg" class="status-msg" role="status" aria-live="polite"></div>
+            </div>
+
+            <div class="card">
+              <div class="mh">
+                <h2 class="sec-h">Standard hospital JSON payload</h2>
+                <button class="sm" onclick="copyHospPayload()">Copy JSON</button>
+              </div>
+              <pre class="code-pre" id="hdJsonPreview"></pre>
+              <div id="hdCopyMsg" class="status-msg"></div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:14px">
+            <div class="mh">
+              <h2 class="sec-h">Connected hospital nodes &amp; ingestion log</h2>
+              <span class="hint" style="margin:0"><span class="dot-live"></span>Synced &nbsp;<span class="dot-off"></span>Queued (Offline Fallback)</span>
+            </div>
+            <div id="hdFeedTable"></div>
+          </div>
+        </div>
+
+        <!-- CSV Input Sub-view -->
+        <div id="dat-csv" class="hide">
+          <div class="two">
+            <div class="card">
+              <h2 class="sec-h">Upload anonymized CSV reports</h2>
+              <p class="hint" style="margin-top:0">Columns: <code>state,week,symptom,hospital,lab</code>. Weeks 1–8 build each state’s normal baseline. Blank cells are flagged as missing data. Personal details are blocked automatically.</p>
+              <textarea id="csv" rows="9" spellcheck="false" aria-label="CSV data" placeholder="state,week,symptom,hospital,lab&#10;UP,1,3600,900,240"></textarea>
+              <div style="margin:9px 0;display:flex;gap:8px;flex-wrap:wrap">
+                <button class="p" onclick="loadText($('csv').value)">Validate &amp; Load CSV</button>
+                <button onclick="fillCur()">Fill Current Data</button>
+                <button onclick="exportCSV()">⬇ Export Safe CSV</button>
+                <button onclick="$('cf').click()">Choose CSV File</button>
+                <button onclick="mode=0;gen(7,0);rev={};scn.i=0;msg('Demo data restored.',1);draw()">Reset Demo</button>
+                <input type="file" id="cf" accept=".csv,text/csv" hidden>
+              </div>
+              <div id="msg" class="status-msg" role="status" aria-live="polite"></div>
+            </div>
+            <div class="card">
+              <h2 class="sec-h">Data preview &amp; completeness</h2>
+              <div style="margin-bottom:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+                <select id="tix" onchange="ti=+this.value;draw()" aria-label="Indicator"></select>
+                <span id="dq" class="hint" style="margin:0"></span>
+              </div>
+              <div class="tw" id="tbl"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 3: CLUSTER & RISK ANALYSIS (PPT Slide 3 & Slide 5 Safeguards) -->
+      <section id="cl" class="hide">
+        <div class="card" id="pw" style="margin-bottom:14px"></div>
+        <div class="two">
+          <div class="card">
+            <h2 class="sec-h">Data coverage &amp; reporting quality</h2>
+            <div id="dqPanel"></div>
+          </div>
+          <div class="safe-box">
+            <h2 class="sec-h">Challenges &amp; Safeguards (PPT Evaluation Plan)</h2>
+            <ul>
+              <li><b>False alerts:</b> Thresholds (2.5 / 5.0 SD), confidence tags, and mandatory human review.</li>
+              <li><b>Reporting bias:</b> Missing/late reporting cells are flagged directly beside risk scores.</li>
+              <li><b>Privacy:</b> Anonymized aggregate counts only — personal identifiers are blocked.</li>
+              <li><b>Model drift:</b> Baselines require periodic recalibration for monsoon/seasonal waves.</li>
+              <li><b>Scope:</b> Investigation support only — never diagnoses patients or declares an outbreak.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card" style="margin-top:14px">
+          <h2 class="sec-h">Active spatial clusters &amp; risk summary</h2>
+          <div id="clusterList"></div>
+        </div>
+      </section>
+
+      <!-- MODULE 4: INVESTIGATION WORKSPACE (Evidence + Cities + Diseases & Symptoms) -->
+      <section id="inv" class="hide">
+        <div class="subtabs">
+          <button class="on" id="isub-ev" onclick="setInvSub('ev')">Evidence &amp; Major Cities</button>
+          <button id="isub-dis" onclick="setInvSub('dis')">Diseases, Symptoms &amp; Case Log (18)</button>
+        </div>
+
+        <div id="inv-ev">
+          <div class="card">
+            <div class="mh">
+              <h2 class="sec-h" id="it"></h2>
+              <select id="ss" onchange="pick(+this.value)" aria-label="Select state or UT"></select>
+            </div>
+            <div class="tri" id="ch"></div>
+          </div>
+          <div class="two" style="margin-top:14px">
+            <div class="card">
+              <h2 class="sec-h">Indicator drivers (SD above baseline)</h2>
+              <div class="bars" id="bars"></div>
+              <h2 class="sec-h" style="margin-top:16px">Human review decision</h2>
+              <div id="rv"></div>
+            </div>
+            <div class="card">
+              <h2 class="sec-h">Explainable alert details</h2>
+              <dl id="dt"></dl>
+            </div>
+          </div>
+          <div class="card" id="sp" style="margin-top:14px"></div>
+          <div class="card" style="margin-top:14px">
+            <div class="mh">
+              <h2 class="sec-h">All-India major cities &amp; hospitals (patients &amp; reports)</h2>
+              <input type="search" id="citySearch" placeholder="Search city, state or hospital…" oninput="renderCityDir()" aria-label="Search cities" style="min-width:220px">
+            </div>
+            <div id="cityDir"></div>
+          </div>
+        </div>
+
+        <div id="inv-dis" class="hide">
+          <div class="two">
+            <div class="card">
+              <div class="mh">
+                <h2 class="sec-h">Weighted symptom checker (triage helper)</h2>
+                <button class="sm" onclick="clearSymMatch()">Clear</button>
+              </div>
+              <p class="hint" style="margin-top:0">Hallmark symptoms (dashed border) carry <b>2× weight</b>. Educational triage helper only — lab confirmation is required.</p>
+              <div class="sym-grid" id="symPicker"></div>
+              <div id="symMatches"></div>
+            </div>
+            <div class="card">
+              <h2 class="sec-h">Disease distribution (anonymized cases)</h2>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+                <select id="caseStateFilter" onchange="renderDiseasesTab()" aria-label="Filter by state"></select>
+                <select id="caseDisFilter" onchange="renderDiseasesTab()" aria-label="Filter by disease"></select>
+              </div>
+              <div id="disBars"></div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:14px">
+            <div class="mh">
+              <h2 class="sec-h">Log anonymized patient case (PII blocked)</h2>
+              <span class="hint" style="margin:0">Never enter real names, phone numbers, or Aadhaar IDs.</span>
+            </div>
+            <div class="form-grid">
+              <label>State / UT<select id="ncState" onchange="fillNcCities()"></select></label>
+              <label>City<select id="ncCity"></select></label>
+              <label>Age Band<select id="ncAge"><option>0–14</option><option>15–24</option><option selected>25–34</option><option>35–49</option><option>50–64</option><option>65+</option></select></label>
+              <label>Disease / Infection<select id="ncDis"></select></label>
+              <label>IDSP Stage<select id="ncStage"><option value="S">S — Syndromic</option><option value="P">P — Presumptive</option><option value="L" selected>L — Lab confirmed</option></select></label>
+              <label>Status<select id="ncStatus"><option>Confirmed Positive</option><option>Pending Lab</option><option>Suspected (Under Watch)</option><option>Recovered / Discharged</option></select></label>
+            </div>
+            <label style="display:block;font-size:11.5px;font-weight:700;color:var(--mut);margin-top:9px">Visible symptoms (comma-separated)
+              <input id="ncSym" type="text" placeholder="High fever, Skin rash, Joint pain" style="width:100%;margin-top:3px">
+            </label>
+            <div style="margin-top:9px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+              <button class="p" onclick="addAnonCase()">+ Add Anonymized Case</button>
+              <button onclick="exportCasesCSV()">⬇ Export Cases CSV</button>
+              <span id="ncMsg" class="status-msg" style="margin:0"></span>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:14px">
+            <div class="mh">
+              <h2 class="sec-h">Anonymized patient case log</h2>
+              <input type="search" id="caseSearch" placeholder="Search ID, city, disease, symptom…" oninput="renderCaseTable()" style="min-width:210px">
+            </div>
+            <div id="caseTable"></div>
+          </div>
+
+          <div class="card" style="margin-top:14px">
+            <div class="mh">
+              <h2 class="sec-h">Viral, bacterial &amp; parasitic disease library (18)</h2>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <select id="libCatFilter" onchange="renderDisLib()"><option value="ALL">All categories</option><option value="Viral">Viral</option><option value="Bacterial">Bacterial</option><option value="Parasitic">Parasitic</option></select>
+                <input type="search" id="libSearch" placeholder="Search disease or symptom…" oninput="renderDisLib()" style="min-width:180px">
+              </div>
+            </div>
+            <div class="dis-grid" id="disLib"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 5: RESPONSE PLANNING -->
+      <section id="scn" class="hide">
+        <div class="card" id="pw2" style="margin-bottom:14px"></div>
+        <div class="two">
+          <div class="card">
+            <h2 class="sec-h">What-if assumptions</h2>
+            <p id="sc0" class="hint" style="margin-top:0"></p>
+            <label class="r">Weekly growth if no action <b id="gv"></b><input id="g" type="range" min="0" max="50" value="15" oninput="scn()"></label>
+            <label class="r">Response effect on growth <b id="ev"></b><input id="e" type="range" min="0" max="80" value="40" oninput="scn()"></label>
+            <label class="r">Health-system capacity (cases/week) <b id="cv"></b><input id="c" type="range" min="10" max="400" value="100" oninput="scn()"></label>
+          </div>
+          <div class="card">
+            <h2 class="sec-h">Estimated hospital load (next 6 weeks)</h2>
+            <div id="so"></div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:14px">
+          <div class="mh">
+            <h2 class="sec-h">Estimated resource needs across major city hospitals</h2>
+            <label style="font-size:12px;font-weight:600">Look ahead
+              <select id="hz" onchange="scn()"><option value="2">2 weeks</option><option value="4" selected>4 weeks</option><option value="6">6 weeks</option></select>
+            </label>
+          </div>
+          <div id="rs"></div>
+        </div>
+      </section>
+
+      <!-- MODULE 6: RESEARCH, DATA & REFERENCES (PPT Slide 7) -->
+      <section id="src" class="hide">
+        <div class="two">
+          <div class="card">
+            <h2 class="sec-h">Proposed data sources &amp; references (PPT Slide 7)</h2>
+            <div class="srcs">
+              <a class="sc" style="--sa:#0E7C86" href="https://idsp.mohfw.gov.in/" target="_blank" rel="noopener noreferrer"><b>India: IDSP (Integrated Disease Surveillance)</b><span>idsp.mohfw.gov.in — National S, P, L reporting model.</span></a>
+              <a class="sc" style="--sa:#1F5D99" href="https://www.who.int/health-topics/public-health-surveillance" target="_blank" rel="noopener noreferrer"><b>WHO: Public Health Surveillance</b><span>who.int — Global surveillance principles &amp; frameworks.</span></a>
+              <a class="sc" style="--sa:#1F5D99" href="https://www.who.int/emergencies/surveillance" target="_blank" rel="noopener noreferrer"><b>WHO: Early Warning, Alert &amp; Response</b><span>who.int — EWAR standards for outbreak detection.</span></a>
+              <a class="sc" style="--sa:#234B72" href="https://www.cdc.gov/nssp/" target="_blank" rel="noopener noreferrer"><b>CDC: National Syndromic Surveillance</b><span>cdc.gov/nssp — Syndromic early-warning reference.</span></a>
+              <a class="sc" style="--sa:#D97F2B" href="https://www.data.gov.in/" target="_blank" rel="noopener noreferrer"><b>India Open Government Data Platform</b><span>data.gov.in — Public datasets (verify licence &amp; schema).</span></a>
+              <a class="sc" style="--sa:#1E7E5A" href="https://www.kaggle.com/datasets" target="_blank" rel="noopener noreferrer"><b>Kaggle: Synthetic / Public-Health Datasets</b><span>kaggle.com — Prototyping &amp; validation benchmarks.</span></a>
+              <a class="sc" style="--sa:#0E7C86" href="https://ihip.mohfw.gov.in/" target="_blank" rel="noopener noreferrer"><b>IHIP (MoHFW)</b><span>Integrated Health Information Platform for S, P, L entry.</span></a>
+              <a class="sc" style="--sa:#47607A" href="https://ncdc.mohfw.gov.in/" target="_blank" rel="noopener noreferrer"><b>NCDC &amp; ICMR</b><span>National Centre for Disease Control &amp; laboratory network.</span></a>
+            </div>
+          </div>
+          <div class="card">
+            <h2 class="sec-h">IDSP form mapping</h2>
+            <table class="mp" style="min-width:0">
+              <tr><th>Form</th><th>Filled by</th><th>Shown here as</th></tr>
+              <tr><td><b>S</b> syndromic</td><td>Health workers</td><td>Symptom reports</td></tr>
+              <tr><td><b>P</b> presumptive</td><td>Medical officers</td><td>Hospital patients</td></tr>
+              <tr><td><b>L</b> laboratory</td><td>Lab staff</td><td>Lab results</td></tr>
+            </table>
+            <h2 class="sec-h" style="margin-top:16px">Reference IDSP coverage (2025, NCDC)</h2>
+            <div class="rb"><span>S form</span><em><i style="width:77%;background:var(--teal)"></i></em><b>77%</b></div>
+            <div class="rb"><span>P form</span><em><i style="width:81%;background:var(--blue)"></i></em><b>81%</b></div>
+            <div class="rb"><span>L form</span><em><i style="width:82%;background:var(--green)"></i></em><b>82%</b></div>
+            <p class="hint">S: 142,888/184,895 · P: 35,003/43,180 · L: 29,949/36,414. All weekly dashboard figures here are simulated; live portal integration requires formal MoHFW approval.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Team Horizon · VYOM National Level Hackathon · Leader: Jagdish Solunke · Members: Tanmay, Kunal, Aditya, Kalpesh · Decision-support prototype (simulated data only)
+    </footer>
+  </div>
+</div>
+
+<!-- COMPACT CORNER ASSISTANT BUTTON -->
+<div class="corner-fab">
+  <button class="fab-ai" id="aib" onclick="aiOpen()" aria-expanded="false" aria-controls="aip" title="Ask Offline Assistant" aria-label="Open Assistant"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button>
+</div>
+
+<!-- DISCREET AUTHORITY SECURITY DRAWER (Hidden unless clicked) -->
+<div class="sec-modal hide" id="secModal" role="dialog" aria-modal="true" aria-label="Authority Security Vault">
+  <div class="sec-drawer">
+    <div class="sec-hd">
+      <h3 style="display:flex;align-items:center;gap:7px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Authority Security &amp; Privacy Vault</h3>
+      <button class="sm" onclick="closeSecDrawer()" aria-label="Close security drawer">✕ Close</button>
+    </div>
+
+    <div class="sec-grid" id="secAudit"></div>
+    <div>
+      <div style="font-size:10.5px;color:var(--mut);font-weight:700;margin-bottom:3px">ACTIVE DATASET SHA-256 INTEGRITY SEAL</div>
+      <div class="hash-box" id="secHash">computing…</div>
+    </div>
+
+    <div style="border-top:1px solid var(--line);padding-top:10px">
+      <h2 class="sec-h">Encrypt / Export (.hsenc · AES-256-GCM)</h2>
+      <input type="password" id="encPass" placeholder="Strong passphrase (min 8 chars)…" autocomplete="new-password" oninput="updatePassMeter(this.value)" style="width:100%">
+      <div class="meter"><i id="passBar"></i></div>
+      <div id="passLbl" class="hint" style="margin:0 0 8px">Strength: enter passphrase</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+        <button class="p sm" onclick="encryptDataset(false)">Encrypt</button>
+        <button class="n sm" onclick="encryptDataset(true)">⬇ .hsenc</button>
+        <button class="sm" onclick="saveEncryptedSession()">Lock Vault</button>
+        <button class="sm" onclick="copyEnc()">Copy</button>
+      </div>
+      <textarea id="encOut" rows="4" readonly spellcheck="false" placeholder="Encrypted envelope appears here…"></textarea>
+      <div id="encMsg" class="status-msg"></div>
+    </div>
+
+    <div style="border-top:1px solid var(--line);padding-top:10px">
+      <h2 class="sec-h">Decrypt / Restore / Wipe</h2>
+      <input type="password" id="decPass" placeholder="Passphrase…" autocomplete="off" style="width:100%;margin-bottom:7px">
+      <textarea id="decIn" rows="3" spellcheck="false" placeholder='Paste .hsenc JSON…'></textarea>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:7px">
+        <button class="p sm" onclick="decryptDataset()">Decrypt</button>
+        <button class="sm" onclick="$('ef').click()">Upload .hsenc</button>
+        <button class="sm" onclick="unlockEncryptedSession()">Restore Vault</button>
+        <button class="warn-b sm" onclick="panicWipe()">Panic Wipe</button>
+        <input type="file" id="ef" accept=".hsenc,.json,application/json,text/plain" hidden>
+      </div>
+      <div id="decMsg" class="status-msg"></div>
+    </div>
+
+    <div style="border-top:1px solid var(--line);padding-top:10px">
+      <h2 class="sec-h">Developer &amp; PII Leak Scanner</h2>
+      <textarea id="scanIn" rows="3" spellcheck="false" placeholder="Paste CSV or code to scan for emails, phones, Aadhaar/PAN, API keys…"></textarea>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+        <button class="p sm" onclick="runManualScan()">Scan</button>
+        <button class="sm" onclick="redactSnippet()">Auto-Redact</button>
+        <button class="sm" onclick="$('scanIn').value='';$('scanOut').innerHTML=''">Clear</button>
+      </div>
+      <div id="scanOut" style="margin-top:7px;font-size:12px"></div>
+    </div>
+
+    <div style="border-top:1px solid var(--line);padding-top:10px">
+      <h2 class="sec-h">Session Audit Log</h2>
+      <ul class="audit-list" id="auditLogList"></ul>
+    </div>
+  </div>
+</div>
+
+<!-- COMPACT OFFLINE ASSISTANT -->
+<div id="aip" class="aip hide" role="dialog" aria-label="Offline AarogyaNet Assistant">
+  <div class="aih"><b>AarogyaNet Assistant</b><span id="ais">Offline</span><button onclick="aiOpen()" aria-label="Close">✕</button></div>
+  <div id="aim" class="aim" aria-live="polite"></div>
+  <div class="aic" id="aic"></div>
+  <div class="aif">
+    <input id="aiq" type="text" placeholder="Ask about states, cities, diseases, data…" maxlength="300">
+    <button class="p sm" onclick="aiSend()">Send</button>
+  </div>
+</div>
 
 <script src="./data.js"></script>
+<script src="./diseases.js"></script>
 <script src="./crypto.js"></script>
 <script src="./app.js"></script>
 </body>
