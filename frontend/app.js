@@ -6,7 +6,7 @@ const $ = id => document.getElementById(id);
    ========================================================= */
 let D = [], ST = [], seed = 7, wk = 11, sel = 7, ti = 0, tab = "ov", rev = {}, timer = null, gen_n = 0;
 let gsc = -1, cf = 0, mode = 0, currentHash = "pending";
-let datSub = "hosp", invSub = "ev", activeRole = "Authority Demo", activeOfficer = "NCDC-DEMO-01";
+let datSub = "hosp", activeRole = "Authority Demo", activeOfficer = "NCDC-DEMO-01";
 const auditLog = [];
 
 const fmt = v => Math.round(v).toLocaleString("en-IN");
@@ -643,12 +643,12 @@ const PAGE_META = {
   dat: ["Data Ingestion", "Hospital Data Feed (ABDM/IHIP/CSV/SMS) & anonymized file validation"],
   ov:  ["Signal Monitoring", "Spotting unusual health trends early, so teams can act sooner"],
   cl:  ["Cluster & Risk Analysis", "Spatial clustering, relative risk score, data coverage & safeguards"],
-  inv: ["Investigation Workspace", "Evidence, timelines, cities, weighted symptom checker & 18-disease library"],
+  inv: ["Investigation Workspace", "Explainable evidence, timelines & major cities across India"],
+  dis: ["Diseases, Symptoms & Case Log (18)", "Weighted symptom checker, anonymized case log & disease library"],
   scn: ["Response Planning", "What-if assumptions, capacity curves & estimated resource needs"],
   src: ["Research, Data & References", "Proposed public-health sources & IDSP reporting form mapping"]
 };
 function setDatSub(s) { datSub = s; $("dat-hosp").classList.toggle("hide", s !== "hosp"); $("dat-csv").classList.toggle("hide", s !== "csv"); $("dsub-hosp").classList.toggle("on", s === "hosp"); $("dsub-csv").classList.toggle("on", s === "csv"); if (s === "hosp") renderHospitalHub(); }
-function setInvSub(s) { invSub = s; $("inv-ev").classList.toggle("hide", s !== "ev"); $("inv-dis").classList.toggle("hide", s !== "dis"); $("isub-ev").classList.toggle("on", s === "ev"); $("isub-dis").classList.toggle("on", s === "dis"); if (s === "dis") renderDiseasesTab(); }
 function setWk(w) { wk = w; $("wk").value = w + 1; draw(); }
 function play() {
   if (timer) { clearInterval(timer); timer = null; $("pl").textContent = "▶ Replay"; return; }
@@ -659,7 +659,7 @@ function regen() { gen_n++; gen(7 + gen_n * 13, mode); rev = {}; scn.i = 0; logA
 function pick(a) { sel = a; gsc = a; cf = 0; draw(); }
 function go(t) {
   tab = t;
-  ["dat","ov","cl","inv","scn","src"].forEach(k => $(k).classList.toggle("hide", k !== t));
+  ["dat","ov","cl","inv","dis","scn","src"].forEach(k => $(k).classList.toggle("hide", k !== t));
   document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
   const m = PAGE_META[t] || PAGE_META.ov;
   $("pageTitle").textContent = m[0];
@@ -667,7 +667,7 @@ function go(t) {
   if (t === "ov") size3();
   if (t === "dat" && datSub === "hosp") renderHospitalHub();
   if (t === "cl") renderClusterPanel();
-  if (t === "inv" && invSub === "dis") renderDiseasesTab();
+  if (t === "dis") renderDiseasesTab();
   draw();
 }
 
@@ -719,7 +719,7 @@ function draw() {
   $("sp").innerHTML = spHTML();
   renderCityDir();
   if (tab === "cl") renderClusterPanel();
-  if (tab === "inv" && invSub === "dis") renderDiseasesTab();
+  if (tab === "dis") renderDiseasesTab();
   if (tab === "dat" && datSub === "hosp") renderHospitalHub();
   scn();
 }
