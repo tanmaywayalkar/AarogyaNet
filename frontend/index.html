@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="AarogyaNet India — Privacy-first public-health early-warning dashboard prototype covering all 28 states &amp; 8 UTs (36) and 231 major Indian cities with simulated IDSP-style S, P, L reporting and client-side AES-256-GCM encryption.">
+<meta name="description" content="AarogyaNet India — Privacy-first public-health early-warning dashboard covering all 28 states &amp; 8 UTs (36), 231 major cities, 18 infectious diseases, and Hospital Data Hub.">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none';">
 <title>AarogyaNet India · Modular Frontend</title>
@@ -46,14 +46,16 @@
   </div>
 
   <details class="card" style="margin-top:12px">
-    <summary style="cursor:pointer;font-weight:800">How to use this prototype (6 tabs)</summary>
+    <summary style="cursor:pointer;font-weight:800">How to use this prototype (8 tabs)</summary>
     <ol>
       <li><b>Data input:</b> Load synthetic reports, import/export sanitized CSV, or decrypt an encrypted <code>.hsenc</code> dataset. Built-in PII scanner blocks personal/developer data leaks.</li>
-      <li><b>Signals &amp; map:</b> Drag the week slider or click Replay. Switch between 3D rotating column map and 2D tile grid, and explore the colorful multi-indicator area chart.</li>
-      <li><b>Investigation:</b> Inspect any state or UT, compare S/P/L z-scores, drill into <b>capitals, major cities &amp; public hospitals</b>, and search all tracked Indian cities.</li>
-      <li><b>Response planning:</b> Adjust growth, response effectiveness, and hospital capacity to project bed, ICU, staff, kit, RRT, and ambulance demand across major city hospitals.</li>
+      <li><b>Signals &amp; map:</b> Drag the week slider or click Replay. Switch between 3D rotating column map and 2D tile grid across all 28 states &amp; 8 UTs (36 total).</li>
+      <li><b>Investigation &amp; cities:</b> Inspect any state or UT, compare S/P/L z-scores, drill into <b>capitals, major cities, hospitals &amp; simulated patients/reports</b>.</li>
+      <li><b>Response planning:</b> Adjust growth, response effectiveness, and hospital capacity to project bed, ICU, staff, kit, RRT, and ambulance demand.</li>
       <li><b>Indian sources:</b> Official IDSP, IHIP, NCDC, HMIS, data.gov.in, Census 2011, MoHFW, and ICMR references.</li>
-      <li><b>Privacy &amp; Security:</b> Encrypt datasets with real <b>AES-256-GCM + PBKDF2</b>, lock session state locally, scan snippets for leaked Aadhaar/PAN/API keys, or wipe memory instantly.</li>
+      <li><b>Privacy &amp; Security:</b> Encrypt datasets with <b>AES-256-GCM + PBKDF2</b>, lock session state locally, scan snippets for leaked Aadhaar/PAN/API keys, or wipe memory instantly.</li>
+      <li><b>Diseases &amp; Symptoms:</b> Interactive symptom-to-disease matcher, full library of <b>18 viral/bacterial/parasitic diseases</b>, and anonymized per-patient case log with visible symptoms &amp; lab tests.</li>
+      <li><b>Hospital Data Hub:</b> Live simulator answering how every hospital shares input data safely (FHIR R4/ABDM, IHIP/IDSP sync, offline CSV/SMS fallback) with schema check, PII stripping, SHA-256 receipt &amp; AES-256-GCM encryption.</li>
     </ol>
   </details>
 
@@ -63,7 +65,8 @@
       <input id="wk" type="range" min="1" max="12" value="12" oninput="setWk(+this.value-1)" aria-label="Select week">
     </div>
     <button class="p" id="pl" onclick="play()">▶ Replay weeks</button>
-    <button class="sec-b" onclick="go('sec')">🔒 Privacy &amp; Encrypt</button>
+    <button class="vio-b" onclick="go('dis')">🦠 Diseases &amp; Symptoms</button>
+    <button class="sec-b" onclick="go('hosp')">🏥 Hospital Data Hub</button>
   </div>
 
   <div class="tabs" id="tabs" role="tablist"></div>
@@ -304,6 +307,186 @@
           <li><span>✅</span><span><b>GitHub safe publishing:</b> Included <code>.gitignore</code> blocks <code>.env</code>, <code>*.pem</code>, <code>*.key</code>, <code>*.hsenc</code>, and local IDE secrets from accidental commits.</span></li>
         </ul>
       </div>
+    </div>
+  </section>
+
+  <!-- TAB 7: DISEASES, SYMPTOMS & ANONYMIZED CASE LOG -->
+  <section id="dis" class="hide">
+    <div class="note" style="margin-bottom:14px;border-left-color:var(--acc4)">
+      <span><b>Clinical Safety &amp; Privacy Notice:</b> All patient cases below are <b>simulated &amp; anonymized</b> (synthetic Case IDs only — zero real names, Aadhaar, phone numbers, or addresses). Symptom matching is a <b>surveillance &amp; triage reference helper</b>, not a medical diagnosis. Real confirmation requires a doctor &amp; IDSP L-form lab test.</span>
+      <span class="badge" style="background:rgba(124,58,237,.16);color:var(--ink);border-color:var(--acc4)">18 Diseases Tracked</span>
+    </div>
+
+    <div class="two">
+      <div class="card">
+        <div class="mh">
+          <h2>Interactive symptom checker (triage helper)</h2>
+          <button onclick="clearSymMatch()">Clear symptoms</button>
+        </div>
+        <p class="hint" style="margin-top:0">Tap visible symptoms observed in a patient to rank possible viral, bacterial, or parasitic diseases and the confirming lab test:</p>
+        <div class="sym-grid" id="symPicker"></div>
+        <div id="symMatches"></div>
+      </div>
+
+      <div class="card">
+        <h2>Simulated disease distribution (active cases)</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center">
+          <select id="caseStateFilter" onchange="renderDiseasesTab()" aria-label="Filter by state"></select>
+          <select id="caseDisFilter" onchange="renderDiseasesTab()" aria-label="Filter by disease"></select>
+        </div>
+        <div id="disBars"></div>
+        <p class="hint" style="margin-top:10px">Bars summarize anonymized simulated patient cases currently logged for the selected state/UT (or all India).</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <div class="mh">
+        <h2>Log new anonymized patient case (PII-protected)</h2>
+        <span class="hint" style="margin:0">Do NOT enter real names, phones, emails, or Aadhaar IDs.</span>
+      </div>
+      <div class="form-grid">
+        <label>State / UT<select id="ncState" onchange="fillNcCities()"></select></label>
+        <label>City<select id="ncCity"></select></label>
+        <label>Age Band<select id="ncAge"><option>0–14</option><option>15–24</option><option selected>25–34</option><option>35–49</option><option>50–64</option><option>65+</option></select></label>
+        <label>Suspected / Detected Disease<select id="ncDis"></select></label>
+        <label>IDSP Reporting Stage<select id="ncStage"><option value="S">S — Syndromic (symptoms)</option><option value="P">P — Presumptive (clinical)</option><option value="L" selected>L — Lab confirmed</option></select></label>
+        <label>Lab Test Status<select id="ncStatus"><option>Confirmed Positive</option><option>Pending Lab</option><option>Suspected (Under Watch)</option><option>Recovered / Discharged</option></select></label>
+      </div>
+      <label style="display:block;font-size:12px;font-weight:700;color:var(--mut);margin-top:10px">Visible symptoms (comma-separated, e.g. High fever, Joint pain, Rash)
+        <input id="ncSym" type="text" placeholder="High fever, Headache, Body ache, Low platelets" style="width:100%;margin-top:4px">
+      </label>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <button class="p" onclick="addAnonCase()">+ Add Anonymized Case</button>
+        <button onclick="exportCasesCSV()">⬇ Export Anonymized Cases CSV</button>
+        <span id="ncMsg" class="status-msg" style="margin:0" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <div class="mh">
+        <h2>Anonymized patient case log (symptoms &amp; detected disease)</h2>
+        <input type="search" id="caseSearch" placeholder="Search ID, city, disease, symptom…" oninput="renderCaseTable()" aria-label="Search patient cases" style="min-width:220px">
+      </div>
+      <div id="caseTable"></div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <div class="mh">
+        <h2>Complete viral, bacterial &amp; parasitic disease library (18)</h2>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <select id="libCatFilter" onchange="renderDisLib()" aria-label="Filter category">
+            <option value="ALL">All categories</option>
+            <option value="Viral">Viral only</option>
+            <option value="Bacterial">Bacterial only</option>
+            <option value="Parasitic">Parasitic only</option>
+          </select>
+          <input type="search" id="libSearch" placeholder="Search disease or symptom…" oninput="renderDisLib()" aria-label="Search disease library" style="min-width:190px">
+        </div>
+      </div>
+      <p class="hint" style="margin-top:0">Stored reference knowledge base used to cross-check visible symptoms, red flags, incubation windows, seasonality, and confirming IDSP L-form lab tests.</p>
+      <div class="dis-grid" id="disLib"></div>
+    </div>
+  </section>
+
+  <!-- TAB 8: HOSPITAL DATA HUB & INGESTION PIPELINE -->
+  <section id="hosp" class="hide">
+    <div class="card" style="margin-bottom:14px">
+      <h2>How data flows from every hospital into AarogyaNet (real-world architecture)</h2>
+      <p class="hint" style="margin-top:0;margin-bottom:10px">Built to answer: <b>“How do you collect accurate input data from every hospital easily, reliably, and privately?”</b></p>
+      <div class="arch-grid">
+        <div class="arch-box" style="--ac:#f59e0b">
+          <b>1. Hospital &amp; PHC Edge</b>
+          <ul>
+            <li><b>PHC / ASHA / ANM:</b> S-form symptom counts via mobile web / SMS fallback</li>
+            <li><b>Medical Officer (CHC / DH):</b> P-form suspected disease counts</li>
+            <li><b>Lab (GMC / AIIMS):</b> L-form confirmed pathogen results</li>
+            <li>Works offline in low-network rural districts</li>
+          </ul>
+        </div>
+        <div class="arch-box" style="--ac:#2563eb">
+          <b>2. Easy Ingestion Channels</b>
+          <ul>
+            <li><b>ABDM / HL7 FHIR R4 API</b> (direct HIS/EMR sync)</li>
+            <li><b>IDSP-IHIP Adapter</b> (no duplicate entry for staff)</li>
+            <li><b>Bulk CSV / Excel Upload</b> (one-click template)</li>
+            <li><b>Encrypted SMS / Webhook</b> for remote CHCs</li>
+          </ul>
+        </div>
+        <div class="arch-box" style="--ac:#059669">
+          <b>3. Privacy &amp; Security Gate</b>
+          <ul>
+            <li>Removes names, Aadhaar, phone &amp; street addresses at the hospital edge</li>
+            <li>Hospital mTLS / signed Facility ID authentication</li>
+            <li><b>SHA-256</b> tamper check + <b>AES-256-GCM</b> encryption</li>
+            <li>Aligned with <b>DPDP Act 2023</b> principles</li>
+          </ul>
+        </div>
+        <div class="arch-box" style="--ac:#7c3aed">
+          <b>4. AarogyaNet Analytics</b>
+          <ul>
+            <li>Aggregates disease counts &amp; symptoms by city/state</li>
+            <li>Computes Z-score anomalies &amp; cluster alerts</li>
+            <li>Projects bed, ICU, kit &amp; staff needs</li>
+            <li>Human officer verifies before any action</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="two">
+      <div class="card">
+        <h2>Live simulator: submit hospital data feed</h2>
+        <p class="hint" style="margin-top:0;margin-bottom:10px">Pick any hospital across India and submit a simulated report batch. Watch it pass validation, PII stripping, SHA-256 signing, AES-256-GCM encryption, and <b>update the live dashboard counts immediately</b>.</p>
+        <div class="form-grid" style="grid-template-columns:1fr 1fr">
+          <label>State / UT<select id="hdState" onchange="fillHdCities()"></select></label>
+          <label>City<select id="hdCity" onchange="fillHdHosps()"></select></label>
+          <label style="grid-column:1/-1">Hospital / Surveillance Node<select id="hdHosp"></select></label>
+          <label>Submission Channel
+            <select id="hdChan">
+              <option>FHIR R4 / ABDM Gateway</option>
+              <option>IDSP-IHIP Auto-Sync API</option>
+              <option>HMIS / DHIS2 Bridge</option>
+              <option>Offline CSV Batch Upload</option>
+              <option>SMS / Mobile Fallback</option>
+            </select>
+          </label>
+          <label>Primary Disease / Syndrome<select id="hdDis"></select></label>
+          <label>Symptom reports (S)<input id="hdS" type="number" min="0" max="5000" value="48"></label>
+          <label>Hospital patients (P)<input id="hdP" type="number" min="0" max="2000" value="14"></label>
+          <label>Lab confirmed (L)<input id="hdL" type="number" min="0" max="1000" value="6"></label>
+          <label>Visible symptoms note (no PII)<input id="hdSym" type="text" value="High fever, Headache, Joint pain" maxlength="160"></label>
+        </div>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="p" onclick="submitHospitalFeed()">🚀 Submit &amp; Encrypt Hospital Feed</button>
+          <button onclick="downloadHospitalTemplate()">⬇ Download Hospital CSV Template</button>
+        </div>
+        <div class="pipe" id="hdPipe">
+          <div class="pipe-step" id="ps0">①<b>Schema Check</b><span>Validates fields</span></div>
+          <div class="pipe-step" id="ps1">②<b>PII Guard</b><span>Blocks personal IDs</span></div>
+          <div class="pipe-step" id="ps2">③<b>SHA-256 Stamp</b><span>Integrity hash</span></div>
+          <div class="pipe-step" id="ps3">④<b>AES-256-GCM</b><span>Encrypted packet</span></div>
+          <div class="pipe-step" id="ps4">⑤<b>Live Sync</b><span>Updates dashboard</span></div>
+        </div>
+        <div id="hdMsg" class="status-msg" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="card">
+        <div class="mh">
+          <h2>Standard hospital API payload (copy-ready)</h2>
+          <button onclick="copyHospPayload()">📋 Copy JSON</button>
+        </div>
+        <p class="hint" style="margin-top:0;margin-bottom:8px">Every hospital/EMR sends <b>de-identified aggregate counts + symptoms + disease code</b> — never raw patient identity. Compatible with <code>POST /api/hospital-submit</code> in <code>backend/server.js</code>.</p>
+        <pre class="code-pre" id="hdJsonPreview"></pre>
+        <div id="hdCopyMsg" class="status-msg" role="status"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <div class="mh">
+        <h2>Connected hospital nodes &amp; live ingestion log</h2>
+        <span class="hint" style="margin:0"><span class="dot-live"></span>Online / Synced &nbsp;<span class="dot-off"></span>Queued (Offline Fallback)</span>
+      </div>
+      <div id="hdFeedTable"></div>
     </div>
   </section>
 </main>
