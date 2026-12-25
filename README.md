@@ -76,6 +76,10 @@ Available REST endpoints:
 - `GET /api/states?week=12&mode=0` — All 36 states & UTs with scores & S/P/L counts
 - `GET /api/cities?q=Kanpur&state=UP&week=12` — Filter 231 cities with patients & reports
 - `GET /api/alerts?week=12&mode=0` — Active watch/alert states sorted by score
+- `GET /api/diseases?q=&cat=&symptom=` — 18 viral/bacterial/parasitic diseases & symptom matcher
+- `GET /api/cases?state=&disease=` — Anonymized simulated patient case records
+- `GET /api/hospital-feed` — Recent hospital ingestion receipts (with SHA-256 hashes)
+- `POST /api/hospital-submit` — Submit de-identified hospital batch (schema check, PII guard, SHA-256 receipt, live dashboard sync)
 - `POST /api/scan-pii` — Body: `{ "text": "..." }` → PII & secret scan report
 - `POST /api/review` — Body: `{ "state": "BR", "status": "v" }` → Record human review decision
 
