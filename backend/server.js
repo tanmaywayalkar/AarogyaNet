@@ -135,6 +135,28 @@ const server = http.createServer(async (req, res) => {
       const alerts = store.getAlerts(week, mode);
       return sendJson(res, 200, { count: alerts.length, alerts });
     }
+    if (req.method === "GET" && p === "/api/diseases") {
+      const q = url.searchParams.get("q") || "";
+      const cat = url.searchParams.get("cat") || "";
+      const symptom = url.searchParams.get("symptom") || "";
+      const diseases = store.listDiseases({ q, cat, symptom });
+      return sendJson(res, 200, { count: diseases.length, diseases });
+    }
+    if (req.method === "GET" && p === "/api/cases") {
+      const state = url.searchParams.get("state") || "";
+      const disease = url.searchParams.get("disease") || "";
+      const cases = store.listCases({ state, disease });
+      return sendJson(res, 200, { count: cases.length, cases });
+    }
+    if (req.method === "GET" && p === "/api/hospital-feed") {
+      const feed = store.getHospitalFeed();
+      return sendJson(res, 200, { count: feed.length, feed });
+    }
+    if (req.method === "POST" && p === "/api/hospital-submit") {
+      const body = await readJsonBody(req);
+      const out = store.submitHospitalFeed(body);
+      return sendJson(res, out.error ? 400 : 201, out);
+    }
     if (req.method === "POST" && p === "/api/scan-pii") {
       const body = await readJsonBody(req);
       return sendJson(res, 200, store.scanPii(body.text || ""));
@@ -156,5 +178,5 @@ const server = http.createServer(async (req, res) => {
 server.listen(PORT, HOST, () => {
   console.log(`AarogyaNet India server running at http://${HOST}:${PORT}`);
   console.log(`Serving frontend from: ${FRONTEND_DIR}`);
-  console.log(`API endpoints: /api/health, /api/states, /api/cities, /api/alerts, /api/scan-pii, /api/review`);
+  console.log(`API endpoints: /api/health, /api/states, /api/cities, /api/alerts, /api/diseases, /api/cases, /api/hospital-feed, /api/hospital-submit, /api/scan-pii, /api/review`);
 });
