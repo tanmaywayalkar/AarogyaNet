@@ -12,6 +12,7 @@ const { createStore } = require("./data-store");
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = process.env.HOST || "127.0.0.1";
 const CORS_ORIGIN = process.env.CORS_ORIGIN || `http://${HOST}:${PORT}`;
+const FACILITY_API_KEY = process.env.FACILITY_API_KEY || ""; // Set in production .env to enforce header auth
 const FRONTEND_DIR = path.resolve(__dirname, "..", "frontend");
 const MAX_BODY_BYTES = 128 * 1024; // 128 KB limit
 const store = createStore(Number(process.env.DEFAULT_SEED) || 7);
@@ -53,7 +54,12 @@ function setSecurityHeaders(res) {
   );
   res.setHeader("Access-Control-Allow-Origin", CORS_ORIGIN);
   res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type, X-Facility-Key, X-Officer-ID");
+}
+
+function isAuthorizedWrite(req) {
+  if (!FACILITY_API_KEY) return true; // Demo mode if key unset; set FACILITY_API_KEY in production!
+  return req.headers["x-facility-key"] === FACILITY_API_KEY;
 }
 
 function sendJson(res, status, data) {
@@ -152,7 +158,13 @@ const server = http.createServer(async (req, res) => {
       const feed = store.getHospitalFeed();
       return sendJson(res, 200, { count: feed.length, feed });
     }
+    if (req.method === "GET" && p === "/api/audit-log") {
+      if (!isAuthorizedWrite(req)) return sendJson(res, 401, { error: "Unauthorized: valid X-Facility-Key required." });
+      const log = store.getAuditLog();
+      return sendJson(res, 200, { count: log.length, log });
+    }
     if (req.method === "POST" && p === "/api/hospital-submit") {
+      if (!isAuthorizedWrite(req)) return sendJson(res, 401, { error: "Unauthorized: valid X-Facility-Key required." });
       const body = await readJsonBody(req);
       const out = store.submitHospitalFeed(body);
       return sendJson(res, out.error ? 400 : 201, out);
@@ -162,8 +174,9 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, store.scanPii(body.text || ""));
     }
     if (req.method === "POST" && p === "/api/review") {
+      if (!isAuthorizedWrite(req)) return sendJson(res, 401, { error: "Unauthorized: valid X-Facility-Key required." });
       const body = await readJsonBody(req);
-      const out = store.setReview(body.state, body.status);
+      const out = store.setReview(body.state, body.status, req.headers["x-officer-id"] || "authority");
       return sendJson(res, out.error ? 400 : 200, out);
     }
     if (req.method === "GET") {
